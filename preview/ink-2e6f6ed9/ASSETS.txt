@@ -1,0 +1,29 @@
+Martial Clash: Three Kingdoms | JILING
+Internal review build. The notice below accompanied revision 2fa75ea.
+It remains in effect for the material covered by that revision.
+The new campaign, downstroke and village artwork, revised assemblages and JILING identity
+are under review. No additional public asset or trademark grant is made here.
+Keep the existing MIT notice with the software. New contributions require
+recorded permission and a separate release decision.
+
+Chapter I development art: original illustrated plates and registered cast.
+Music: Imperial China Cinematic by Shane Ivers - https://www.silvermansound.com
+Source: https://www.silvermansound.com/free-music/imperial-china-cinematic
+Licensed under CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Excerpts were re-sequenced, edited and mixed with original dialogue and sound
+design for the Chapter I cinematics and battles (assets/ch01-voice.m4a and
+assets/zhuo-field.m4a). The music is excluded from the old CC0 notice.
+Mandarin dialogue rendered locally with Qwen3-TTS VoiceDesign.
+Production notes, voice credits and edit list in art/sound/README.md and tools/ink_score.py.
+
+--- Prior asset notice (verbatim) ---
+3K Warriors original project artwork and synthesized audio
+SPDX-License-Identifier: CC0-1.0
+To the extent possible under law, the contributors waive their copyright
+and related rights in the project-created artwork in art/ and assets/ and
+the synthesized audio output under CC0 1.0 Universal.
+https://creativecommons.org/publicdomain/zero/1.0/legalcode
+Code and documentation are MIT licensed. Visual artwork uses AI generation
+and local atlas preparation. No exclusive rights or third-party trademark
+rights are asserted. See art/prompts.json for provenance. No commercial
+arcade data or external music is bundled. Independent development build.

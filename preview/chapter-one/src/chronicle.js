@@ -52,7 +52,7 @@ const itinerary=[
 const units={l:'levy',g:'guard',a:'archer',s:'retainer',e:'elite'};
 for(const [i,s] of chapters.entries()){
  const [site,lon,lat,labelX,labelY,episode]=itinerary[i];s.map={site,lon,lat,labelX,labelY};s.episode=episode;
- s.number=i+1;s.portrait=s.opener?11:i;s.officer??=s.skin;s.chief=s.boss;s.boss=s.skin;s.chiefs=[s.skin];s.extras=[];s.scene='chronicle-'+(i+1);s.battleScene='scene'+['-zhuo','-scroll-2',3,'-scroll-4','-scroll-5',9,11,3,'-scroll-9','-scroll-10','-scroll-11'][i];s.story=s.intro;
+ s.number=i+1;s.portrait=s.opener?11:i;s.officer??=s.skin;s.chief=s.boss;s.boss=s.skin;s.chiefs=[s.skin];s.extras=[];s.battleScene='scene'+['-zhuo','-scroll-2',3,'-scroll-4','-scroll-5',9,11,3,'-scroll-9','-scroll-10','-scroll-11'][i];s.scene=s.battleScene.replace('scene-scroll-','chronicle-');s.story=s.intro;
  s.zones=s.zones.split(' ');const rows=s.waves.split(' ').map(v=>v.split('/'));
  const parse=v=>Array.from(v||'',k=>k==='*'?s.skin:units[k]);
  s.waves=rows.map(v=>parse(v[0]));s.backup=rows.map(v=>parse(v[1]));
@@ -308,6 +308,10 @@ function strokePose(id,a,stage,level,contact=false){
 function saddlePose(o,a,stage,level,back,contact=false){
  const id=o.look||o.id;
  if(o.title==='程远志'&&o.portrait===0){
+  // Cinematic signal. Lift on 听令, point on 一举, then lower the arm.
+  // Each exposure includes the whole rider on the same saddle anchor.
+  if(a?.mode==='signal')return ['command-cuts',
+    a.t<24?0:a.t<44?1:a.t<86?4:a.t<140?5:a.t<153?4:a.t<165?1:0];
   const key=!a||a.mode==='call'?0:stage===0?1:stage===1?(level?4:2):3;
   return ['command-cuts',key];
  }

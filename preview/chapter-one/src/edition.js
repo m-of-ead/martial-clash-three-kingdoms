@@ -1,12 +1,12 @@
 // Each entry covers the opening chapter's playable objective and field notes.
 const Locale = (() => {
   const packs = {
-    'zh-Hans': ['简体中文','开始征战','继续存档','战役大厅','武将图鉴','操作指南','战地手记','黄巾将至，乡民携粮西避。','义军断后，守住乡亭。','跳过','乡民已向西撤离，后队也过了土桥。六年后，诸侯讨董，刘关张再度并骑，直赴虎牢关。','中平元年，黄巾起兵。刘备率乡勇随军讨贼，关羽、张飞在涿郡迎敌。','史书记载','文学演绎','游戏原创','雷声渐歇，张角退入山中。'],
-    'zh-Hant': ['繁體中文','開始征戰','繼續存檔','戰役大廳','武將圖鑑','操作指南','戰地手記','黃巾將至，鄉民攜糧西避。','義軍斷後，守住鄉亭。','跳過','鄉民已向西撤離，後隊也過了土橋。六年後，諸侯討董，劉關張再度並騎，直赴虎牢關。','中平元年，黃巾起兵。劉備率鄉勇隨軍討賊，關羽、張飛在涿郡迎敵。','史書記載','文學演繹','遊戲原創','雷聲漸歇，張角退入山中。'],
-    en: ['English','Begin campaign','Continue','Campaign','Warriors','Controls','Field notes','The rebels approach. Families flee west.','The volunteers hold the village road.','Skip','The villagers fled west. The rear guard crossed the bridge. Six years later, the three rode to Hulao Pass against Dong Zhuo.','184 CE. As the Yellow Turbans rise, Liu Bei joins the local volunteers. Guan Yu and Zhang Fei face the rebels in Zhuo Commandery.','Historical record','Literary tradition','Game fiction','Thunder faded. Zhang Jiao withdrew into the hills. '],
-    ja: ['日本語','出陣','つづきから','戦役','武将図鑑','操作案内','戦地手記','黄巾迫る。村人は穀物を携え西へ。','義勇兵がしんがりを務める。','スキップ','村人は西へ逃れ、後陣も土橋を渡った。六年後、董卓討伐の兵が挙がり、三人は再び馬を並べ、虎牢関へ向かう。','中平元年、黄巾が蜂起。劉備は郷里の義勇兵と討伐に加わる。関羽と張飛は涿郡で敵を迎える。','史書の記録','文学の伝承','本作の創作','雷鳴がやみ、張角は山へ退いた。']
+    'zh-Hans': ['简体中文','开始征战','继续存档','战役大厅','武将图鉴','操作指南','战地手记','黄巾将至，乡民携粮西避。','义军断后，守住乡亭。','跳过','乡民已向西撤离，后队也过了土桥。六年后，诸侯讨董，刘关张再度并骑，直赴虎牢关。','中平元年，黄巾起兵。刘备率乡勇随军讨贼，关羽、张飞在涿郡迎敌。','史书记载','文学演绎','游戏原创','雷声渐歇，张角退入山中。','观看序幕','第一回点将','返回大厅','继续观看'],
+    'zh-Hant': ['繁體中文','開始征戰','繼續存檔','戰役大廳','武將圖鑑','操作指南','戰地手記','黃巾將至，鄉民攜糧西避。','義軍斷後，守住鄉亭。','跳過','鄉民已向西撤離，後隊也過了土橋。六年後，諸侯討董，劉關張再度並騎，直赴虎牢關。','中平元年，黃巾起兵。劉備率鄉勇隨軍討賊，關羽、張飛在涿郡迎敵。','史書記載','文學演繹','遊戲原創','雷聲漸歇，張角退入山中。','觀看序幕','第一回點將','返回大廳','繼續觀看'],
+    en: ['English','Begin campaign','Continue','Campaign','Warriors','Controls','Field notes','The rebels approach. Families flee west.','The volunteers hold the village road.','Skip','The villagers fled west. The rear guard crossed the bridge. Six years later, the three rode to Hulao Pass against Dong Zhuo.','184 CE. As the Yellow Turbans rise, Liu Bei joins the local volunteers. Guan Yu and Zhang Fei face the rebels in Zhuo Commandery.','Historical record','Literary tradition','Game fiction','Thunder faded. Zhang Jiao withdrew into the hills. ','Watch prologue','Chapter I','Back','Continue watching'],
+    ja: ['日本語','出陣','つづきから','戦役','武将図鑑','操作案内','戦地手記','黄巾迫る。村人は穀物を携え西へ。','義勇兵がしんがりを務める。','スキップ','村人は西へ逃れ、後陣も土橋を渡った。六年後、董卓討伐の兵が挙がり、三人は再び馬を並べ、虎牢関へ向かう。','中平元年、黄巾が蜂起。劉備は郷里の義勇兵と討伐に加わる。関羽と張飛は涿郡で敵を迎える。','史書の記録','文学の伝承','本作の創作','雷鳴がやみ、張角は山へ退いた。','序幕を観る','第一回','戻る','再生を続ける']
   };
-  const keys = 'name start resume lobby roster guide notes flight stand skip after intro history novel original retreat'.split(' ');
+  const keys = 'name start resume lobby roster guide notes flight stand skip after intro history novel original retreat watch first backHome watchMore'.split(' ');
   const languages = Object.keys(packs);
   function text(key, lang='zh-Hans') {return (packs[lang] || packs['zh-Hans'])[keys.indexOf(key)] ?? key;}
   let language = 'zh-Hans';
@@ -21,43 +21,61 @@ if (typeof module !== 'undefined') module.exports=Locale;
 const Director = (() => {
   const seconds = 60;
   const opening = [
-    ['P01', 4.25, '汉末 · 光和七年', '汉末大旱。交过租，粮斗便见了底。', 'wind'],
-    ['P02', 5.25, '太平道起事', '走投无路的人，系上黄巾，响应张角。', 'drum'],
-    ['P03', 4, '幽州 · 涿郡', '黄旗逼近涿郡，城门贴出了募兵榜。', 'muster'],
-    ['P04', 6.75, '涿郡义兵', '刘备、关羽、张飞，应募而来。乡亲往回逃，他们往前去。', 'hooves'],
-    ['C01', 3, '太平道营中 · 张角', '苍天已死，黄天当立。', 'ritual'],
+    ['P01', 4.25, '汉末 · 光和七年', '我爹说，打了雷，就有雨了。', 'wind'],
+    ['P02', 4.5, '太平道起事', '可那天我听见的，是战鼓。', 'drum'],
+    ['P03', 2.25, '幽州 · 涿郡', '', 'muster'],
+    ['P04', 7.75, '涿郡义兵', '爹背着我往外跑。只有他们三个，迎了上去。', 'hooves'],
+    ['C01', 3, '太平道营中 · 张角', '苍天已死！黄天当立！', 'ritual'],
     ['C02', 3, '幽州 · 涿郡　程远志', '众将听令！一举击溃汉军！', 'clash'],
-    ['C03', 3, '乡道 · 避兵', '带上孩子！往村西走！', 'flight'],
+    ['C03', 3, '乡道 · 避兵', '往西跑！拉住娃，别走散了！', 'flight'],
     ['C04', 3, '涿郡义兵 · 刘备', '', 'hooves'],
     ['C05', 2, '义兵出阵', '', 'charge']
   ];
-  // Sound leads the city gate. In the final shot the subtitle turns with Liu Bei.
-  const titleVoices = [
-    ['grain', .22, 72, .91], ['rising', 4.49, 72, .93],
-    ['muster', 9.00, 72, .96], ['riders', 13.44, 72, .97]
-  ];
+  // Let the bystander finish each thought. No one reads the edict aloud.
   const titleCaptions = [
-    [.20, '汉末大旱。'], [1.59, '交过租，粮斗便见了底。'],
-    [4.47, '走投无路的人，系上黄巾，响应张角。'],
-    [8.98, '黄旗逼近涿郡，城门贴出了募兵榜。'],
-    [13.42, '刘备、关羽、张飞，应募而来。'],
-    [17.06, '乡亲往回逃，他们往前去。']
+    [.25,'我爹说，'], [1.74,'打了雷，就有雨了。'], [4.19,''],
+    [5.46,'可那天我听见的，'],[7.02,'是战鼓。'], [8.29,''],
+    [11,'爹背着我往外跑。'], [12.59,''],
+    [12.98,'只有他们三个，'], [14.81,'迎了上去。'], [15.93,'']
   ];
+  const portraitBeats=[12.72,13.17,13.62],titleHit=16.5;
+  const titleLength=opening.slice(0,4).reduce((t,s)=>t+s[1],0);
+  const openingLength=opening.reduce((t,s)=>t+s[1],0);
   const challenge = [['B05', 3.5, '黄巾主将 · 程远志', '涿郡义兵，可敢与我一战！', 'challenge']];
   const ending = [
-    ['E01', 3, '涿郡 · 战后', '黄旗倒了。扶伤者去村口！', 'homeward'],
-    ['E02', 4, '刘备', '今日虽胜，天下之乱，恐怕才刚刚开始。', 'homeward']
+    ['E01', 3, '涿郡 · 战后', '乡亲们，快救人！把伤员抬到村口！', 'homeward'],
+    ['E02', 4, '刘备', '今日虽胜，天下之乱，才刚开始。', 'homeward']
   ];
   const sequences = {opening,challenge,ending};
   function start(kind='opening') {
     return {kind,t:0,index:0,local:0,entry:0,people:[]};
   }
+  // Seconds in the continuous AAC reel. The orders name the actual party.
+  const orders={
+    guan: [27.75,'云长破阵，我护乡亲！','关羽','大哥放心！'],
+    zhang:[43.25,'翼德开路，我护乡亲！','张飞','且看俺的！'],
+    duo:  [48.25,'云长、翼德，速去解围！','关羽 · 张飞','驾！'],
+    free: [53.25,'诸位将军，速去解围！','义兵出阵','护住乡亲，跟我上！']
+  };
+  function company(party) {
+    if(party.length===2&&party.some(p=>p.id==='guan')&&party.some(p=>p.id==='zhang'))return orders.duo;
+    if(party.length===1){
+      if(party[0].id==='guan')return orders.guan;
+      if(party[0].id==='zhang')return orders.zhang;
+    }
+    return orders.free;
+  }
+  function audioPlan(kind,party){
+    if(kind==='ending')return [[openingLength,7]];
+    if(kind==='challenge')return [[openingLength+7,3.5]];
+    const at=company(party)[0],split=openingLength-5;
+    return at===split?[[0,openingLength]]:[[0,split],[at,5]];
+  }
   function cue(scene,party) {
-    const [id,length,speaker,written,sound]=sequences[scene.kind][scene.index];
-    const duo=party.length>1,zhang=party[0].id==='zhang';
-    let line=written;
-    if(id==='C04')line=duo?'云长、翼德，前去解围！我守乡道。':zhang?'翼德开路！云长随我护住乡民。':party[0].id==='guan'?'云长破阵！翼德随我护住乡民。':'前军告急！诸位将军，速去解围！';
-    if(id==='C05')line=duo?'兄弟并骑，随我破阵！':zhang?'燕人张飞在此！':'诸君随我来！';
+    const [id,length,who,written,sound]=sequences[scene.kind][scene.index];
+    let line=written,speaker=who;
+    if(id==='C04')line=company(party)[1];
+    if(id==='C05')[,,speaker,line]=company(party);
     return {id,length:Math.round(length*seconds),speaker,line,sound};
   }
   function advance(scene,party) {
@@ -75,7 +93,7 @@ const Director = (() => {
     if(id==='C05')return -580*(1-ease(local/119));
     return 0;
   }
-  return {start,cue,advance,camera,ease,sequences,titleVoices,titleCaptions};
+  return {start,cue,advance,camera,ease,sequences,portraitBeats,titleHit,audioPlan,titleCaptions,titleLength,openingLength};
 })();
 if(typeof module!=='undefined')module.exports=Director;
 
