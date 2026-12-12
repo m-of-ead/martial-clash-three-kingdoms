@@ -1,5 +1,13 @@
 # 涿郡破黄巾 · 第一章观片与试玩
 
+**2026-12-13　《听雷》**　[高清片头](https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/ink-2e6f6ed9.mp4) · [片头接入实战](https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/ink-2e6f6ed9-entry.mp4) · [游戏](https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/ink-2e6f6ed9/) · [审片要点与本轮证据](reviews/2026-12-13/README.md)
+
+![新版片名](reviews/2026-12-13/web-title.jpg)
+
+## 旧版存档
+
+以下为 12 月 12 日的观片记录。预览目录会更新，回看请使用当日保存的[开场](reviews/2026-12-12/opening.mp4)和[战斗](reviews/2026-12-12/chapter.mp4)。
+
 2026-12-12　评审版 `061dec65`　[在线试玩](https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/chapter-one/?v=061dec65) · [35 秒片头与出阵](https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/prologue-director.mp4?v=061dec65) · [从点将到战报](https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/chapter-one-film.mp4?v=061dec65) · [离线包](../../dist/3K-Warriors.zip)
 
 ![公网双人模式下的片名](reviews/2026-12-12/web-title.jpg)

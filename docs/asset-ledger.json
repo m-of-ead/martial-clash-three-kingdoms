@@ -795,11 +795,53 @@
       "scope": "prior",
       "recipe": "art/prompts.json / project source record"
     },
+    "art/prologue/barren.webp": {
+      "sha256": "01784d323f95cb92392a5aa7ebe60ca3bd0feaf108644766693edc10f456ca82",
+      "priorBlob": null,
+      "scope": "new",
+      "recipe": "docs/narrative/prologue/storyboard.md / tools/prologue-plates.cjs"
+    },
+    "art/prologue/cels.webp": {
+      "sha256": "b7513a475e8319e52272dd9f05b75fb81e4593a3456a4d2b2ae95df7dd359892",
+      "priorBlob": null,
+      "scope": "new",
+      "recipe": "docs/narrative/prologue/storyboard.md / tools/prologue-plates.cjs"
+    },
     "art/prologue/crowd.webp": {
       "sha256": "28e6d897a52a2c55ee3448bd6e1524a3391f7419c9622a237eb9554efc771338",
       "priorBlob": null,
       "scope": "new",
       "recipe": "docs/narrative/prologue/storyboard.md / tools/prologue_art.py"
+    },
+    "art/prologue/drum.webp": {
+      "sha256": "6a4a073d910a8a6278543d061abe4b1db02595ff3c9fdc351b8d4aba82dacff5",
+      "priorBlob": null,
+      "scope": "new",
+      "recipe": "docs/narrative/prologue/storyboard.md / tools/prologue-plates.cjs"
+    },
+    "art/prologue/empty.webp": {
+      "sha256": "cd6df39e5eee306b9b65a6df4ef72a66d572eeca0c73d097a49c4ba2daa4b28a",
+      "priorBlob": null,
+      "scope": "new",
+      "recipe": "docs/narrative/prologue/storyboard.md / tools/prologue-plates.cjs"
+    },
+    "art/prologue/flight.webp": {
+      "sha256": "a98f80df65917e73a657b515286bad24393d701c32dade0e0d900e9124ead883",
+      "priorBlob": null,
+      "scope": "new",
+      "recipe": "docs/narrative/prologue/storyboard.md / tools/prologue-plates.cjs"
+    },
+    "art/prologue/gate.webp": {
+      "sha256": "bfa4b6287260b9a0b10d70ab0f3a71412711e56fc94e5e0a14bcfbc0447ce548",
+      "priorBlob": null,
+      "scope": "new",
+      "recipe": "docs/narrative/prologue/storyboard.md / tools/prologue-plates.cjs"
+    },
+    "art/prologue/gilt.webp": {
+      "sha256": "d6db46b030dc401df7acf55cee8ebb367749acde63156ff7b9ea2e4e569cb13b",
+      "priorBlob": null,
+      "scope": "new",
+      "recipe": "docs/narrative/prologue/storyboard.md / tools/prologue-plates.cjs"
     },
     "art/prologue/grain.webp": {
       "sha256": "56b2f3a9688ea0db2c529f91ce89e64de82ecfe2697ae89f09bd46d1476b8977",
@@ -819,11 +861,35 @@
       "scope": "new",
       "recipe": "docs/narrative/prologue/storyboard.md / tools/prologue_art.py"
     },
+    "art/prologue/nightfall.webp": {
+      "sha256": "76592de4d16958a8a5bf328b53ddd13c713c7175615dc1f9b58df795cd57f090",
+      "priorBlob": null,
+      "scope": "new",
+      "recipe": "docs/narrative/prologue/storyboard.md / tools/prologue-plates.cjs"
+    },
+    "art/prologue/pass.webp": {
+      "sha256": "9ceba64996d3154082cb07b34092dd9be0c027411e96905d3ca5a142030ec25a",
+      "priorBlob": null,
+      "scope": "new",
+      "recipe": "docs/narrative/prologue/storyboard.md / tools/prologue-plates.cjs"
+    },
+    "art/prologue/pledge.webp": {
+      "sha256": "be2b4954ee15d439c70e255d1ae21d99b848141b2ddb701daf3efa6ad7af2ab7",
+      "priorBlob": null,
+      "scope": "new",
+      "recipe": "docs/narrative/prologue/storyboard.md / tools/prologue-plates.cjs"
+    },
     "art/prologue/riders.webp": {
       "sha256": "f65cc6ef7e8f9a2d36d85c9191a0206b6d084cd855e918904e6b08dc9b2704af",
       "priorBlob": null,
       "scope": "new",
       "recipe": "docs/narrative/prologue/storyboard.md / tools/prologue_art.py"
+    },
+    "art/prologue/summons.webp": {
+      "sha256": "1206a74989b67d358fa0fd69ad809c1673072edbcf678fab65a72b80fe8680b5",
+      "priorBlob": null,
+      "scope": "new",
+      "recipe": "docs/narrative/prologue/storyboard.md / tools/prologue-plates.cjs"
     },
     "art/prologue/title.webp": {
       "sha256": "20d112b5365c12e151d35d2a8eab3c27821b995ca2a0a1210da049f18e19147c",
@@ -831,8 +897,14 @@
       "scope": "new",
       "recipe": "docs/narrative/prologue/storyboard.md / tools/prologue_art.py"
     },
+    "art/prologue/torrent.webp": {
+      "sha256": "ececd95e71dc5acb163523fdc976307cb1186cba4d410c6e6269f13cc4e1b06d",
+      "priorBlob": null,
+      "scope": "new",
+      "recipe": "docs/narrative/prologue/storyboard.md / tools/prologue-plates.cjs"
+    },
     "art/prompts.json": {
-      "sha256": "5bb4def9a77ad65072a427a2c429f3bf9f3274bf2d44a45977183acbabe11d58",
+      "sha256": "baa778a367b7bb1bf56e422b4c85f6e2d7f447a38f7995641e7b8a89d2d021f9",
       "priorBlob": "99c7569284090f96f53d3b1798fe038766e2dd22",
       "scope": "revised",
       "recipe": "art/prompts.json / project source record"
@@ -938,6 +1010,114 @@
       "priorBlob": "e8547439f90d7e252ef5ab482087a529bd72c678",
       "scope": "prior",
       "recipe": "art/prompts.json / project source record"
+    },
+    "art/sound/booth/captain.flac": {
+      "sha256": "6301b8992c52ed682bc38a7608b559cc10433e1b9bfacd2731a35d6fbdd48f9f",
+      "priorBlob": null,
+      "scope": "new",
+      "recipe": "Qwen3-TTS VoiceDesign / art/sound/performance.json / art/sound/README.md"
+    },
+    "art/sound/booth/children.flac": {
+      "sha256": "eb9b10c464610073f7dff2238f8e0dd8597d5133ab08693298fb35239d2e6a3e",
+      "priorBlob": null,
+      "scope": "new",
+      "recipe": "Qwen3-TTS VoiceDesign / art/sound/performance.json / art/sound/README.md"
+    },
+    "art/sound/booth/command2.flac": {
+      "sha256": "beda89371affdb25fea6ccf6a3b5f92aa09218d65e6a7730f0832e00a0b148ff",
+      "priorBlob": null,
+      "scope": "new",
+      "recipe": "Qwen3-TTS VoiceDesign / art/sound/performance.json / art/sound/README.md"
+    },
+    "art/sound/booth/echo.flac": {
+      "sha256": "1ace368066e80b69c9489c47865e3575a7fe04f2e78df20108b9a0a1e943378a",
+      "priorBlob": null,
+      "scope": "new",
+      "recipe": "Qwen3-TTS VoiceDesign / art/sound/performance.json / art/sound/README.md"
+    },
+    "art/sound/booth/echo2.flac": {
+      "sha256": "d8546dac46ad247d5e617dc575949a1c9950612a028ecd66069f810cede1dccf",
+      "priorBlob": null,
+      "scope": "new",
+      "recipe": "Qwen3-TTS VoiceDesign / art/sound/performance.json / art/sound/README.md"
+    },
+    "art/sound/booth/echo3.flac": {
+      "sha256": "e06e7f3754620050e7a3b45e5325a849b487639a5eb789aad487896acd78d1e7",
+      "priorBlob": null,
+      "scope": "new",
+      "recipe": "Qwen3-TTS VoiceDesign / art/sound/performance.json / art/sound/README.md"
+    },
+    "art/sound/booth/lord.flac": {
+      "sha256": "b5f5ea3274efd28dd4792fc14582a6bbdb934f14f788658aa915881417dce49f",
+      "priorBlob": null,
+      "scope": "new",
+      "recipe": "Qwen3-TTS VoiceDesign / art/sound/performance.json / art/sound/README.md"
+    },
+    "art/sound/booth/move.flac": {
+      "sha256": "1aab30a691750b1f769b0fa6598706a9636b9b972780028bfac29596d6bb903d",
+      "priorBlob": null,
+      "scope": "new",
+      "recipe": "Qwen3-TTS VoiceDesign / art/sound/performance.json / art/sound/README.md"
+    },
+    "art/sound/booth/rioter.flac": {
+      "sha256": "29ce9f6c36431b0834d4df1fd7f931ed719c272b2e26fceeb17bcd03a456419a",
+      "priorBlob": null,
+      "scope": "new",
+      "recipe": "Qwen3-TTS VoiceDesign / art/sound/performance.json / art/sound/README.md"
+    },
+    "art/sound/booth/roar.flac": {
+      "sha256": "d234d982af1210ca5d34150a3f44dc3f6835f2f07ae64e0bb61c7b9ba025d2a4",
+      "priorBlob": null,
+      "scope": "new",
+      "recipe": "Qwen3-TTS VoiceDesign / art/sound/performance.json / art/sound/README.md"
+    },
+    "art/sound/booth/rumble.flac": {
+      "sha256": "a39edf49683a108caa08fb7e1f469136de8a4aede8b1243d8331f69d6f4070b0",
+      "priorBlob": null,
+      "scope": "new",
+      "recipe": "Qwen3-TTS VoiceDesign / art/sound/performance.json / art/sound/README.md"
+    },
+    "art/sound/booth/sage2.flac": {
+      "sha256": "c013fe7f0bc5dfaa0ddec883e09b708a2f6fe1431e9ab012bda0e664c7e7c69e",
+      "priorBlob": null,
+      "scope": "new",
+      "recipe": "Qwen3-TTS VoiceDesign / art/sound/performance.json / art/sound/README.md"
+    },
+    "art/sound/booth/shot.flac": {
+      "sha256": "a025b294b7a5c63974c7390e4275ff43b301156e71f13ad117bb58f0c1e580a9",
+      "priorBlob": null,
+      "scope": "new",
+      "recipe": "Qwen3-TTS VoiceDesign / art/sound/performance.json / art/sound/README.md"
+    },
+    "art/sound/booth/tiger.flac": {
+      "sha256": "c105eb4f596ad8ccbc5bd23ff07234008238f65d7af9e5aabdf5722ba6e89ebe",
+      "priorBlob": null,
+      "scope": "new",
+      "recipe": "Qwen3-TTS VoiceDesign / art/sound/performance.json / art/sound/README.md"
+    },
+    "art/sound/booth/west4.flac": {
+      "sha256": "388926cf699fea9bd9bd26e4ce936f6d285f22545ac90bffd44f14ec30657eeb",
+      "priorBlob": null,
+      "scope": "new",
+      "recipe": "Qwen3-TTS VoiceDesign / art/sound/performance.json / art/sound/README.md"
+    },
+    "art/sound/booth/win.flac": {
+      "sha256": "4e707cd14e6bac658e448b6e5de96d0f84cf148d1fc381f13298438afdfb1a35",
+      "priorBlob": null,
+      "scope": "new",
+      "recipe": "Qwen3-TTS VoiceDesign / art/sound/performance.json / art/sound/README.md"
+    },
+    "art/sound/booth/zhang.flac": {
+      "sha256": "0a9809667c30be86445da980d92df822313e09a9521c0715fbffe104962c3334",
+      "priorBlob": null,
+      "scope": "new",
+      "recipe": "Qwen3-TTS VoiceDesign / art/sound/performance.json / art/sound/README.md"
+    },
+    "art/sound/performance.json": {
+      "sha256": "7076d7e9d3210c0a4ad17207a1f129d3556eaa088455154570085eb8f54d0050",
+      "priorBlob": null,
+      "scope": "new",
+      "recipe": "Qwen3-TTS VoiceDesign / art/sound/performance.json / art/sound/README.md"
     },
     "art/title.webp": {
       "sha256": "0b5d563d691fee956b67f790cdf0975bac84fb3ef7a424429d0515820e699302",
@@ -1330,10 +1510,10 @@
       "recipe": "docs/narrative/chapter-01-production.md / tools/chapter_art.py / tools/chapter_voice.py"
     },
     "assets/ch01-voice.m4a": {
-      "sha256": "77df4f98dc24c0e5bbd7a4a5df2886a6699688c7d6669177ffa1f360f0b5294d",
+      "sha256": "1efca9e2d37a38bae50d13b28ff59732177e6a0875fe2a884abedd0d594011de",
       "priorBlob": null,
       "scope": "new",
-      "recipe": "docs/narrative/prologue/mix.md / tools/prologue_score.py / tools/chapter_voice.py / tools/zhuo_coda.py"
+      "recipe": "Shane Ivers / CC BY 4.0 / art/sound/README.md / tools/ink_score.py"
     },
     "assets/chapter-battles.webp": {
       "sha256": "a47d8cf503868743fe492d2edeb72e9bbc958ea8ec4dd1fdaa18d0233844dbc1",
@@ -1714,10 +1894,10 @@
       "recipe": "tools/art.py / project master pipeline"
     },
     "assets/overture.webp": {
-      "sha256": "4f2e654ce3826bfd3f51736ac3666767454f22c3a7f618af572194b4c063f0d5",
+      "sha256": "026a5350c84faad46faf670725d0bc76f7df94e282771d13a0e90ae5864b612c",
       "priorBlob": null,
       "scope": "new",
-      "recipe": "docs/narrative/prologue/storyboard.md / tools/prologue_art.py"
+      "recipe": "docs/narrative/prologue/storyboard.md / tools/prologue-plates.cjs"
     },
     "assets/pin.webp": {
       "sha256": "ce00b864af0db1bbcd1a437776912918c9e0ce771e1a3daee87daf029c35cdcf",
@@ -2025,11 +2205,17 @@
       "scope": "revised",
       "recipe": "tools/art.py / project master pipeline"
     },
+    "assets/zhuo-field.m4a": {
+      "sha256": "a09f785fc3806fbfbe172ee23c177148cea09aa06b9b6481e1c214b3116b18ab",
+      "priorBlob": null,
+      "scope": "new",
+      "recipe": "Shane Ivers / CC BY 4.0 / art/sound/README.md / tools/ink_score.py"
+    },
     "src/audio.js": {
-      "sha256": "2784c3b96b6c4791b8997e6812fc63898334317c56a69c8f830cc7c4762e8347",
+      "sha256": "006d242b7606c1f100fd715eec88e4a8515f7e52fb214a2658546daa2f283b5a",
       "priorBlob": "dda39c56e15f9f760b88be6d7e353da3c477871c",
       "scope": "revised",
-      "recipe": "src/audio.js / synthesis"
+      "recipe": "src/audio.js / mix clock, contact synthesis and field edit / art/sound/README.md"
     }
   }
 }

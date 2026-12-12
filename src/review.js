@@ -8,16 +8,32 @@ let selected=rows.some(([key])=>key===requestedModel)?requestedModel:'guan',i=0,
 for(let [id,n,cat] of rows){let b=document.createElement('button');b.dataset.model=id;b.innerHTML='<span>'+n+'</span><small>'+cat+'</small>';b.onclick=()=>choose(id);$('.roster-list').append(b)}
 let grid=$('#roster .grid');
 const gallery=document.createElement('section');gallery.className='gallery';grid.before(gallery);
-gallery.innerHTML='<div class="studio-top"><small>WARRIORS　/　六将同尺</small><button class="secondary" id="ink" aria-pressed="false">查看剪影</button></div><div class="lineup">'+K.heroes.map(h=>'<button data-who="'+h.id+'"><span class="stance-view"><img alt="'+h.name+'待命" src="assets/'+h.id+'-stand.webp"><canvas width="510" height="405" aria-hidden="true" hidden></canvas></span><b>'+h.name+'</b><small>'+h.signature+' ↗</small></button>').join('')+'</div><p>移到武将上可看出招，点选可查名技。触屏轻点预演，再点查看。</p>';
+gallery.innerHTML='<div class="studio-top"><small>WARRIORS　/　六将同尺</small><button class="secondary" id="ink" aria-pressed="false">查看剪影</button></div><div class="lineup">'+K.heroes.map(h=>'<button data-who="'+h.id+'"><span class="stance-view"><canvas aria-label="'+h.name+'待命" data-stance="'+h.id+'" width="510" height="405"></canvas><canvas class="demo" width="510" height="405" aria-hidden="true" hidden></canvas></span><b>'+h.name+'</b><small>'+h.signature+' ↗</small></button>').join('')+'</div><p>移到武将上可看出招，点选可查名技。触屏轻点预演，再点查看。</p>';
 $('#ink').onclick=e=>{let on=gallery.classList.toggle('ink');e.target.setAttribute('aria-pressed',on);e.target.textContent=on?'查看原画':'查看剪影'};
 const demoAtlases=new Map();
 function atlasFor(id){
  if(!demoAtlases.has(id)){const im=new Image();im.src='assets/'+id+'.webp';demoAtlases.set(id,im.decode().then(()=>im).catch(e=>{demoAtlases.delete(id);throw e}));}
  return demoAtlases.get(id);
 }
+// The gallery and dossier use the very same frame as an idle combatant.
+// Do not decode all six large sheets when the player enters the lobby.
+$('#roster').addEventListener('draw-stances',async()=>{
+ const pending=$$('canvas[data-stance]:not([data-ready])');
+ if(!pending.length)return;
+ await Promise.all(pending.map(async canvas=>{
+  const id=canvas.dataset.stance;
+  try{
+   const im=await atlasFor(id),c=canvas.getContext('2d');
+   const m=Poses.frames[id][0],d=m.density||Poses.density;
+   c.clearRect(0,0,510,405);
+   c.drawImage(im,...m.crop,Math.round((126-m.origin[0])*d),Math.round((263-m.origin[1])*d),m.crop[2],m.crop[3]);
+   canvas.dataset.ready='1';
+  }catch{toast('武将图鉴暂未加载完整，重进可再试');}
+ }));
+});
 let activePreview,armedTap;
 for(const b of $$('[data-who]')){
- const id=b.dataset.who,canvas=b.querySelector('canvas'),ctx=canvas.getContext('2d');
+ const id=b.dataset.who,canvas=b.querySelector('.demo'),ctx=canvas.getContext('2d');
  let generation=0,handle=0;
  const stop=()=>{generation++;clearTimeout(handle);canvas.hidden=true;delete b.dataset.pose;if(activePreview===stop)activePreview=null;};
  async function demonstrate(){

@@ -1,15 +1,29 @@
-// Original synthesized drum, plucked pentatonic motif and contact sounds.
+// Chapter one uses a continuous scored reel and two field passages.
+// The classic campaigns keep their own pentatonic music and contact sounds.
 const Music=(()=>{let ctx,bus,noise,on=true,beat=0,next=0;
 function wake(){if(!on)return;try{if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();bus=ctx.createGain();bus.gain.value=.32;bus.connect(ctx.destination);noise=ctx.createBuffer(1,ctx.sampleRate*.22,ctx.sampleRate);let a=noise.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;}ctx.resume().catch(()=>{});}catch{}}
 function tone(f,end,d,v,type='sine',delay=0){if(!on||!ctx||ctx.state!=='running')return;let t=ctx.currentTime+delay,g=ctx.createGain(),o;
 if(type==='noise'){o=ctx.createBufferSource();o.buffer=noise;}else{o=ctx.createOscillator();o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(end,t+d);}
 o.connect(g);g.connect(bus);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.start(t);o.stop(t+d+.01);o.onended=()=>{o.disconnect();g.disconnect()};}
-function event(k){if(k==='win'){
+function event(k){
+ if(!ctx||!on)return;
+ if(field&&k!=='win')return contact(k);
+ if(k==='win'){
  if(lastScene?.kind==='ending'){
-  // Ring independently of the ending mix, which cuts on the result screen.
+  // The seal answers the title instead of interrupting Liu Bei.
   silenceVoice();
-  strike('drum',.92,.52);strike('bronze',1,.61,.23);
-  strike('bow',1,.40,-.4);strike('bow',1.5,.34,.4);
+  if(voiceBuffer){
+   const cue=ctx.createBufferSource(),fader=ctx.createGain(),at=ctx.currentTime;
+   cue.buffer=voiceBuffer;cue.connect(fader);fader.connect(bus);
+   fader.gain.setValueAtTime(0,at);
+   fader.gain.linearRampToValueAtTime(2.35,at+.04);
+   fader.gain.setValueAtTime(2.35,at+1.43);
+   fader.gain.linearRampToValueAtTime(0,at+2.08);
+   cue.onended=()=>fader.disconnect();
+   cue.start(at,Director.titleHit-.072,2.08);voices.push(cue);
+  }else{
+   strike('drum',.92,.52);strike('bronze',1,.61,.23);
+  }
   return;
  }
  const melody=[[0,294],[.18,370],[.36,440],[.66,587],[1.13,494],[1.38,587]];
@@ -24,9 +38,30 @@ function event(k){if(k==='win'){
 function play(stage){if(field||!ctx||!on||ctx.currentTime<next)return;next=ctx.currentTime+.235-stage*.012;
 let n=[0,0,7,0,10,7,5,0,3,5,0,0,7,12,10,7][beat%16];if(beat%4===0||beat%8===7)tone(113,44,.28,.36);
 if(beat%2||n){let f=[147,165,131][stage]*2**(n/12);tone(f*1.02,f,.36,.13,'triangle');tone(f*2,f*2,.1,.065);}beat++;}
-// Zhuo uses the overture's D/A call. Cache the resonances once, then vary
+// Cache the battlefield resonances once, then vary
 // pitch, distance and accents independently of the frame rate.
-let palette,space,field,section=0;
+let palette,space,field;
+// Keep effects in the same space as the score. Avoid a pitched beep at
+// every input. Accent only the first contact in a tight cluster.
+let lastContact=-1,lastPeal=-1;
+function contact(k){
+ const now=ctx.currentTime,r=.93+.16*Math.random(),pan=.4*Math.random()-.2;
+ if(k==='swing'||k==='jump')strike('rush',r*(k==='jump'?.82:1.21),.48,pan);
+ if(k==='hit'||k==='hurt'){
+  if(now-lastContact<.043)return;
+  lastContact=now;
+  strike('knock',r*(k==='hurt'?.83:1),.9,pan);
+  strike('drum',r*(k==='hurt'?.74:1.11),.48,-pan);
+ }
+ if(k==='loot'||k==='drop')strike('chime',r*(k==='drop'?.57:1),.43,pan);
+ if(k==='thunder'&&now-lastPeal>.18){
+  lastPeal=now;strike('peal',r,.79,pan);strike('drum',.62,.64,-pan);
+ }
+ if(k==='challenge'||k==='fallen'||k==='return'){
+  strike('drum',r*.86,.68);
+  strike('bronze',k==='fallen'?.55:k==='return'?1.5:1,.42,pan);
+ }
+}
 function instruments(){
  const bank={};
  function sample(name,length,wave){
@@ -55,6 +90,22 @@ function instruments(){
   air=.92*air+.08*(Math.random()*2-1);
   return air*sin(1.848*t)**2;
  });
+ let low=0,mid=0;
+ function cloth(){
+  const n=Math.random()*2-1;
+  low+=.056*(n-low);mid+=.46*(n-mid);
+  return mid-low;
+ }
+ sample('rush',.28,t=>cloth()*Math.pow(sin(11.22*t),2)*.86);
+ sample('knock',.31,t=>Math.min(1,t*1600)*(
+   .34*sin(t*1378)*exp(-25*t)+.26*sin(t*3249)*exp(-47*t)+cloth()*.96*exp(-33*t)));
+ sample('peal',2.22,t=>{
+  const crack=(exp(-57*t)+.47*exp(-63*Math.abs(t-.113)))*cloth();
+  air+=.026*(mid-air);
+  return Math.min(1,t*640)*(crack*.75+air*3.4*exp(-1.63*t)*(1+.42*sin(27*t)));
+ });
+ sample('chime',.85,t=>Math.min(1,t*540)*exp(-7*t)*(
+   .29*sin(t*6120)+.24*sin(t*6177)+.21*sin(t*13673)+.2*cloth()*exp(-80*t)));
  return bank;
 }
 function strike(name,rate,level,pan=0){
@@ -69,110 +120,187 @@ function strike(name,rate,level,pan=0){
  }else amp.connect(space);
  src.start();
 }
-const marks=[[.06,'wind',.63,.14,-.6],[4.18,'wind',1.8,.16,.45],
-   [6.37,'drum',.8,.30],[8.8,'wind',1.3,.20,-.4],[13.45,'drum',1.2,.28],
-   [17.58,'wind',.88,.42,-.42],[17.96,'bow',.5,.38,.25],
-   [18.75,'drum',.85,.78],[18.75,'bronze',1,.56,.14],[18.81,'bronze',1.5,.26,-.48],
-   [19.57,'wind',.66,.20,.46],[22.58,'wind',1.1,.38,-.5],[23.25,'drum',.9,.44],
-   [23.63,'bronze',2.3,.16,-.47],[24.43,'bronze',2.9,.16,.62],[25.18,'drum',1.05,.31],
-   [26.14,'wind',.61,.36,.6],[27.5,'bow',.5,.42,-.32],[29.24,'bow',.75,.45,.34],
-   [30.75,'bow',1,.5,-.35],[32.25,'bow',1.5,.51,.16],[33.45,'drum',.86,.61]];
-function movement(scene){
- const now=scene.t/60;
- if(scene.kind==='opening'){
-  // Short pickup, full title downbeat and decay into the interior.
-  while(lastPulse+1<marks.length&&marks[lastPulse+1][0]<=now){
-   const [at,...sound]=marks[++lastPulse];if(now-at<.15)strike(...sound);
+// Imperial China Cinematic (Shane Ivers, CC BY 4.0). The handoff
+// continues the source at 157.40 s. Each call lasts two 4/4 bars at 100 bpm.
+// The cut carries 160 ms of handles per side. Adjacent calls overlap 160 ms
+// at unity sum, including at a non-contiguous join.
+const barPair=4.8,handle=.08,bookmarks=new WeakMap();
+let fieldBuffer,fieldTask,fieldElement,fieldMix;
+function stopField(save=false){
+ if(!field)return;
+ if(fieldMix){
+  const {out,live}=fieldMix,now=ctx.currentTime;
+  for(const part of live){
+   if(save&&part.at<=now&&part.at+barPair>now)
+    bookmarks.set(field,{index:part.index,skip:now-part.at});
+   if(!save){
+    try{part.src.stop(now+.12)}catch{}
+   }else part.src.stop();
   }
-  if(now>=29.25){
-   const step=Math.floor((now-29.25)/.18);
-   if(step!==lastCue&&step%4!==3)strike('drum',[2.3,3.2,2.7][step%4],step%4?.17:.29,Math.min(.42,(now-32)*.26));
-   lastCue=step;
-  }
- }else if(scene.kind==='ending'){
-  const pulse=Math.floor(now/1.5);
-  if(pulse!==lastPulse){
-   strike('bow',[1,.75,.67,.75,.5][pulse],.34,-.3);
-   if(!pulse)strike('wind',.53,.22,.48);
-   lastPulse=pulse;
-  }
- }else{
-  const pulse=Math.floor(now/.5);
-  if(pulse!==lastPulse){
-   if(!pulse)strike('bronze',.75,.58);
-   if(pulse%3===0)strike('bow',pulse===3?.47:.5,.53,.21);
-   strike('drum',pulse%2?1.35:.84,pulse%2?.22:.55);lastPulse=pulse;
-  }
+  if(save)out.disconnect();
+  // On a change of scene leave a short tail, but never carry a phrase
+  // into the next spoken line.
+  else out.gain.setTargetAtTime(0,now,.022);
+  fieldMix=null;
  }
+ if(fieldElement){
+  if(save)bookmarks.set(field,{file:fieldElement.currentTime});
+  fieldElement.pause();
+ }
+ field=null;
 }
-function skirmish(g){
- // Six places in order along the road, then the optional Zhang Jiao encounter.
+function callAfter(i,z,changed){
+ if(changed){
+  if(z===6||z===3)return i===4?5:4;
+  if(z===5)return 2;
+ }
+ // Under the bridge and at the storm, give the flute two full calls.
+ // The return to the strings always starts on a downbeat.
+ return i===5?(z===6?2:0):i+1;
+}
+function skirmish(g,bridgeAt){
+ if(ctx.state!=='running')return;
  const z=g.secretSeen?6:g.zone;
- if(field!==g||section!==z){
-  field=g;section=z;beat=0;next=ctx.currentTime;
+ const level=g.locked?1.54:1.17;
+ if(field!==g){
+  stopField();field=g;
  }
- if(ctx.currentTime<next)return;
- const n=beat++%16,pace=[.25,.25,.22,.27,.23,.20,.19][z];
- next=Math.max(next+pace,ctx.currentTime+.06);
- const root=[1,.89,.75,.67,.89,.5,.75][z];
- if(n%4===0){
-  const note=root*[1,1.5,1.333,beat%32<16?1.125:1][n/4];
-  strike('bow',note,g.locked?.42:.21,n===4?.24:-.23);
-  if(!n)strike('bow',root*.5,.34,.16);
- }
- if(!g.locked)return;
- if(n%4===0||n===7||z>=4&&n===14)strike('drum',n%4?1.34:.92,n%4?.26:.55);
- if(n===0&&z>=2)strike('bronze',root,.22,.36);
- if(beat%32===12||beat%32===15)strike('bronze',root*(n===11?2:1.5),.19,-.38);
- if(n===0&&z===3)strike('wind',.78,.26,-.55);
- if(z===5&&n%4===1)strike('drum',1.64,.24,.48);
- if(z===6&&n%4===1)strike('bronze',n%8===1?.5:1.33,.39,n<8?-.55:.55);
- if((z===2||z===5)&&n%4===2)strike('bow',root*2,.21,.35);
-}
-let voiceBuffer,voiceTask,voice,voiceEnd=0,element,lastScene,lastCue,lastPulse=-1;
-async function prepare(){
- if(location.protocol==='file:'){
-  if(!element){element=new Audio('assets/ch01-voice.m4a');element.preload='auto';element.load();}
+ if(!fieldBuffer){
+  if(fieldElement&&fieldElement.paused){
+   fieldElement.currentTime=bookmarks.get(g)?.file??1.56;
+   fieldElement.play().catch(()=>{});
+  }
+  if(fieldElement)fieldElement.volume=level*.32;
   return;
  }
- if(!ctx||voiceBuffer)return;
+ const now=ctx.currentTime;
+ if(!fieldMix){
+  const out=ctx.createGain();out.connect(bus);out.gain.value=level;
+  const start=bookmarks.get(g)||(z===0?{index:0,skip:1.4}:{index:z===5?2:z===3||z===6?4:0,skip:0});
+  bookmarks.delete(g);
+  fieldMix={out,level,live:new Set(),section:z,index:start.index,at:(bridgeAt??now)-start.skip,first:true};
+ }
+ const mix=fieldMix;
+ if(mix.level!==level){
+  mix.out.gain.setTargetAtTime(level,now,.13);mix.level=level;
+ }
+ if(mix.at>now+.36)return;
+ // A stalled paint must not create a backlog of late notes.
+ if(mix.at+barPair<=now){mix.at+=Math.floor((now-mix.at)/barPair)*barPair;}
+ const index=mix.first?mix.index:callAfter(mix.index,z,mix.section!==z);
+ const at=mix.at,end=at+barPair+handle;
+ const start=Math.max(now,bridgeAt!=null?bridgeAt-.245:at-(mix.first?0:handle));
+ const src=ctx.createBufferSource(),amp=ctx.createGain();
+ const part={index,at,src};
+ const offset=index<4?.16+index*barPair:19.68+(index-4)*barPair;
+ amp.gain.setValueAtTime(0,start);
+ const attack=bridgeAt!=null?.168:start<at?2*handle:.054;
+ const crest=Math.min(end-handle,start+attack);
+ amp.gain.linearRampToValueAtTime(1,crest);
+ amp.gain.setValueAtTime(1,Math.max(end-2*handle,crest));
+ amp.gain.linearRampToValueAtTime(0,end);
+ src.buffer=fieldBuffer;src.connect(amp);amp.connect(mix.out);
+ src.onended=()=>{amp.disconnect();mix.live.delete(part)};
+ src.start(start,offset+(start-at),end-start);
+ mix.live.add(part);
+ mix.section=z;mix.index=index;mix.at+=barPair;mix.first=false;
+}
+let voiceBuffer,voiceTask,voices=[],voiceOrigin=0,element,lastScene,plan;
+function fileTrack(){
+ if(!fieldElement){
+  fieldElement=new Audio('assets/zhuo-field.m4a');
+  fieldElement.loop=true;fieldElement.preload='auto';fieldElement.load();
+ }
+}
+async function decode(file){
+ const r=await fetch('assets/'+file+'.m4a');
+ if(!r.ok)throw Error('声音载入失败');
+ return ctx.decodeAudioData(await r.arrayBuffer());
+}
+async function prepare(){
+ if(!ctx||!on)return;
+ if(location.protocol==='file:'){
+  if(!element){element=new Audio('assets/ch01-voice.m4a');element.preload='auto';element.load();}
+  fileTrack();return;
+ }
  if(!palette)palette=instruments();
- if(!voiceTask)voiceTask=fetch('assets/ch01-voice.m4a').then(r=>{if(!r.ok)throw Error('旁白载入失败');return r.arrayBuffer()})
-  .then(bytes=>ctx.decodeAudioData(bytes)).then(decoded=>{voiceBuffer=decoded;}).finally(()=>voiceTask=null);
+ if(!fieldBuffer&&!fieldTask)fieldTask=decode('zhuo-field')
+  .then(b=>{fieldBuffer=b}).catch(fileTrack).finally(()=>fieldTask=null);
+ if(!voiceBuffer&&!voiceTask)voiceTask=decode('ch01-voice')
+  .then(b=>{voiceBuffer=b}).finally(()=>voiceTask=null);
+ // Never hold the first shot waiting for battle music.
  await voiceTask;
 }
-function silenceVoice(){
+function silenceVoice(save=false){
  if(space){space.disconnect();space=null;}
- field=null;
- if(voice){try{voice.stop()}catch{}voice.disconnect();voice=null;}
+ stopField(save&&!lastScene);
+ stopReel();
  if(element&&!element.paused)element.pause();
- lastScene=null;lastCue=null;lastPulse=-1;
+ lastScene=null;plan=null;
 }
 function sceneAudio(g){
  const scene=g?.opening;
  if(!scene||!on||!ctx){
-  if(lastScene||(field&&field!==g))silenceVoice();
+  if(lastScene?.kind==='opening'&&field===g&&fieldMix){
+   // The first bar of play already runs beneath the outgoing strings.
+   stopReel();lastScene=null;plan=null;
+  }
+  if(lastScene||(field&&(field!==g||g.state!=='fight'||!g.directed||!on)))
+   silenceVoice(!!g&&field===g&&g.state==='lost');
   if(g?.directed&&on&&ctx&&g.state==='fight')skirmish(g);
   return;
  }
- if(lastScene!==scene){silenceVoice();lastScene=scene;}
- movement(scene);
- if(scene.kind==='opening'||scene.kind==='ending'){
-  const openingLength=Director.sequences.opening.reduce((sum,row)=>sum+row[1],0);
-  const time=(scene.kind==='ending'?openingLength:0)+scene.t/60;
-  const end=scene.kind==='ending'?openingLength+Director.sequences.ending.reduce((sum,row)=>sum+row[1],0):openingLength;
-  const remain=end-time;
-  // The illustrated sequence, live shots and epilogue share one mix.
-  // Seek after a pause or a skipped scene without letting the epilogue leak into play.
-  if(voiceBuffer&&remain>.045&&(!voice||Math.abs(voiceEnd-ctx.currentTime-remain)>.28)){
-   if(voice){voice.stop();voice.disconnect();}
-   const gain=ctx.createGain();gain.gain.value=2.78;
-   voice=ctx.createBufferSource();voice.buffer=voiceBuffer;voice.connect(gain);gain.connect(bus);
-   voice.onended=()=>gain.disconnect();voice.start(0,time,remain);voiceEnd=ctx.currentTime+remain;
-  }else if(element&&remain>.045&&(element.paused||Math.abs(element.currentTime-time)>.28)){
-   element.currentTime=time;element.volume=.89;element.play().catch(()=>{});
+ if(lastScene!==scene){
+  silenceVoice();lastScene=scene;
+  plan=Director.audioPlan(scene.kind,K.party(g));
+ }
+ const elapsed=scene.t/60;
+ const remain=plan.reduce((sum,p)=>sum+p[1],0)-elapsed;
+ if(scene.kind==='opening'&&!g.screening&&fieldBuffer&&voices.length&&!field&&remain<.65)
+  skirmish(g,voiceOrigin+Director.openingLength);
+ if(remain<=.018)return;
+ if(voiceBuffer&&!voices.length&&ctx.state==='running'){
+  // Queue the two sections on one audio clock. The first 27.75 seconds
+  // never restart at the party-specific line, even on a slow display.
+  stopReel();
+  const now=ctx.currentTime;
+  voiceOrigin=now-elapsed;
+  let at=0;
+  for(const [start,span] of plan){
+   const skip=Math.max(0,elapsed-at);
+   if(skip<span){
+    const src=ctx.createBufferSource(),gain=ctx.createGain();
+    src.buffer=voiceBuffer;gain.gain.value=2.78;src.connect(gain);gain.connect(bus);
+    src.onended=()=>gain.disconnect();
+    src.start(now+Math.max(0,at-elapsed),start+skip,span-skip);
+    voices.push(src);
+   }
+   at+=span;
   }
-  return;
+ }else if(element){
+  // Direct file playback cannot fetch/decode a buffer on all platforms.
+  let local=elapsed;
+  for(const [start,span] of plan){
+   if(local<span){
+    const offset=start+local;
+    if(element.paused||Math.abs(element.currentTime-offset)>.18){
+     element.currentTime=offset;element.volume=.89;
+     if(element.paused)element.play().catch(()=>{});
+    }
+    break;
+   }
+   local-=span;
+  }
  }
 }
-return {wake,play,event,prepare,sceneAudio,silenceVoice,set(v){on=v;if(bus)bus.gain.value=v?.32:0;if(!on)silenceVoice()},sleep(){silenceVoice();if(ctx)ctx.suspend().catch(()=>{})}}})();
+function stopReel(){
+ for(const src of voices){try{src.stop()}catch{}src.disconnect();}
+ voices=[];voiceOrigin=0;
+}
+// Slow paints can skip a picture, never a syllable. A pause tears down
+// this clock and the next start establishes a new origin at the saved tick.
+function filmTime(scene){
+ if(!scene||scene!==lastScene||!voices.length||ctx.state!=='running')return null;
+ return ctx.currentTime-voiceOrigin;
+}
+return {wake,play,event,prepare,sceneAudio,filmTime,silenceVoice,set(v){on=v;if(bus)bus.gain.value=v?.32:0;if(!on)silenceVoice(true)},sleep(){silenceVoice(true);if(ctx)ctx.suspend().catch(()=>{})}}})();

@@ -1,0 +1,102 @@
+{
+  "frames": 2003,
+  "cues": [
+    {
+      "id": "P01",
+      "line": "我爹说，打了雷，就有雨了。",
+      "at": 0
+    },
+    {
+      "id": "P02",
+      "line": "可那天我听见的，是战鼓。",
+      "at": 4.457
+    },
+    {
+      "id": "P03",
+      "line": "",
+      "at": 8.959
+    },
+    {
+      "id": "P04",
+      "line": "爹背着我往外跑。只有他们三个，迎了上去。",
+      "at": 11.207
+    },
+    {
+      "id": "C01",
+      "line": "苍天已死！黄天当立！",
+      "at": 18.959
+    },
+    {
+      "id": "C02",
+      "line": "众将听令！一举击溃汉军！",
+      "at": 22.051
+    },
+    {
+      "id": "C03",
+      "line": "往西跑！拉住娃，别走散了！",
+      "at": 24.959
+    },
+    {
+      "id": "C04",
+      "line": "翼德开路，我护乡亲！",
+      "at": 28.088
+    },
+    {
+      "id": "C05",
+      "line": "且看俺的！",
+      "at": 30.96
+    }
+  ],
+  "zones": [
+    {
+      "index": 0,
+      "name": "乡亭",
+      "t": 0,
+      "at": 32.961
+    }
+  ],
+  "officers": [],
+  "dismounted": [],
+  "events": [],
+  "audioTracks": 1,
+  "size": [
+    1560,
+    780
+  ],
+  "reel": [
+    {
+      "offset": 0,
+      "span": 27.75,
+      "after": 0
+    },
+    {
+      "offset": 43.25,
+      "span": 5,
+      "after": 27.75
+    }
+  ],
+  "fieldStarts": [
+    {
+      "offset": 1.315000000000001,
+      "span": 3.7249999999999943,
+      "at": 32.505
+    }
+  ],
+  "party": [
+    "zhang"
+  ],
+  "state": "fight",
+  "deaths": 0,
+  "encounterTick": 141,
+  "elapsedSeconds": 35.32510000000894,
+  "p50FrameMs": 16.700000002980232,
+  "p95FrameMs": 18.700000002980232,
+  "zip": "2e6f6ed9db7e3b83a29023615afac15ddbf7d3719b25ed841935602680e8143e",
+  "errors": [],
+  "browser": "159.0.8154.58",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "input": "Real time at 60Hz using tests/pilot.js controls, no direct state edits. Touch through lobby, pick, deploy and revive."
+}

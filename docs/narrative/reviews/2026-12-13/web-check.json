@@ -1,0 +1,21 @@
+{
+  "base": "https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/ink-2e6f6ed9/",
+  "edition": "ink-60c4395863fe6176",
+  "zip": "2e6f6ed9db7e3b83a29023615afac15ddbf7d3719b25ed841935602680e8143e",
+  "browser": "159.0.8154.58",
+  "matched": 118,
+  "mismatch": [],
+  "screening": "open, skip, return",
+  "offlineAfterReload": true,
+  "opening": "我爹说，打了雷，就有雨了。",
+  "party": [
+    "guan",
+    "zhang"
+  ],
+  "time": 31,
+  "controls": [
+    "visible",
+    "visible"
+  ],
+  "errors": []
+}

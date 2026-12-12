@@ -1,3 +1,4 @@
+# Historical session only. To render the current release use tools/ink_score.py.
 """Produce a synchronized original score and Mandarin narration for the first chapter."""
 import argparse
 from pathlib import Path

@@ -229,8 +229,18 @@ function departure(g,s){
  }else if(scene.kind==='ending'){
   aftermath(g,scene);
  }else{
+  if(id==='C02'){
+   // Pull away from the voice of the commander to reveal the two lines.
+   // The move includes the scenery, shadows and entire troop.
+   c.save();
+   const push=reduced?1:1+.44*(1-Director.ease((t-52)/84));
+   c.translate(940,285);c.scale(push,push);c.translate(-940,-285);
+  }
+  field(g);
   if(id==='C02'||id==='C03'){
-   skirmish(g,scene.t);extra(g,'yan',1980,390,-1,t,{title:'程远志',mount:650,portrait:0});
+   skirmish(g,scene.t);extra(g,'yan',1980,390,-1,t,{title:'程远志',mount:650,portrait:0,
+    attack:id==='C02'?{mode:'signal',t}:null});
+   if(id==='C02')c.restore();
   }
   // Village.frame already culls on the left edge in screen coordinates.
   // A second camera offset used to make the last carrier vanish mid-road.
@@ -247,7 +257,10 @@ function departure(g,s){
    roadParty(g,t+2*93-shot.length);
    brothers(g,t,id);
   }
-  if(id==='C05')for(const e of g.enemies){c.save();c.translate(100*(1-Director.ease(t/119)),0);actor(g,e);c.restore();}
+  // The camera reveals the same positions, items and depth order the
+  // player will get on the first live tick. Nothing slides in on idle feet.
+  if(id==='C05')for(const o of [...g.items,...g.enemies].sort((a,b)=>a.y-b.y))
+   if(o.hp===undefined)prop(g,o);else actor(g,o);
   village(g,'near');
  }
  FirstChapter.caption(c,text,shot);
@@ -325,7 +338,7 @@ function village(g,plane){
 function zhuo(g){
  const im=art['scene-zhuo'],cam=g.cam;
  const left=Math.max(8,Math.min(im.width-968,120+cam*(.5+.00005*cam)));
- const t=(g.opening?.kind==='opening'?g.opening.t-2055:g.t+(g.opening?.t||g.challengeTime||0))/60;
+ const t=(g.opening?.kind==='opening'?g.opening.t-60*Director.openingLength:g.t+(g.opening?.t||g.challengeTime||0))/60;
  c.save();c.translate(-left,0);
  c.drawImage(im,0,0,im.width,302,0,0,im.width,302);
  for(const [x,y,w,h] of [[433,113,114,72],[2134,91,50,34],[2996,18,232,90]]){
@@ -483,7 +496,7 @@ function draw(g){
   const focus=1-Director.ease((g.opening.local-67)/137),s=1+(g.p2?.10:.24)*focus;
   c.translate(614,321);c.scale(s,s);c.translate(-614,-321);
  }
- if(!g.opening||g.opening.kind!=='ending'&&!['P01','P02','P03','P04','C01'].includes(Director.cue(g.opening,K.party(g)).id))field(g);
+ if(!g.opening||g.opening.kind==='challenge')field(g);
  if(g.opening){departure(g,s);c.restore();return;}
  const first=g.stage===Chronicle.first;
  if(first)roadParty(g);

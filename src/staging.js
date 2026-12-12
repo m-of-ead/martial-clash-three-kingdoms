@@ -144,6 +144,10 @@ function strokePose(id,a,stage,level,contact=false){
 function saddlePose(o,a,stage,level,back,contact=false){
  const id=o.look||o.id;
  if(o.title==='程远志'&&o.portrait===0){
+  // Cinematic signal. Lift on 听令, point on 一举, then lower the arm.
+  // Each exposure includes the whole rider on the same saddle anchor.
+  if(a?.mode==='signal')return ['command-cuts',
+    a.t<24?0:a.t<44?1:a.t<86?4:a.t<140?5:a.t<153?4:a.t<165?1:0];
   const key=!a||a.mode==='call'?0:stage===0?1:stage===1?(level?4:2):3;
   return ['command-cuts',key];
  }

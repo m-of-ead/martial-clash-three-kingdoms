@@ -1,0 +1,182 @@
+{
+  "zip": "2e6f6ed9db7e3b83a29023615afac15ddbf7d3719b25ed841935602680e8143e",
+  "edition": "ink-60c4395863fe6176",
+  "scenarios": [
+    "new player",
+    "paused and resumed",
+    "early return",
+    "offline full replay",
+    "first chapter pick",
+    "saved 2P restored"
+  ],
+  "cues": [
+    "P02",
+    "P02",
+    "P03",
+    "P04",
+    "P04",
+    "P04",
+    "P04",
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05"
+  ],
+  "elapsed": 33.252,
+  "drift": 0.014666666666666384,
+  "saveUnchanged": true,
+  "audio": [
+    {
+      "offset": 0,
+      "span": 32.75,
+      "source": 58.25
+    }
+  ],
+  "screens": [
+    {
+      "screen": [
+        844,
+        390
+      ],
+      "offset": 0,
+      "overflow": [
+        0,
+        0
+      ],
+      "visible": true,
+      "faces": true
+    },
+    {
+      "screen": [
+        320,
+        568
+      ],
+      "offset": 0,
+      "overflow": [
+        0,
+        0
+      ],
+      "visible": true,
+      "faces": true
+    },
+    {
+      "screen": [
+        375,
+        667
+      ],
+      "offset": 0,
+      "overflow": [
+        0,
+        0
+      ],
+      "visible": true,
+      "faces": true
+    },
+    {
+      "screen": [
+        390,
+        844
+      ],
+      "offset": 0,
+      "overflow": [
+        0,
+        0
+      ],
+      "visible": true,
+      "faces": true
+    },
+    {
+      "screen": [
+        568,
+        320
+      ],
+      "offset": 0,
+      "overflow": [
+        0,
+        0
+      ],
+      "visible": true,
+      "faces": true
+    },
+    {
+      "screen": [
+        667,
+        375
+      ],
+      "offset": 0,
+      "overflow": [
+        0,
+        0
+      ],
+      "visible": true,
+      "faces": true
+    },
+    {
+      "screen": [
+        740,
+        340
+      ],
+      "offset": 0,
+      "overflow": [
+        0,
+        0
+      ],
+      "visible": true,
+      "faces": true
+    },
+    {
+      "screen": [
+        896,
+        414
+      ],
+      "offset": 0,
+      "overflow": [
+        0,
+        0
+      ],
+      "visible": true,
+      "faces": true
+    },
+    {
+      "screen": [
+        1024,
+        600
+      ],
+      "offset": 0,
+      "overflow": [
+        0,
+        0
+      ],
+      "visible": true,
+      "faces": true
+    },
+    {
+      "screen": [
+        1366,
+        768
+      ],
+      "offset": 0,
+      "overflow": [
+        0,
+        0
+      ],
+      "visible": true,
+      "faces": true
+    },
+    {
+      "screen": [
+        768,
+        1024
+      ],
+      "offset": 0,
+      "overflow": [
+        0,
+        0
+      ],
+      "visible": true,
+      "faces": true
+    }
+  ],
+  "errors": []
+}

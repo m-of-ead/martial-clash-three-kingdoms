@@ -6,6 +6,16 @@
 
 [本机试玩包](dist/3K-Warriors.zip) · [原十一回逐项核对](docs/campaign-audit.md) · [十七回战役与敌将](docs/annals.md) · [历史参考](references/historical-reference/README.md) · [战役实测](docs/qa/annals.json) · [关羽马上下斩慢放](docs/qa/guan-stroke.gif)
 
+## 第一章 · 听雷
+
+[网页试玩](https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/ink-2e6f6ed9/) · [高清片头](https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/ink-2e6f6ed9.mp4) · [从片头到实战](https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/ink-2e6f6ed9-entry.mp4) · [第一章完整实录](https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/ink-2e6f6ed9-chapter.mp4) · [观片与复验](docs/narrative/reviews/2026-12-13/README.md)
+
+首页「观看序幕」可单独看完片头与三骑出阵，保留当前存档。「开始征战」从点将进入战斗。有进度的玩家可用「第一回点将」入口。
+
+Music: Imperial China Cinematic by Shane Ivers - [Silverman Sound](https://www.silvermansound.com)
+
+[原曲](https://www.silvermansound.com/free-music/imperial-china-cinematic) © 2016 Shane Ivers，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 节选、重新剪辑，与对白和拟音混合。
+
 ## 出阵
 
 解压后打开根目录的 `index.html`，或在解包目录执行 `python3 -m http.server 8000 --bind 127.0.0.1` 后访问本机 8000 端口。首次在 localhost 或 HTTPS 完成缓存后可离线重开。章节进度保存在当前浏览器。

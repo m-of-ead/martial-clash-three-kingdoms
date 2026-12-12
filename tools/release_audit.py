@@ -18,6 +18,8 @@ def sha(data):
 def inventory():
     paths = set(Path('art').glob('*.webp')) | set(Path('art').glob('*.json'))
     paths.update(Path('art/prologue').glob('*.webp'))
+    paths.update(Path('art/sound/booth').glob('*.flac'))
+    paths.add(Path('art/sound/performance.json'))
     paths.update(f for f in Path('assets').iterdir() if f.suffix in ('.png','.webp','.m4a'))
     paths.add(Path('src/audio.js'))
     return {p.as_posix(): sha(p.read_bytes()) for p in sorted(paths)}
@@ -26,10 +28,15 @@ def recipe(path):
     if Path(path).stem in ('zhuo-command','zhuo-river','scene-zhuo','ground-zhuo'):
         return 'tools/zhuo_art.py / art/prompts.json#zhuo_scroll'
     name = Path(path).stem
-    if path.startswith('art/prologue/') or name=='overture':
+    if name in ('overture','barren','empty','drum','summons','torrent','gate','pledge',
+                'pass','cels','gilt','nightfall','flight') and (path.startswith('art/prologue/') or name=='overture'):
+        return 'docs/narrative/prologue/storyboard.md / tools/prologue-plates.cjs'
+    if path.startswith('art/prologue/'):
         return 'docs/narrative/prologue/storyboard.md / tools/prologue_art.py'
-    if name=='ch01-voice':
-        return 'docs/narrative/prologue/mix.md / tools/prologue_score.py / tools/chapter_voice.py / tools/zhuo_coda.py'
+    if name in ('ch01-voice','zhuo-field'):
+        return 'Shane Ivers / CC BY 4.0 / art/sound/README.md / tools/ink_score.py'
+    if path.startswith('art/sound/'):
+        return 'Qwen3-TTS VoiceDesign / art/sound/performance.json / art/sound/README.md'
     if name.startswith('ch01-') or name in ('overture','chapter-cast','camp-ground'):
         return 'docs/narrative/chapter-01-production.md / tools/chapter_art.py / tools/chapter_voice.py'
     if name.endswith('-march') or path.startswith('assets/') and name in ('guard','archer','elite','levy','retainer','en'):
@@ -49,7 +56,7 @@ def recipe(path):
     if name == 'hero-cuts':
         return 'tools/hero_saddle_art.py'
     if name == 'audio':
-        return 'src/audio.js / synthesis'
+        return 'src/audio.js / mix clock, contact synthesis and field edit / art/sound/README.md'
     if path.startswith('assets/'):
         return 'tools/art.py / project master pipeline'
     return 'art/prompts.json / project source record'
@@ -82,6 +89,10 @@ def verify():
     assert inventory()=={k:v['sha256'] for k,v in files.items()},'asset inventory drift'
     package = Path('dist/3K-Warriors.zip')
     inv = json.loads(Path('dist/inventory.json').read_text())
+    for score in ['assets/ch01-voice.m4a','assets/zhuo-field.m4a']:
+        assert score in inv['files'] and score in files,score
+        for text in ('Shane Ivers','Imperial China Cinematic','https://creativecommons.org/licenses/by/4.0/'):
+            assert text.encode() in Path(score).read_bytes() and text in Path('ASSETS.txt').read_text(),text
     assert sha(package.read_bytes()) == inv['sha256'],'runtime digest'
     with zipfile.ZipFile(package) as z:
         names=z.namelist()
@@ -100,7 +111,7 @@ def verify():
 
 def export(dest):
     # Only the current worktree snapshot. Ignore local studies, authoring caches and archives.
-    allowed={'.js','.cjs','.css','.html','.webmanifest','.py','.md','.txt','.json','.webp','.png','.jpg','.gif','.webm','.sh','.m','.swift'}
+    allowed={'.js','.cjs','.css','.html','.webmanifest','.py','.md','.txt','.json','.webp','.png','.jpg','.gif','.webm','.mp4','.m4a','.flac','.sh','.m','.swift'}
     candidate = subprocess.check_output(['git','ls-files','-c','-o','--exclude-standard','-z']).decode().split('\0')
     with zipfile.ZipFile(dest,'x',zipfile.ZIP_DEFLATED) as z:
         for name in sorted(set(candidate)):

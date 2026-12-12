@@ -1,3 +1,4 @@
+# Historical session only. To render the current release use tools/ink_score.py.
 """Original title music for Zhuo. The score, speech and gameplay use one edit clock."""
 import functools
 import json

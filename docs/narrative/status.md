@@ -1,6 +1,6 @@
 # Narrative Development Status · 进度与证据台账
 
-更新于 2026-12-12。**第一章候选版已上线试玩，独立评审待进行。** [本轮录像、实测结果及下一步](zhuo-review.md)
+更新于 2026-12-13。**第一章《听雷》可试玩，独立评审待进行。** [本轮录像、实测结果及下一步](reviews/2026-12-13/README.md)
 上级：[长期目标](../../DEVELOPMENT-OBJECTIVE.md)；[首章导演脚本](chapter-01-yellow-turban.md)；[阶段计划](execution-plan.md)。
 
 现有可玩十一章为保留基线，读取 [chronicle.md](../chronicle.md) 与当前分支实际实现。建档时 main 已确认在 2fa75eaf7b845d80364f46c6e0afb811c13091be；历史研究分支基于 09f2503330a549e282e3a326398f49dc3c1d4f32 的资料库。这里的SHA是读取的历史基线，不代表最新开发提交或本次叙事实现。
@@ -9,10 +9,10 @@
 |---|---|---|
 | 01 Audit | 可玩基线复核 | 当前开发版有十七回，兼容旧存档；历史十一回记录保留 |
 | 02 Director | 已接入实战 | 同一时钟管理镜头、跳过、对话和控制交接 |
-| 03 Assets | 首章主要人物及连环画可评审 | [六人面貌](evidence/faces.jpg)及[图像来源和修订](chapter-01-production.md) |
-| 04 Opening | 配乐贯穿片名与实时演出 | [关羽](reviews/2026-12-12/opening.mp4)、[张飞](reviews/2026-12-12/zhang-entry.mp4)、[双人](reviews/2026-12-12/duo-entry.mp4) |
-| 05 Integration | 六段可玩，已录到隐藏战和战后 | [全程](reviews/2026-12-12/chapter.mp4)及[战报](reviews/2026-12-12/chapter-result.jpg) |
-| 06 Refinement | 校正撤离时的镜头位移、骑队间距、双人操作区和战报焦点 | [三组出阵](reviews/2026-12-12/riders.jpg)、[小屏检查](reviews/2026-12-12/mobile-zones.jpg) |
+| 03 Assets | 首章新增十二幅图层与原画，沿用实战母版 | [六人面貌](evidence/faces.jpg)及[图像来源和修订](chapter-01-production.md) |
+| 04 Opening | 幸存者回忆，18.75 秒片头接 14 秒演出 | [关羽](reviews/2026-12-13/opening.mp4)、[张飞](reviews/2026-12-13/zhang-entry.mp4)、[双人](reviews/2026-12-13/duo-entry.mp4) |
+| 05 Integration | 六段可玩，已录到隐藏战和战后 | [全程](reviews/2026-12-13/chapter.mp4)及[战报](reviews/2026-12-13/chapter-result.jpg) |
+| 06 Refinement | 校正撤离时的镜头位移、骑队间距、双人操作区和战报焦点 | [三组出阵](reviews/2026-12-13/riders.jpg)、[小屏检查](reviews/2026-12-13/mobile-zones.jpg) |
 | 07 Acceptance | 进行中 | Chrome、iPhone 模拟器已验证；独立玩家、真机、蓝牙手柄及权利评审待补 |
 | 08 Expansion | 未到门槛 | 第一章独立验收后继续正式关卡矩阵 |
 
@@ -63,3 +63,7 @@
 点将、图鉴和战役地图现可查到西川援粮。尚未招募时默认接应，可取消；漏招的战报可直接重返本回。第四阵粮关可见魏延与粮车，截粮先锋败退后，车夫推车通过。击败张任后写入招募结果。已入队的角色在故事中重访尚未登场的回目时显示相应原因。
 
 以十一回通关、7200 分、未招魏延的旧档，在横屏 Chrome（844 × 390）从地图重新点将，以黄忠从葭萌打到涪水，看到招募战报。刷新后魏延可在自由挑战出征，二号玩家不能重选同将，积分仍为 7200。另从新档跑完十七回，覆盖取消援粮、从图鉴重返西川和重新招募。[粮队过关](../qa/weiyan-grain-pass.jpg) · [招募战报](../qa/weiyan-recruited.jpg) · [离线实测](../qa/browser.json) · [可玩包](../../dist/inventory.json)
+
+### 2026-12-13 · 听雷，重新录音与实演
+
+用孩子长大后的回忆串起等雨、战鼓、张榜和三骑。已淘汰两份试音，改用一条连续合成男声和署名管弦曲。历经 18.75 秒序幕和 14 秒实时出阵，按玩家名单分四种答令。网页独立目录 `ink-2e6f6ed9` 已核对 118 项文件。预览提交 `3a2ca2c`。[录像、测试限制与复验说明](reviews/2026-12-13/README.md) · [分镜](prologue/storyboard.md) · [原声](prologue/mix.md)。仍需检视阵亡时的乐句、连打听感、关卡头像取景和真机流畅度。保留独立听审门槛。

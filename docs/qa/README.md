@@ -1,4 +1,15 @@
-# 先主传试玩版验收
+# 第一章《听雷》· 2026-12-13
+
+[当日录像与复现](../narrative/reviews/2026-12-13/README.md) · [双人触控](../narrative/reviews/2026-12-13/web-battle.jpg) · [片头与实战](../narrative/reviews/2026-12-13/opening.mp4)
+
+- `2e6f6ed9` 为本轮首次联网评审包，118 项。392 项单元与模拟回归测试通过。[线上包校验](../narrative/reviews/2026-12-13/web-check.json)完整匹配。断网重载，关羽和张飞同时出阵。
+- [观片入口实测](ink-screening.json)覆盖暂停、回厅、存档、完整离线播放、11 种点将尺寸。一次 305 毫秒阻塞后，声画时钟差约 15 毫秒。此值不包含蓝牙设备或扬声器延迟。
+- [Chrome](browser.json)和 [iPhone 17 模拟器](ios.json)走完十七回。[整身轮廓](mounted-continuity.json)未检出腰部断开。模拟器五秒实速样本每秒 34.2 次绘制、57.6 次逻辑更新，不能用旧版数值推算本轮真机表现。
+- [关卡与前传](annals.json)、[地图](campaign-map.jpg)、[十七位守将](enemy-faces.jpg)按新章序录取。检查发现黄忠等个别面部取景偏移。外放可懂度、真实触控、真人试听、权利评审保留开放。
+
+## 先主传试玩版验收 · 旧版数据
+
+同名通用 QA 文件随每次回归更新。下表数值属于原批次。
 
 [可玩包](../../dist/3K-Warriors.zip) · [逐关结果](annals.json) · [战役实景](annal-battles.jpg) · [行军图](annal-map.jpg) · [人物同尺](all-people.jpg)
 

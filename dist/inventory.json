@@ -1,11 +1,11 @@
 {
-  "sha256": "061dec653e449ce8f7723c1a279ea8b0f3b3c7ddcd66ad204fdd9983af68de51",
-  "compressed": 20570139,
-  "expanded": 20938758,
+  "sha256": "2e6f6ed9db7e3b83a29023615afac15ddbf7d3719b25ed841935602680e8143e",
+  "compressed": 20655762,
+  "expanded": 20965768,
   "files": {
     "ASSETS.txt": {
-      "size": 1512,
-      "sha256": "66356a04423a22d05a1d14fd1f9fee2ec8dc80aa0b197389999c529e490dbeaa"
+      "size": 1836,
+      "sha256": "89c57dbc2d63282ccd68769b2c5e5b243d9cdd1d6fe95c8e46c831c4e3072186"
     },
     "assets/admiral.webp": {
       "size": 277174,
@@ -40,8 +40,8 @@
       "sha256": "fb3ca786dd6abffa79415ea8f1488cc3a2b00d9ca428481479ebc924c6d1292f"
     },
     "assets/ch01-voice.m4a": {
-      "size": 379242,
-      "sha256": "77df4f98dc24c0e5bbd7a4a5df2886a6699688c7d6669177ffa1f360f0b5294d"
+      "size": 583797,
+      "sha256": "1efca9e2d37a38bae50d13b28ff59732177e6a0875fe2a884abedd0d594011de"
     },
     "assets/chapter-battles.webp": {
       "size": 490178,
@@ -50,10 +50,6 @@
     "assets/chapter-cast.webp": {
       "size": 851736,
       "sha256": "692de82ec4ad9c695dbe4123bc21167fc96858598030336ba092d7a1d4298478"
-    },
-    "assets/chronicle-1.webp": {
-      "size": 66580,
-      "sha256": "dc28cf6c0482e4a842ce97ff3d5ca17b705475f68572ec21335bb779671e84e3"
     },
     "assets/chronicle-10.webp": {
       "size": 89058,
@@ -67,10 +63,6 @@
       "size": 103696,
       "sha256": "fb1c8b546a1d87ca5e88cb39229aed6c43a307c5dbd502ebbf4069d4f52eacc1"
     },
-    "assets/chronicle-3.webp": {
-      "size": 59464,
-      "sha256": "f2f301434d1b2ca5d4a4bb824f218caadfb566f58e141b1343153c858c681f4e"
-    },
     "assets/chronicle-4.webp": {
       "size": 113716,
       "sha256": "0fdd8ffd10686904ce019019e54967525fb62a0700bd50ffe4e21e8be8c79546"
@@ -78,18 +70,6 @@
     "assets/chronicle-5.webp": {
       "size": 77150,
       "sha256": "3ce07282aec4c882a5e8612e7d3502799cc6e192f466cda8c92042815a78820d"
-    },
-    "assets/chronicle-6.webp": {
-      "size": 45166,
-      "sha256": "bd0fdc7c27d0adce4e6ebbaf8057717cbb1b78254edca14aab5eb1b2b57ef4fe"
-    },
-    "assets/chronicle-7.webp": {
-      "size": 60658,
-      "sha256": "8dbb0b3ef96653b62eeb1199351115cce2e6e1c67490d28ce25e1c942130dc38"
-    },
-    "assets/chronicle-8.webp": {
-      "size": 53800,
-      "sha256": "c66780b11b1431aaefc1178c265e41dfb6af1b37e88049b732fa6ffe8931acc7"
     },
     "assets/chronicle-9.webp": {
       "size": 130466,
@@ -167,10 +147,6 @@
       "size": 98174,
       "sha256": "d21b727a3d8953d698414f0f85d3d28fc8fa201588b27560cd082d6a7402e86b"
     },
-    "assets/guan-stand.webp": {
-      "size": 30332,
-      "sha256": "a042b5bb3755a87d2ff58fe2bee2da5f1367ab674c0443146001eac7e08c3ec1"
-    },
     "assets/guan.webp": {
       "size": 313418,
       "sha256": "7968b8282c42fd2ca022d85ba348e2ba2ccbdafcb24848ef1a223d92970fd315"
@@ -198,10 +174,6 @@
     "assets/huang-sig.webp": {
       "size": 94960,
       "sha256": "f16516d39bf8db78f478262aa5222eb4898b104162603f1f343a5063f17b839f"
-    },
-    "assets/huang-stand.webp": {
-      "size": 21582,
-      "sha256": "61a9e0cfa8c93caeb0b5d6d30967d591a0c264c972901a25652f2908c0a81271"
     },
     "assets/huang.webp": {
       "size": 188310,
@@ -251,10 +223,6 @@
       "size": 115662,
       "sha256": "56c454f3fc3c83c668ae9bef79f799b0e353214330ab099c3a3ede13b0320cb2"
     },
-    "assets/ma-stand.webp": {
-      "size": 22262,
-      "sha256": "98e4364f8b41853a5e2ff97e50a06e139df6c9c51b34bd5d3ca0f8de0a83b27f"
-    },
     "assets/ma.webp": {
       "size": 210670,
       "sha256": "a4ab89e821320ea583927b86ba4c15f2ed5cf945b576aaf08bebe0f2e58ce127"
@@ -268,8 +236,8 @@
       "sha256": "c5048d048207147c0acaf0d4447ea71cfcc262d0a5ff511c0831b381ff90471c"
     },
     "assets/overture.webp": {
-      "size": 595590,
-      "sha256": "4f2e654ce3826bfd3f51736ac3666767454f22c3a7f618af572194b4c063f0d5"
+      "size": 749110,
+      "sha256": "026a5350c84faad46faf670725d0bc76f7df94e282771d13a0e90ae5864b612c"
     },
     "assets/pin.webp": {
       "size": 184412,
@@ -391,10 +359,6 @@
       "size": 100552,
       "sha256": "4b3e79d76678b28672ab67cca0d47c4118ee87d77e88569ef9d2af79253dfc4a"
     },
-    "assets/wei-stand.webp": {
-      "size": 19430,
-      "sha256": "202c212f9c27e4b51285cc3ae2371f2c4a2015b7c9bfbdece136aa1a0368cd29"
-    },
     "assets/wei.webp": {
       "size": 203002,
       "sha256": "e8e67e223d32a34736edd78b57de9c3ebc27ec52a74857048f597d67c3b6b18d"
@@ -427,10 +391,6 @@
       "size": 133862,
       "sha256": "9443d0011572e9576c49f80dc56bd7d026360b3d0e239a8e6bd27add20274a16"
     },
-    "assets/zhang-stand.webp": {
-      "size": 28470,
-      "sha256": "7bcb5ca07c273fee4a0456eb11c562b271ecf764c5bfffe0f32c7ff8d268f288"
-    },
     "assets/zhang.webp": {
       "size": 265524,
       "sha256": "62bc1f137c90eaa21afdc9949971ee479481f4656954b087f6a777d6e66ca1b8"
@@ -451,33 +411,33 @@
       "size": 115094,
       "sha256": "7b4da4dbcaa901263d3929c9b69d765d542ebd664e83b4d76b7344c82b5c1602"
     },
-    "assets/zhao-stand.webp": {
-      "size": 27198,
-      "sha256": "f0f9471e619a844912a2b5955a627b4dcfb9147ede48cb729f28916de76df83c"
-    },
     "assets/zhao.webp": {
       "size": 276694,
       "sha256": "fecb4a241abd01e60ec628999af0b529acceb35e52aa32813821951359c03fa3"
     },
+    "assets/zhuo-field.m4a": {
+      "size": 144265,
+      "sha256": "a09f785fc3806fbfbe172ee23c177148cea09aa06b9b6481e1c214b3116b18ab"
+    },
     "index.html": {
-      "size": 4109,
-      "sha256": "f2802fdfd7edde42ab571f65f11b5ac828554417ed4f3f7be3d0db2cad9f038f"
+      "size": 4361,
+      "sha256": "d37c4826bb0bc612ac29ea2de80feb8ef2d5a4610d48b3a67db381b05dd6699d"
     },
     "manifest.webmanifest": {
       "size": 311,
       "sha256": "0c720a18b409a0c0fde0a6ec24a4e71215fe49645878724f9cea5bbe74e7879b"
     },
     "src/app.js": {
-      "size": 64842,
-      "sha256": "e93c408699c5043a46afe76feeb34d94ce3ecf388865b3552c3a917ecdcdd0db"
+      "size": 68930,
+      "sha256": "fc1d3cd13918aeff3e2099db9a728d318134de3ed0496e92b05f1ea4904c93dc"
     },
     "src/audio.js": {
-      "size": 9116,
-      "sha256": "2784c3b96b6c4791b8997e6812fc63898334317c56a69c8f830cc7c4762e8347"
+      "size": 13096,
+      "sha256": "006d242b7606c1f100fd715eec88e4a8515f7e52fb214a2658546daa2f283b5a"
     },
     "src/chronicle.js": {
-      "size": 50527,
-      "sha256": "55c8c0c0363fe0b72302fe29710e75c02aba497cd305899af1da7182eb87ddde"
+      "size": 50820,
+      "sha256": "86a5851a67de3b79f5348677fc4d95a95ae25b25b62d545449711dbc2d3d9ac0"
     },
     "src/duel.js": {
       "size": 2830,
@@ -488,32 +448,32 @@
       "sha256": "e4f85324b490c3d6a7b281da08a35917337bd8b7c968315c4086171329516bec"
     },
     "src/poses.js": {
-      "size": 201010,
-      "sha256": "4fa90279fb5c5c6b96ab9c292153151861e46e25caa545e56ac7f6a585689de1"
+      "size": 126666,
+      "sha256": "64baa7ee984890061059633a8325272930b9f1e5c66cda835a6959d9a014dc88"
     },
     "src/rects.js": {
       "size": 147,
       "sha256": "91a1bcf81192604d64dff07299a134fb9b57af1ed62bda10d4b8c68983310029"
     },
     "src/render.js": {
-      "size": 52801,
-      "sha256": "e13a2b025b9c56c97236af7fc33de8e7bac071471e86290c929d6d8f6b93444d"
+      "size": 68645,
+      "sha256": "e5e3f458f67fe75302740a4aa7252f4d81e6e391555b5efd2023a49c3b0b2dca"
     },
     "src/style.css": {
-      "size": 33239,
-      "sha256": "b96cdf165dfddab33dcbfe9985a94ff92118a42d43fb163cc2a8d06af71665ce"
+      "size": 41674,
+      "sha256": "fac562ad1f9db22fb53bf2807078cbb9ecd62a60a709a8d16b6f29b673a6899d"
     },
     "src/edition.js": {
-      "size": 11766,
-      "sha256": "ded04bec1cd99a8746f52e9cad358fd200d914ae021cafebfbd597651cc596e6"
+      "size": 12666,
+      "sha256": "7f719a4a5d279187d1842068d102c4624303046363b60d71025ebbb8b45720a5"
     },
     "LICENSE.txt": {
       "size": 1081,
       "sha256": "4f1d61fe47737884479c9630bd6693828f46ac3072613aab395091bac0845f98"
     },
     "sw.js": {
-      "size": 3680,
-      "sha256": "7a9accd07a3b54e7c2f1bc6c4b374dc8aad076c248ed398350a17f24ca06bcfe"
+      "size": 3520,
+      "sha256": "f7e4fdd306bb80dcbd745f280e352200f51d4eb8dcabbc7d9552552a490383a6"
     }
   }
 }

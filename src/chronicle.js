@@ -52,7 +52,7 @@ const itinerary=[
 const units={l:'levy',g:'guard',a:'archer',s:'retainer',e:'elite'};
 for(const [i,s] of chapters.entries()){
  const [site,lon,lat,labelX,labelY,episode]=itinerary[i];s.map={site,lon,lat,labelX,labelY};s.episode=episode;
- s.number=i+1;s.portrait=s.opener?11:i;s.officer??=s.skin;s.chief=s.boss;s.boss=s.skin;s.chiefs=[s.skin];s.extras=[];s.scene='chronicle-'+(i+1);s.battleScene='scene'+['-zhuo','-scroll-2',3,'-scroll-4','-scroll-5',9,11,3,'-scroll-9','-scroll-10','-scroll-11'][i];s.story=s.intro;
+ s.number=i+1;s.portrait=s.opener?11:i;s.officer??=s.skin;s.chief=s.boss;s.boss=s.skin;s.chiefs=[s.skin];s.extras=[];s.battleScene='scene'+['-zhuo','-scroll-2',3,'-scroll-4','-scroll-5',9,11,3,'-scroll-9','-scroll-10','-scroll-11'][i];s.scene=s.battleScene.replace('scene-scroll-','chronicle-');s.story=s.intro;
  s.zones=s.zones.split(' ');const rows=s.waves.split(' ').map(v=>v.split('/'));
  const parse=v=>Array.from(v||'',k=>k==='*'?s.skin:units[k]);
  s.waves=rows.map(v=>parse(v[0]));s.backup=rows.map(v=>parse(v[1]));

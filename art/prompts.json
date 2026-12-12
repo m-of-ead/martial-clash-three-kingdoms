@@ -358,5 +358,33 @@
     "battle": "ch01-yellow-line. Three full spear poses and three wicker shield and short dao poses. Coarse hemp, yellow headcloth and shoulder sash, tied hair. Match the original soldiers, actual height and perspective of scene-zhuo. Field enemies retain their own gait, grip and armature under the yellow cloth.",
     "aftermath": "ch01-after-field and ch01-relief. A quiet Zhuo village entrance after fighting, in the same ink and ochre colours as scene-zhuo. Shadows under the eaves, warm light on the road, no raised standards. A villager supporting an injured neighbour and an abandoned yellow standard are separate original paintings.",
     "recipe": "tools/chapter_art.py; tools/mobile_alpha.py"
+  },
+  "ink_overture": {
+    "purpose": "2026-12-13. 听雷. Production brief summaries for 12 original illustrated plates, 1774 x 887. All art/prologue/*.webp names below. Preserve existing ochre woodcut ink work and the same faces. No commercial game frames or film assets.",
+    "guide": [
+      "docs/roles/casting/index.json",
+      "docs/roles/casting/CONSISTENCY-PROTOCOL.md",
+      "references/historical-reference/visual-atlas/chapter-01.md"
+    ],
+    "panels": {
+      "barren": "P01. Red disk above a failed harvest, receding dry furrows, tiny family at the horizon. Observe the curb and support of VR-wellhead-bucket, raised granary in VR-granary-tower and low fencing in VR-ram-pen.",
+      "empty": "P01. Boy in a dark door looking into an empty bowl. Light catches the last grain. Keep the distant road and the father's silhouette.",
+      "drum": "P02. Cut on the circle of a single drum, warm skin against the dark clouds, space for a moving mallet.",
+      "summons": "P02. Zhang Jiao as spiritual leader looking out over his followers. Yellow headdress and streaming cloth, full beard, no flag or fist. VR-standing-musician for the crossed folds only.",
+      "torrent": "P02. Adult rebels stream across the hillside uphill to a troubled county seat. Different faces, turned backs and headbands instead of repeated profiles. Procession is fictional.",
+      "gate": "P03. Liu Bei in profile reading the unrolling public notice, bystanders looking towards the same paper. Existing chapter face, shoulder folds informed by VR-standing-musician.",
+      "flight": "P04. Same boy and father in tight profile on the road. Father looks left along the retreat, the child looks back right. VR-woman-figure and VR-standing-musician for cloth wrap and tie only.",
+      "pledge": "P04. Linked close-ups of Liu Bei, Guan Yu and Zhang Fei in the current game's blue, green and red. Different jaws, brows and facial hair. Keep hands away from the portrait edge.",
+      "pass": "P04. Layered ridge empty of new actors for real game horses, men and refugees. VR-horse-rider-green and VR-horse-cavalry-painted inform upright rider placement, VR-leitai-procession the offsets along the road.",
+      "cels": "Transparent effects for local stage motion, registered independently of the camera.",
+      "gilt": "Transparent gold lettering for the four simplified Chinese title characters 斗武三国. Rough brush starts and broken edges.",
+      "nightfall": "Red sun against closing ink and ridges to answer the opening circle. Dark reserve for the title."
+    },
+    "assembly": [
+      "tools/prologue-plates.cjs",
+      "src/first-chapter.js",
+      "src/render.js",
+      "tools/ink-film.cjs"
+    ]
   }
 }

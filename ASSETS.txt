@@ -7,9 +7,14 @@ Keep the existing MIT notice with the software. New contributions require
 recorded permission and a separate release decision.
 
 Chapter I development art: original illustrated plates and registered cast.
-Original scored opening and epilogue, with Mandarin narration rendered locally with the Kokoro v1.1-zh model (Apache-2.0),
-via sherpa-onnx. Model and museum reference photos remain production inputs.
-Shot references and production details: docs/narrative/chapter-01-production.md.
+Music: Imperial China Cinematic by Shane Ivers - https://www.silvermansound.com
+Source: https://www.silvermansound.com/free-music/imperial-china-cinematic
+Licensed under CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Excerpts were re-sequenced, edited and mixed with original dialogue and sound
+design for the Chapter I cinematics and battles (assets/ch01-voice.m4a and
+assets/zhuo-field.m4a). The music is excluded from the old CC0 notice.
+Mandarin dialogue rendered locally with Qwen3-TTS VoiceDesign.
+Production notes, voice credits and edit list in art/sound/README.md and tools/ink_score.py.
 
 --- Prior asset notice (verbatim) ---
 3K Warriors original project artwork and synthesized audio

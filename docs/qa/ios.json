@@ -1,111 +1,111 @@
 {
   "stages": [
     {
-      "continues": 0,
-      "score": 11430,
+      "continues": 1,
+      "score": 11150,
       "kills": 19,
       "stage": 12
     },
     {
       "continues": 0,
-      "score": 16995,
+      "score": 16715,
       "kills": 11,
       "stage": 23
     },
     {
       "continues": 0,
-      "score": 22400,
+      "score": 22120,
       "kills": 17,
       "stage": 13
     },
     {
       "continues": 0,
-      "score": 27620,
+      "score": 27340,
       "kills": 12,
       "stage": 24
     },
     {
       "continues": 0,
-      "score": 38840,
+      "score": 38560,
       "kills": 14,
       "stage": 25
     },
     {
       "continues": 0,
-      "score": 44735,
+      "score": 44455,
       "kills": 18,
       "stage": 14
     },
     {
       "continues": 0,
-      "score": 51145,
+      "score": 50865,
       "kills": 18,
       "stage": 15
     },
     {
       "continues": 0,
-      "score": 57460,
+      "score": 57180,
       "kills": 19,
       "stage": 16
     },
     {
       "continues": 0,
-      "score": 64270,
+      "score": 63990,
       "kills": 19,
       "stage": 17
     },
     {
       "continues": 0,
-      "score": 70885,
+      "score": 70605,
       "kills": 18,
       "stage": 18
     },
     {
       "continues": 0,
-      "score": 78760,
+      "score": 78480,
       "kills": 16,
       "stage": 19
     },
     {
       "continues": 0,
-      "score": 88045,
-      "kills": 20,
+      "score": 91135,
+      "kills": 21,
       "stage": 20
     },
     {
       "continues": 0,
-      "score": 93685,
+      "score": 96775,
       "kills": 8,
       "stage": 26
     },
     {
       "continues": 0,
-      "score": 99645,
+      "score": 102735,
       "kills": 9,
       "stage": 27
     },
     {
       "continues": 0,
-      "score": 108140,
+      "score": 111230,
       "kills": 19,
       "stage": 21
     },
     {
       "continues": 0,
-      "score": 115070,
+      "score": 118160,
       "kills": 10,
       "stage": 28
     },
     {
       "continues": 0,
-      "score": 127745,
+      "score": 130835,
       "kills": 25,
       "stage": 22
     }
   ],
-  "drawHz": 43.78248700519792,
+  "drawHz": 34.193161367726454,
+  "tickHz": 57.588482303539294,
   "phase": "done",
-  "tickHz": 56.97720911635346,
   "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148",
   "departure": true,
   "touchPoints": 5,
@@ -147,5 +147,5 @@
   ],
   "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-27-0",
   "device": "com.apple.CoreSimulator.SimDeviceType.iPhone-17",
-  "zip": "fccebfbf187b8b768e8726837dbb6fa3ac373bbff57c1517c6c58951d8220b02"
+  "zip": "2e6f6ed9db7e3b83a29023615afac15ddbf7d3719b25ed841935602680e8143e"
 }

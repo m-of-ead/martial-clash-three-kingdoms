@@ -1,3 +1,4 @@
+# Historical session only. To render the current release use tools/ink_score.py.
 """Rescore the fourteen live seconds between the title and handoff.
 
 From repository root: python3 tools/zhuo_coda.py --ffmpeg /path/to/ffmpeg

@@ -1,0 +1,20 @@
+[
+  {
+    "file": "overture.mp4",
+    "url": "https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/ink-2e6f6ed9.mp4",
+    "sha256": "3a17fad1b56d7d99646e1836a79086dfa1d74e459e83d41a1ab18dc580a0a9e0",
+    "bytes": 31313073
+  },
+  {
+    "file": "opening.mp4",
+    "url": "https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/ink-2e6f6ed9-entry.mp4",
+    "sha256": "fa21aad6c633fb5d1ab37d0d79103aa1d97337d25ce5d07f924b07268441ceec",
+    "bytes": 23732068
+  },
+  {
+    "file": "chapter.mp4",
+    "url": "https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/ink-2e6f6ed9-chapter.mp4",
+    "sha256": "e22ca7ce73b20f0aa46a0336087edd6c24a1b51c076220bcbb7cf0423957829e",
+    "bytes": 36915727
+  }
+]
