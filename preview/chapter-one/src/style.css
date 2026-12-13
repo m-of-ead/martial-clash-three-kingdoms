@@ -68,6 +68,7 @@ dialog:has(.versus){padding:0;border:2px solid #eabb6a;background:#171817;width:
 #leave-two{padding-inline:8px}.player-slots small{font-size:12px;letter-spacing:0}
 
 #touch2{display:none}
+#touch,#touch2{-webkit-tap-highlight-color:transparent}
 .pause-join{display:flex;align-items:center;gap:8px;margin-top:14px}
 .duo.touchable #touch,.duo.touchable #touch2{position:absolute;bottom:calc(env(safe-area-inset-bottom) + var(--offset));width:47%;display:flex;justify-content:space-between;align-items:end;pointer-events:none}
 .duo.touchable #touch{left:max(7px,env(safe-area-inset-left));right:auto}
