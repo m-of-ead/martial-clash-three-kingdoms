@@ -49,11 +49,30 @@ function create(hero=0,stage=0,score=0,options={}){
  else spawn(g);
  return g;
 }
+// Find a clear lane on the current road. A rescue still starts within a
+// step of the ally in X. A new rider has room to join a full horse behind.
+function rally(g,p,ally,rescue=false){
+ const origins=stages[g.stage].origins,left=origins[g.zone];
+ const near=Math.max(left+48,g.cam+46);
+ const far=Math.min(g.cam+910,g.locked?left+894:(origins[g.zone+1]??left)+372);
+ const span=rescue?43:p.mount||ally.mount?198:124;
+ const gap=rescue?70:40;
+ let cost=Infinity;
+ for(const side of [-1,1])for(const row of [-1,1]){
+  const x=clamp(ally.x+side*ally.face*span,near,far),y=ally.y+row*gap;
+  if(y<297||y>440)continue;
+  const crowd=g.enemies.some(e=>e.hp&&Math.abs(e.x-x)<92&&Math.abs(e.y-y)<42);
+  const rank=Math.max(0,span-Math.abs(x-ally.x))*(rescue?4:1)+(crowd?60:0)+
+   (x<g.cam+122||x>g.cam+830?36:0)+(side>0?8:0)+(row>0?2:0);
+  if(rank<cost){p.x=x;p.y=y;cost=rank;}
+ }
+}
 function join(g,hero){
  if(g.p2||!Number.isInteger(hero)||!heroes[hero]||g.p.hero===hero||g.state!=='fight')return false;
  const p=fighter(hero,g.stage,g.p.equipment,2);
- p.x=clamp(g.p.x+45,g.cam+50,g.cam+880);p.y=clamp(g.p.y-22,297,440);p.face=g.p.face;p.inv=60;
+ p.face=g.p.face;p.inv=60;
  if(g.stage===story.first&&!g.t){g.p.x=168;p.x=368;p.y=337;}
+ else rally(g,p,g.p);
  g.p2=p;g.controls2={prev:{},pending:{}};return true;
 }
 function party(g){return g.p2?[g.p,g.p2]:[g.p];}
@@ -229,7 +248,12 @@ function hurt(g,d,dir,heavy,p=g.p){if(p.inv||p.hp<=0||p.z>29)return;
  g.events.push('hurt');fx(g,p.x,p.y-80,'−'+d,'hurt');if(!p.hp){g.deaths++;g.events.push('fallen');p.z=0;p.vz=0;p.down=true;if(party(g).every(f=>!f.hp))g.state='lost';}}
 function physics(o){o.walk=0;for(let k of ['inv','cd','stun','dead'])if(o[k]>0)o[k]--;if(!o.stun)o.down=false;if(o.land)o.land--;if(o.vz||o.z){o.z=Math.max(0,o.z+o.vz);if(!o.z)o.land=5;o.vz=o.z?o.vz-.62:0;}
  o.x+=o.push;o.push=Math.abs(o.push)<.1?0:o.push*.8;}
-function walk(o,x,y,v){let m=Math.hypot(x,y);if(m){o.x+=v*x/m;o.y=clamp(o.y+v*(o.mount?.35:.69)*y/m,297,440);o.walk=v;o.stride=(o.stride||0)+v;}}
+function walk(o,x,y,v){
+ const m=Math.hypot(x,y);if(!m)return;
+ if(o.slot){o.stepX=o.x;o.stepY=o.y;}
+ else o.stride=(o.stride||0)+v;
+ o.x+=v*x/m;o.y=clamp(o.y+v*(o.mount?.35:.69)*y/m,297,440);o.walk=v;
+}
 // Only active foot travel advances the infantry gait. World pushes and camera
 // scrolling are external to the walk, and arena edges can consume a requested step.
 function marchFoot(g,e,x,y,speed){
@@ -533,8 +557,7 @@ function revive(g,slot){
  const p=slot===1?g.p:g.p2,ally=slot===1?g.p2:g.p;
  if(p.hp||!ally.hp)return false;
  const fresh=fighter(p.hero,g.stage,p.equipment,slot);
- fresh.x=clamp(ally.x-32*ally.face,g.cam+45,g.cam+900);
- fresh.y=clamp(ally.y+(slot===2?16:-16),297,440);fresh.face=ally.face;fresh.inv=100;
+ rally(g,fresh,ally,true);fresh.face=ally.face;fresh.inv=100;
  if(slot===1){g.p=fresh;g.pending={};g.prev={};g.lastX=0;g.backAt=g.waveAt=g.upAt=g.downAt=null;}
  else {g.p2=fresh;g.controls2={prev:{},pending:{}};}
  g.items=g.items.filter(i=>!((i.id==='weapon'||i.fromPlayer)&&i.slot===slot));
@@ -596,6 +619,23 @@ function tick(g,input={},second={}){
   const first=Math.max(0,(beforeX[0]-g.p.x)*dir),second=Math.max(0,(g.p2.x-beforeX[1])*dir);
   const share=first+second?first/(first+second):.5;
   g.p.x+=dir*excess*share;g.p2.x-=dir*excess*(1-share);
+  // Only brake a following horse in the last stretch of a sealed lane.
+  // Never push an idle ally, constrain a turn or block the next zone.
+  if(g.locked&&g.p.mount&&g.p2.mount&&g.p.face===g.p2.face&&Math.abs(g.p.y-g.p2.y)<52){
+   const d=g.p.face,edge=left+(d>0?900:42);
+   const k=(beforeX[1]-beforeX[0])*d>0?0:1,back=live[k],front=live[1-k],u=k?two.u:one.u;
+   if((edge-front.x)*d<82&&u.x*d>0&&!u.y&&back.walk&&!back.z&&!back.attack){
+    const cut=Math.min(back.walk,(back.x-beforeX[k])*d,140-(edge-back.x)*d);
+    if(cut>0)back.x-=cut*d;
+   }
+  }
+ }
+ // Base the pose and recorded footfalls on travel after all road and party
+ // limits. Knockback occurs before stepX. An attack cannot add extra beats.
+ for(const p of live)if(p.walk){
+  const distance=Math.hypot(p.x-p.stepX,(p.y-p.stepY)/(p.mount?.35:.69));
+  p.walk=distance<.01?0:Math.min(p.walk,distance);
+  p.stride=(p.stride||0)+p.walk;
  }
  for(let e of g.enemies){enemy(g,e);if(!e.retreat&&!e.departed)e.x=clamp(e.x,left+38,left+908);}
  const departed=g.enemies.some(e=>e.departed);
@@ -684,7 +724,9 @@ function tick(g,input={},second={}){
  }
  let delta=target-g.cam;g.cam+=Math.abs(delta)<.1?delta:clamp(delta*.24,-7,7);
 }
-function resume(g){if(g.state!=='lost')return;for(const p of party(g))p.paralyzedUntil=0;for(const p of party(g)){const x=g.p2?clamp(p.x,g.cam+100,g.cam+825):p.x;Object.assign(p,base(p.id,x,p.y,p.max),{inv:100,queue:0,sigQueue:0,mount:0,link:0});if(p.equipment){Object.assign(p,{armed:true,mount:650,turnUntil:0,rideForwardAt:null,returnQueued:false,drawTicks:0,charged:false,drive:0,qi:65});}}g.items=g.items.filter(i=>i.id!=='weapon'&&!i.fromPlayer);g.state='fight';if(g.reserves>0)g.reserves--;else g.continues=(g.continues||0)+1;g.freeze=0;g.shots=[];}
+function resume(g){if(g.state!=='lost')return;for(const p of party(g))p.paralyzedUntil=0;for(const p of party(g)){const x=g.p2?clamp(p.x,g.cam+100,g.cam+825):p.x;Object.assign(p,base(p.id,x,p.y,p.max),{inv:100,queue:0,sigQueue:0,mount:0,link:0});if(p.equipment){Object.assign(p,{armed:true,mount:650,turnUntil:0,rideForwardAt:null,returnQueued:false,drawTicks:0,charged:false,drive:0,qi:65});}}
+ if(g.p2&&Math.abs(g.p.x-g.p2.x)<128&&Math.abs(g.p.y-g.p2.y)<68)rally(g,g.p2,g.p);
+ g.items=g.items.filter(i=>i.id!=='weapon'&&!i.fromPlayer);g.state='fight';if(g.reserves>0)g.reserves--;else g.continues=(g.continues||0)+1;g.freeze=0;g.shots=[];}
 function lineup(){
  const people=visual.cast.filter(r=>['武将','敌兵','主将','前锋'].includes(r[2])).map(([id,name,role])=>[id,name,role,story.chapters.find(s=>s.chief===name)?.portrait??(name==='曹操'?5:name==='张角'?12:-1)]);
  const captains=story.chapters.filter(s=>!people.some(r=>r[1]===s.chief)).map(s=>[s.officer,s.chief,s.name,s.portrait]);

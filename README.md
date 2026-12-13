@@ -8,7 +8,7 @@
 
 ## 第一章 · 听雷
 
-[网页试玩](https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/ink-ab3a709f/) · [手机片头](https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/ink-ab3a709f-phone.mp4) · [高清片头](https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/ink-ab3a709f.mp4) · [从片头到实战](https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/ink-ab3a709f-entry.mp4) · [第一章完整实录](https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/ink-ab3a709f-chapter.mp4) · [观片与复验](docs/narrative/reviews/2026-12-13/README.md)
+[网页试玩](https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/ink-153929e1/) · [手机片头](https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/ink-153929e1-phone.mp4) · [高清片头](https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/ink-153929e1.mp4) · [从片头到实战](https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/ink-153929e1-entry.mp4) · [第一章完整实录](https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/ink-153929e1-chapter.mp4) · [观片与复验](docs/narrative/reviews/2026-12-13/README.md)
 
 首页「观看序幕」可单独看完片头与三骑出阵，保留当前存档。「开始征战」从点将进入战斗。有进度的玩家可用「第一回点将」入口。
 

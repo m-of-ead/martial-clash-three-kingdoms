@@ -2,11 +2,12 @@
 
 [当日录像与复现](../narrative/reviews/2026-12-13/README.md) · [双人触控](../narrative/reviews/2026-12-13/web-battle.jpg) · [片头与实战](../narrative/reviews/2026-12-13/opening.mp4)
 
-- `ab3a709f` 为本轮评审包，119 项。399 项单元与模拟回归测试通过。[线上包校验](../narrative/reviews/2026-12-13/web-check.json)逐字节匹配。断网重载，关羽和张飞同时出阵。独立影片中，两个片头均定位到 16.85 秒，入场片定位到 32.76 秒，全程定位到 94.4 秒。[四份视频的解码与校验](../narrative/reviews/2026-12-13/web-films.json)
-- [观片入口](ink-screening.json)覆盖暂停、回厅、存档、完整离线播放、11 种点将尺寸。一次 305 毫秒阻塞后，声画时钟差约 15 毫秒。此值不包含蓝牙设备或扬声器延迟。
-- [Chrome](browser.json)和 [iPhone 17 模拟器](ios.json)走完十七回。[整身轮廓](mounted-continuity.json)未检出腰部断开。完整经过九段片头与入场后，iOS 模拟器五秒实速样本每秒 40.0 次绘制、60.2 次逻辑更新。[跳过片头的另一次冷启动](ios-skip.json)为 57.6 和 59.8。两轮的先后关系与上一版相反。完整实录中的双人入场第 95 百分位帧间隔 33.4 毫秒，需在真实设备复测。
+- `153929e1` 为本轮评审包，119 项。405 项单元与模拟回归测试通过。[线上包校验](../narrative/reviews/2026-12-13/web-check.json)逐字节匹配。断网重载，关羽和张飞同时出阵。独立影片中，两个片头均定位到 16.85 秒，入场片定位到 32.76 秒，全程定位到 94.4 秒。[四份视频的解码与校验](../narrative/reviews/2026-12-13/web-films.json)
+- [观片入口](ink-screening.json)覆盖暂停、回厅、存档、完整离线播放、11 种点将尺寸。一次 305 毫秒阻塞后，声画时钟差约 9.3 毫秒。此值不包含蓝牙设备或扬声器延迟。
+- [Chrome](browser.json)和 [iPhone 17 模拟器](ios.json)走完十七回。[整身轮廓](mounted-continuity.json)未检出腰部断开。完整经过九段片头与入场后，iOS 模拟器五秒实速样本每秒 58.6 次绘制、60.0 次逻辑更新。[跳过片头的另一次冷启动](ios-skip.json)为 58.6 和 61.0。五秒短样本受起止时刻及主机负载影响。完整实录中的双人入场第 95 百分位帧间隔 33.4 毫秒，需在真实设备复测。
 - [关卡与前传](annals.json)、[地图](campaign-map.jpg)、[十七位守将](enemy-faces.jpg)按新章序录取。战斗头像与审阅图共用眼睛位置，复查黄忠等人的取景。预切骑手整身图，按出战名单选择性保留，未对躯干或下肢做单独旋转。
-- [上一版测试和记录](https://github.com/m-of-ead/martial-clash-three-kingdoms/tree/a01dd1a64dfa460976ba4c67f32af63dcf5d67c1/docs/qa)保留在原提交。真人听感、手机外放、真实触控、蓝牙手柄及发行权利仍待独立复核。
+- [粮场双人画面前后对照](../narrative/reviews/2026-12-13/coop/README.md)记录 667 × 375 横屏的增援、边界收步与交错。另有受控的[单人复活](duo-revive.jpg)和[两套触控](duo-touch.jpg)。
+- [上一版测试和记录](https://github.com/m-of-ead/martial-clash-three-kingdoms/tree/b0dc4540316f2ebd9d5abfa26a5d434d2bbe6b88/docs/qa)保留在原提交。真人听感、手机外放、真实触控、蓝牙手柄及发行权利仍待独立复核。
 
 ## 先主传试玩版验收 · 旧版数据
 

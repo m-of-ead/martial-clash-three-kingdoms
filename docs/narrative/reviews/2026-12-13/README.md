@@ -1,12 +1,14 @@
 # 听雷 · 涿郡第一章观片记录
 
-[手机片头](https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/ink-ab3a709f-phone.mp4) · [18.75 秒高清片头](https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/ink-ab3a709f.mp4) · [35 秒游戏开场](https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/ink-ab3a709f-entry.mp4) · [从点将到战报](https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/ink-ab3a709f-chapter.mp4) · [网页试玩](https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/ink-ab3a709f/)
+[手机片头](https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/ink-153929e1-phone.mp4) · [18.75 秒高清片头](https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/ink-153929e1.mp4) · [35 秒游戏开场](https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/ink-153929e1-entry.mp4) · [从点将到战报](https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/ink-153929e1-chapter.mp4) · [网页试玩](https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/ink-153929e1/)
 
 在首页点「观看序幕」，完整看完回到大厅。选「开始征战」可在同一镜头中直接接手。前者保留已有进度。预览目录按版本隔开，避开旧离线缓存。
 
 ![三段画面与首章实录](screening.jpg)
 
-同一场戏的两次剪辑可直接比较。[上次男声与配乐](https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/ink-2e6f6ed9.mp4) · [本次《听雷》](https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/ink-ab3a709f.mp4) · [上次全套实拍记录](https://github.com/m-of-ead/martial-clash-three-kingdoms/tree/a01dd1a64dfa460976ba4c67f32af63dcf5d67c1/docs/narrative/reviews/2026-12-13)
+同一场戏的两次剪辑可直接比较。[上次男声与配乐](https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/ink-2e6f6ed9.mp4) · [本次《听雷》](https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/ink-153929e1.mp4) · [上次全套实拍记录](https://github.com/m-of-ead/martial-clash-three-kingdoms/tree/a01dd1a64dfa460976ba4c67f32af63dcf5d67c1/docs/narrative/reviews/2026-12-13)
+
+本次包与[上次混音](https://github.com/m-of-ead/martial-clash-three-kingdoms/tree/b0dc4540316f2ebd9d5abfa26a5d434d2bbe6b88/docs/narrative/reviews/2026-12-13)使用相同的两份独立片头。新增内容在实战。查看[粮场增援与边界对照](coop/README.md)，或在[全程实录](chapter.mp4)中从约第 34 秒起听第一段蹄声。
 
 ## 这一次从孩子的听觉开始
 
@@ -30,25 +32,27 @@
 
 | 到达 | 地点 | 行动结果 |
 |---|---|---|
-| 32.76 秒 | 乡亭 | 关羽接手，36.74 秒程远志拨马还营 |
-| 38.98 秒 | 粮场 | 清开路口 |
-| 46.41 秒 | 田陌 | 邓茂拦路，54.11 秒败阵 |
-| 56.56 秒 | 土桥 | 护住过桥退路 |
-| 63.91 秒 | 烽堠 | 68.84 秒程远志阵前叫战 |
-| 72.36 秒 | 围栅 | 无阵亡击败程远志。82.68 秒张角出场，92.68 秒天公显圣，109.19 秒万雷归地 |
-| 117.82 秒 | 村口 | 隐藏战中阵亡三次后获胜，救伤员、会合，124.84 秒见战报 |
+| 32.95 秒 | 乡亭 | 关羽接手，36.93 秒程远志拨马还营 |
+| 39.17 秒 | 粮场 | 清开路口 |
+| 46.60 秒 | 田陌 | 邓茂拦路，54.30 秒败阵 |
+| 56.75 秒 | 土桥 | 护住过桥退路 |
+| 64.10 秒 | 烽堠 | 69.03 秒程远志阵前叫战 |
+| 72.55 秒 | 围栅 | 无阵亡击败程远志。82.87 秒张角出场，92.90 秒天公显圣，109.43 秒万雷归地 |
+| 118.10 秒 | 村口 | 隐藏战中阵亡三次后获胜，救伤员、会合，125.13 秒见战报 |
 
 [关羽记录](guan-play.json) · [张飞记录](zhang-play.json) · [双人记录](duo-play.json) · [实测响度](levels.json) · [双人触控画面](web-battle.jpg) · [公网核对](web-check.json) · [放映文件校验](web-films.json)
 
-本次评审包 `ab3a709f`，119 项，20,705,336 字节，解压 20,963,280 字节。三次 Chrome 录制的帧间隔第 95 百分位依次为 18.2、18.3、33.4 毫秒。双人录制有轻微掉帧。手机端的预期流畅度仍需真机实测。
+本次评审包 `153929e1`，119 项，20,706,374 字节，解压 20,966,000 字节。三次 Chrome 录制的帧间隔第 95 百分位依次为 17.5、17.4、33.4 毫秒。双人录制有轻微掉帧。手机端的预期流畅度仍需真机实测。
 
-iPhone 17 模拟器在静音条件下采到完整九段，共 33.154 秒。其后首战五秒采样为每秒 40.0 次绘制、60.2 次逻辑更新。另一次跳过片头的独立运行是 57.6、59.8。此前同类复测的快慢顺序相反，无法将差距归因于跳过片头。[完整](../../../qa/ios.json) · [跳过](../../../qa/ios-skip.json)。这两次均自动跑完十七回，首战取样后加速验证进度。实机视频来自 Chrome。
+iPhone 17 模拟器在静音条件下采到完整九段，共 32.829 秒。其后首战五秒采样为每秒 58.6 次绘制、60.0 次逻辑更新。另一次跳过片头的独立运行是 58.6、61.0。五秒短样本用于发现明显卡顿，不能判定两种启动方式的性能优劣。[完整](../../../qa/ios.json) · [跳过](../../../qa/ios-skip.json)。这两次均自动跑完十七回，首战取样后加速验证进度。实机视频来自 Chrome。
 
 把实录折成单声道，衰减 230 Hz 以下和 7.5 kHz 以上，再听了父亲的尾音、八人应答和三骑出阵。人声可辨，低雷的存在感随低频变少。小扬声器的真实动态范围、真人对表演的判断及独立发行评审仍然开放。
 
 ## 复验
 
-从同一局录屏重新导出 21 项，20 项与存档逐字节一致。手机片头两次按码率上限重压，画面 SSIM 为 0.97765，音轨、帧数和时长一致。复验网页用已发布的成片校验值。手机和高清片头的 AAC 码流 SHA-256 均为 `ef015b3695841f429971412cb27fb0be45764d19a744717c151c355d3d7addc4`。
+本次同一批单人和双人录屏导出两遍。十九份截图、实战录像和操作记录逐字节相同。五段响度分析也完全一致，归档的 [levels.json](levels.json) 额外保留两份独立片头的响度。第一章全程录像长 129.67 秒，片头结束、第一战接管和隐藏战变身可分别在约 20.25、34.45 和 94.4 秒复查。
+
+上次独立片头复验时，从同一局录屏重新导出 21 项，20 项与存档逐字节一致。手机片头两次按码率上限重压，画面 SSIM 为 0.97765，音轨、帧数和时长一致。复验网页用已发布的成片校验值。手机和高清片头的 AAC 码流 SHA-256 均为 `ef015b3695841f429971412cb27fb0be45764d19a744717c151c355d3d7addc4`。
 
 ```sh
 node tests/record-chapter.cjs guan /tmp/zhuo-takes
@@ -56,7 +60,7 @@ node tests/record-chapter.cjs zhang /tmp/zhuo-takes
 node tests/record-chapter.cjs duo /tmp/zhuo-takes
 # 先按 art/sound/README.md 制作高清放映件
 python3 tools/ink_review.py /tmp/zhuo-takes /tmp/zhuo-review --ffmpeg ffmpeg --master /tmp/zhuo-audio/overture.mp4
-node tests/published-screening.cjs https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/ink-ab3a709f/ /tmp/zhuo-web
+node tests/published-screening.cjs https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/ink-153929e1/ /tmp/zhuo-web
 # 下面使用仓库留存的四份成片和本版网页核验记录
 node tests/published-films.cjs docs/narrative/reviews/2026-12-13
 ```

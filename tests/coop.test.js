@@ -43,3 +43,73 @@ test('mid-battle join keeps the encounter and the shared supply intact',()=>{
  assert.equal(K.join(g,1),true);assert.equal(K.join(g,3),false);
  assert.deepEqual([g.zone,g.t,g.score,g.p.hp,g.enemies[0].hp],before);
 });
+test('reinforcements choose a different row behind the player or take an open side at either boundary',()=>{
+ for(const stage of [12,13,20])for(const x of [42,480,900])for(const y of [297,371,440])for(const face of [-1,1]){
+  const g=K.create(2,stage);g.t=60;
+  Object.assign(g.p,{x,y,face});
+  const before={...g.p};
+  assert.ok(K.join(g,0));
+  assert.deepEqual(g.p,before);
+  assert.ok(Math.abs(g.p2.x-x)>=172);
+  assert.equal(Math.abs(g.p2.y-y),40);
+  assert.equal(g.p2.face,face);
+  assert.ok(g.p2.x>=48&&g.p2.x<=894&&g.p2.y>=297&&g.p2.y<=440);
+ }
+ const g=K.create(0,12);g.t=90;
+ Object.assign(g.p,{x:500,y:375,face:1});
+ g.enemies=[{x:302,y:335,hp:30}];K.join(g,2);
+ assert.ok(g.p2.x<g.p.x);assert.ok(g.p2.y>g.p.y);
+});
+test('each revival stays next to the surviving rider in a different lane even when surrounded',()=>{
+ for(const slot of [1,2])for(const x of [42,882,450])for(const y of [297,369,440]){
+  const g=duo(),ally=slot===2?g.p:g.p2;
+  Object.assign(ally,{x,y});(slot===1?g.p:g.p2).hp=0;
+  g.enemies=[{hp:20,x:x<450?x+110:x-110,y:y<370?y+70:y-70}];
+  assert.ok(K.revive(g,slot));
+  const dist=Math.abs(g.p.x-g.p2.x);
+  assert.ok(dist>=32&&dist<=45);assert.equal(Math.abs(g.p.y-g.p2.y),70);
+  assert.equal(ally.x,x);assert.equal(ally.y,y);
+ }
+});
+test('a simultaneous continue restores both horses and clears a shared fall point',()=>{
+ const g=duo();g.state='lost';
+ for(const p of K.party(g))Object.assign(p,{hp:0,mount:0,x:330,y:433});
+ K.resume(g);assert.equal(g.p.x,330);
+ assert.ok(Math.abs(g.p.x-g.p2.x)>170);assert.equal(Math.abs(g.p.y-g.p2.y),40);
+ assert.ok(g.p.mount&&g.p2.mount);assert.equal(g.reserves,1);
+});
+test('mounted partners can cross freely in the road, then brake separately at either sealed boundary',()=>{
+ for(const d of [-1,1])for(const slot of [1,2]){
+  const g=duo(),a=slot===1?g.p:g.p2,b=slot===1?g.p2:g.p;
+  const edge=d>0?900:42;
+  g.enemies.forEach(e=>e.stun=2000);
+  Object.assign(a,{x:edge,y:359,face:d});Object.assign(b,{x:edge-d*230,y:359,face:d});
+  const tick=u=>K.tick(g,slot===1?{}:u,slot===1?u:{});
+  for(let i=0;i<40;i++)tick({x:d});
+  assert.equal(a.x,edge);assert.equal(Math.abs(b.x-a.x),140);
+  const stride=b.stride;
+  tick({x:d});assert.equal(b.walk,0);assert.equal(b.stride,stride);
+  tick({x:d,y:1});assert.ok(Math.abs(b.x-a.x)<140&&b.y>a.y);
+  Object.assign(a,{x:480});Object.assign(b,{x:480-d*10});
+  for(let i=0;i<6;i++)tick({x:d});
+  assert.ok((b.x-a.x)*d>0);
+ }
+});
+test('onward movement stays open when the encounter ends',()=>{
+ const g=duo();g.enemies=[];g.relief=true;g.locked=false;
+ Object.assign(g.p,{x:899,y:363});Object.assign(g.p2,{x:755,y:363});
+ for(let i=0;i<18;i++)K.tick(g,{x:1},{x:1});
+ assert.ok(g.p.x>900&&g.p2.x>810);
+});
+test('pushing into walls or the camera tether cannot play walking poses or footfalls',()=>{
+ for(const mount of [0,650]){
+  const g=K.create(0,12);g.enemies.forEach(e=>e.stun=500);
+  Object.assign(g.p,{x:42,y:440,mount,stride:45});
+  for(let i=0;i<40;i++)K.tick(g,{x:-1,y:1});
+  assert.equal(g.p.walk,0);assert.equal(g.p.stride,45);
+  K.join(g,2);Object.assign(g.p2,{x:802,mount,stride:137});
+  for(let i=0;i<20;i++)K.tick(g,{}, {x:1});
+  assert.equal(g.p2.walk,0);assert.equal(g.p2.stride,137);
+  K.tick(g,{}, {x:-1});assert.ok(g.p2.stride>137);
+ }
+});

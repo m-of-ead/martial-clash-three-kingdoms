@@ -93,6 +93,7 @@ function actor(g,o,p=g.p===o||g.p2===o){
  if(StageArt.aiming(o)&&top.id!=='hero-cuts'&&top.id!=='strokes'&&a.t<=a.startup){let v=StageArt.nock(o);drawArrow(v.x-g.cam,v.y,v.dir,v.length,v.slope);}
  if(o.command&&Duel.exposed(o))text('隙',x,y+faceY,14,gold,'center');
  c.restore();
+ if(p&&g.p2&&!g.opening)return o.hp?{x,y:y+faceY,foot:o.y,slot:o.slot,mount:o.mount}:null;
  if(p&&(g.t<120||g.p2))text((o.slot||1)+'P ▾',x,y+faceY,13,o.slot===2?'#96e6ff':gold,'center');
  if(!p&&o.hp&&o.hp<o.max&&!(g.stage===Chronicle.first&&o.command)){
   rect(x-21,y+faceY-9,42,4,'#251b19');rect(x-20,y+faceY-8,40*o.hp/o.max,2,'#ff7844');
@@ -489,6 +490,27 @@ function roadOrder(g){
  if(g.zone===3)return g.blocked?'清开桥头':'掩护后军过桥';
  return ['护住退路',g.relief?'击退来援':'守住存粮','破邓茂前阵'][g.zone];
 }
+// The highest mounted heads reach the old score line. Keep both players'
+// information in the sky, with the same positions for equipment, HP and qi.
+function pairHeader(g,s,cue,order){
+ for(const p of [g.p,g.p2]){
+  const two=p.slot===2,x=two?647:24,ink=two?'#96e6ff':gold,h=K.heroes[p.hero];
+  const kit=!p.hp?'阵亡':p.classic?h.signature:p.armed?K.gear[p.hero].name:'徒手';
+  text(p.slot+'P  '+h.name,x,22,19,ink);
+  text(kit,x+87,21,13,cream);
+  text(p.hp+' / '+p.max,x+222,21,13,cream,'right');
+  rect(x,27,222,10,two?'#879ca4':'#b59d71');
+  rect(x+1,28,220,8,'#281c16');rect(x+2,29,218*p.hp/p.max,6,two?'#3fadd2':'#d54d33');
+  if(p.hp&&!p.classic){
+   rect(x,42,134,5,'#281c16');rect(x,42,134*p.qi/100,5,ink);
+   const note=p.id==='ma'?'马势 '+Math.round(p.drive||0):p.drawTicks>=26?'满弓':p.qi>=50?'绝技就绪':'蓄气';
+   text(note+'  '+Math.floor(p.qi),x+222,49,11,ink,'right');
+  }
+ }
+ const life=g.reserves==null?'':'  ·  余命 '+g.reserves;
+ text(cue?cue.title:s.name+life+'  ·  '+String(g.score).padStart(7,'0'),456,20,14,gold,'center');
+ text(cue?cue.line:s.zones[g.zone]+'   ·   '+order,456,44,18,cream,'center');
+}
 function draw(g){
  let w=Math.min(1920,Math.max(960,Math.round(canvas.clientWidth*(devicePixelRatio||1)/2)*2));if(canvas.width!==w){canvas.width=w;canvas.height=w/2;}
  c.setTransform(w/960,0,0,w/960,0,0);
@@ -535,7 +557,34 @@ function draw(g){
   else people.push(item);
  }
  people.push(...g.enemies,...K.party(g));
- for(let o of people.sort((a,b)=>a.y-b.y))if(o.hp===undefined)prop(g,o);else if(o.hp||o===p||o.dead)actor(g,o);
+ const tags=[];
+ for(const o of people.sort((a,b)=>a.y-b.y)){
+  if(o.hp===undefined)prop(g,o);
+  else if(o.hp||o===p||o.dead){
+   const tag=actor(g,o);if(tag)tags.push(tag);
+  }
+ }
+ // Both riders may cross in either direction. Keep the far player's mark
+ // above the near horse even when the sprites share a saddle position.
+ for(const tag of tags){
+  // Switch on lane depth, not the alternating up/down bob of each gait.
+  const bossRow=tag.x>309&&tag.x<692&&g.enemies.some(e=>e.command&&e.hp);
+  tag.below=tag.foot<(tag.mount?335:297)+(bossRow?31:0)||tag.y<(bossRow?96:65);
+  if(tag.below)tag.y=tag.foot+23;
+ }
+ if(tags.length===2){
+  const [a,b]=tags.sort((a,b)=>a.x-b.x||a.slot-b.slot);
+  if(b.x-a.x<46&&a.below===b.below&&(!a.below||Math.abs(a.foot-b.foot)<23)){
+   const mid=Math.max(47,Math.min(913,(a.x+b.x)/2));
+   a.x=mid-23;b.x=mid+23;
+   a.y=b.y=a.below?Math.max(a.y,b.y):Math.min(a.y,b.y);
+  }
+ }
+ for(let {x,y,slot,below} of tags){
+  x=Math.round(Math.max(22,Math.min(938,x)));y=Math.round(y);
+  rect(x-20,y-14,40,18,'#150f0cbb');
+  text(slot+(below?'P ▴':'P ▾'),x,y,14,slot===2?'#96e6ff':gold,'center');
+ }
  if(g.beacon?.state==='watching'){
   const d=g.beacon.drum;
   rect(d.x-g.cam-28,d.y-99,56,25,'#231509e0');
@@ -555,24 +604,20 @@ function draw(g){
  if(s.battleScene==='scene-zhuo')village(g,'near');
  else {let offset=Math.floor(g.cam*1.32/3200);for(let j=offset;j<=offset+1;j++)scenery(g,'near',near.map(([i,x,y,w])=>[i,x+j*3200,y,w]));}
  c.restore();let grad=c.createLinearGradient(0,0,0,115);grad.addColorStop(0,'#100f0eeb');grad.addColorStop(1,'#120e0b00');rect(0,0,960,115,grad);
+ const cue=first&&g.moment?.until>g.t?g.moment:null;
+ const order=first?roadOrder(g):(g.zone+1)+' / '+s.zones.length;
+ if(g.p2)pairHeader(g,s,cue,order);
+ else{
  text(h.name,24,34,23);text('1P / '+h.en,83,31,h.en.length>9?10:12,gold);text(p.hp+' / '+p.max,248,33,11,cream,'right');
  rect(24,44,226,11,'#b59d71');rect(25,45,224,9,'#332822');rect(26,46,222*p.hp/p.max,7,'#d54d33');
  rect(24,61,140,5,'#3c3430');rect(24,61,140*(p.classic?1:p.qi/100),5,gold);text(p.classic?h.signature:p.qi>=50?'绝技就绪':'蓄气',175,67,10,gold);
- const cue=first&&g.moment?.until>g.t?g.moment:null;
  text(cue?cue.title:'CHAPTER   '+String(s.index!=null?s.index+1:s.number).padStart(2,'0')+'    /    '+s.name,480,29,14,gold,'center');
- const order=first?roadOrder(g):(g.zone+1)+' / '+s.zones.length;
  text(cue?cue.line:s.zones[g.zone]+'   ·   '+order,480,54,18,cream,'center');
- if(g.p2){
-  const two=g.p2,who=K.heroes[two.hero],blue='#8fdcf6';
-  text('2P　'+who.name,652,32,20,blue);text(two.hp+' / '+two.max,870,32,12,cream,'right');
-  rect(652,44,218,11,'#879ca4');rect(653,45,216,9,'#213038');rect(654,46,214*two.hp/two.max,7,'#3fadd2');
-  rect(652,61,139,5,'#283339');rect(652,61,139*two.qi/100,5,blue);
-  text(two.hp?(two.armed?K.gear[two.hero].name:'徒手'):'阵亡',870,70,12,blue,'right');
-  text('合计 '+String(g.score).padStart(7,'0'),480,74,12,gold,'center');
- }else{text('S C O R E',855,27,10,gold,'right');text(String(g.score).padStart(7,'0'),855,53,24,cream,'right');}
+ text('S C O R E',855,27,10,gold,'right');text(String(g.score).padStart(7,'0'),855,53,24,cream,'right');
  if(p.story){let extra=p.id==='ma'?'　马势 '+Math.round(p.drive||0):p.id==='huang'&&p.drawTicks>=26?'　满弓':'';text((p.armed?K.gear[g.hero].name:'徒手')+'　余命 '+g.reserves+'　气 '+Math.floor(p.qi)+extra,24,83,12,gold);}
+ }
  let bosses=g.enemies.filter(e=>e.command&&e.hp);
- bosses.forEach((boss,i)=>{let y=(g.p2?80:67)+25*i;
+ bosses.forEach((boss,i)=>{let y=(g.p2?52:67)+25*i;
   if(boss.gateFace!=null&&art['gate-officers']){
    const n=boss.gateFace;
    c.drawImage(art['gate-officers'],n%3*160,Math.floor(n/3)*160,160,160,337,y-1,23,23);

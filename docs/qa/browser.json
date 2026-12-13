@@ -1,5 +1,5 @@
 {
-  "zip": "ab3a709fc36e0cc026cc1a219496bb9c545e3c0b18042cbc9668ea092c37893a",
+  "zip": "153929e1a89e4aacf3d24213a21b81171787eb52f8b8beef69ef0f0f3a2718fe",
   "errors": [],
   "external": [],
   "checks": [
@@ -204,27 +204,27 @@
   ],
   "browser": "159.0.8154.58",
   "phone": {
-    "draws": 181,
-    "drawCallsPerSecond": 60.33735582372159,
-    "drawCpuP95Ms": 1.0999999940395355,
+    "draws": 173,
+    "drawCallsPerSecond": 57.67051136742449,
+    "drawCpuP95Ms": 1.199999988079071,
     "samples": 180,
-    "meanRafHz": 60.00400026668445,
+    "meanRafHz": 60.00400026668444,
     "p95Ms": 16.700000000000273,
     "maxMs": 16.800000000000182
   },
   "landscape": {
     "draws": 181,
     "drawCallsPerSecond": 60.335344511483726,
-    "drawCpuP95Ms": 1,
+    "drawCpuP95Ms": 1.2999999821186066,
     "samples": 180,
     "meanRafHz": 60.0020000666689,
-    "p95Ms": 16.799999999999955,
+    "p95Ms": 16.700000000000273,
     "maxMs": 16.800000000000182
   },
   "android": {
     "draws": 181,
     "drawCallsPerSecond": 60.33534451148371,
-    "drawCpuP95Ms": 1,
+    "drawCpuP95Ms": 1.300000011920929,
     "samples": 180,
     "meanRafHz": 60.002000066668884,
     "p95Ms": 16.700000000000273,
