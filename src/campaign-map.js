@@ -21,11 +21,13 @@ const CampaignMap=(()=>{
  function render(el,chapters,index,buttons,choose){
   const s=chapters[index],m=s.map,source=buttons[index];
   const route=project(chapters.map(c=>[c.map.lon,c.map.lat]));
+  const line=chapters.slice(0,index+1).map(c=>point(c.map.lon,c.map.lat).join(' '));
+  const journey=index&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'<circle r="5" fill="#b02515"><animateMotion dur="1.4s" fill="freeze" path="M'+line.at(-2)+'L'+line.at(-1)+'"/></circle>':'';
   const sites=chapters.map((c,j)=>{
    const [x,y]=point(c.map.lon,c.map.lat),a=x+c.map.labelX,b=y+c.map.labelY;
    return '<g><path d="M'+x+' '+y+' L'+a+' '+b+'" stroke="#604a39"/><circle cx="'+x+'" cy="'+y+'" r="3" fill="#954a30"/></g>';
   }).join('');
-  el.innerHTML='<div class="map-scroll"><div class="map-paper"><svg viewBox="0 0 '+W+' '+H+'" aria-hidden="true">'+terrain()+'<polyline class="map-trail" points="'+route+'"/>'+sites+'</svg><div class="map-compass">北 ▲</div><div class="map-title">汉末诸州行军图</div></div></div><article class="map-info"><small></small><h3></h3><p class="map-place"></p><p class="map-story"></p><label>查阅回目 <select></select></label><button class="secondary map-deploy"></button></article>';
+  el.innerHTML='<div class="map-scroll"><div class="map-paper"><svg viewBox="0 0 '+W+' '+H+'" aria-hidden="true">'+terrain()+'<polyline class="map-trail" opacity=".3" points="'+route+'"/><polyline class="map-trail" points="'+line.join(' ')+'"/>'+sites+journey+'</svg><div class="map-compass">北 ▲</div><div class="map-title">汉末诸州行军图</div></div></div><article class="map-info"><small></small><h3></h3><p class="map-place"></p><p class="map-story"></p><label>查阅回目 <select></select></label><button class="secondary map-deploy"></button></article>';
   const paper=el.querySelector('.map-paper'),select=el.querySelector('select');
   for(const [j,c] of chapters.entries()){
    const [x,y]=point(c.map.lon,c.map.lat),b=document.createElement('button');
@@ -37,10 +39,34 @@ const CampaignMap=(()=>{
   select.value=String(index);select.onchange=()=>choose(Number(select.value));
   el.querySelector('.map-info small').textContent=s.date;
   el.querySelector('h3').textContent=s.name;el.querySelector('.map-place').textContent=s.place+'　·　对阵 '+s.chief;
-  el.querySelector('.map-story').textContent=s.episode;
+  el.querySelector('.map-story').textContent=s.event==='convoy'?s.intro+' 西川援粮：在粮关击败截粮先锋，再破张任，魏延便可入队。':s.intro;
+  const story=document.createElement('p');story.className='map-source';story.textContent=s.focus+' · '+s.goal+'。'+s.grade+' · '+s.note+'。地望'+s.precision+'。';
+  el.querySelector('.map-story').after(story);
+  if(s.trait==='drums'){
+   const roll=document.createElement('div');roll.className='gate-roll';roll.setAttribute('aria-label','五关守将');
+   for(const [z,foes] of Object.entries(s.captains))for(const f of foes){
+    const n=f.gateFace,fig=document.createElement('figure');fig.title=s.zones[z]+' · '+f.title;
+    fig.innerHTML='<i aria-hidden="true" style="background-position:'+n%3*50+'% '+(n>=3?100:0)+'%"></i><b>'+f.title+'</b><small>'+s.zones[z]+'</small>';roll.append(fig);
+   }
+   story.after(roll);
+  }
+  if(s.interludes){
+   const notes=document.createElement('details');notes.className='map-notes';notes.innerHTML='<summary>军中纪事 · '+s.interludes.length+' 则</summary>';
+   const detail=document.createElement('p');detail.setAttribute('aria-live','polite');
+   const stamp=document.createElement('span');stamp.className='chron-stamp';stamp.hidden=true;paper.append(stamp);
+   for(const n of s.interludes){
+    const b=document.createElement('button');b.textContent=n.name;
+    b.onclick=()=>{const known=Number.isFinite(n.lon)&&Number.isFinite(n.lat);stamp.hidden=!known;
+     if(known){const [x,y]=point(n.lon,n.lat);stamp.style.left=x/W*100+'%';stamp.style.top=y/H*100+'%';}
+     const tag=({'B':'史传','B-注':'裴注','B+D':'史传与演义','D':'演义'})[n.grade]||n.grade;
+     detail.textContent=n.era+' · '+n.site+'（'+n.precision+'） · '+tag+'。'+n.detail;};
+    notes.append(b);
+   }
+   notes.append(detail);notes.ontoggle=()=>{if(notes.open)notes.querySelector('button').click();else stamp.hidden=true};story.after(notes);
+  }
   const deploy=el.querySelector('.map-deploy');deploy.disabled=source.disabled;
-  deploy.textContent=source.disabled?'未解锁 · 通关「'+chapters[index-1].name+'」开放':'点将出征 →';deploy.onclick=()=>source.click();
-  const note=document.createElement('p');note.className='map-note';note.textContent='朱线连缀章回。地点按约略方位绘制，华容道标示江汉撤军区域。';el.append(note);
+  deploy.textContent=source.disabled?source.title.split(' · ').at(-1):s.event==='convoy'?'点将 · 西川援粮 →':'点将出征 →';deploy.onclick=()=>source.click();
+  const note=document.createElement('p');note.className='map-note';note.textContent='朱线表示故事次序。地点取近似方位，五关仅标洛阳，古城未定位，华容道示撤军区域。';el.append(note);
  }
  return {render};
 })();

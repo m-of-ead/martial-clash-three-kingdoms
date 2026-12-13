@@ -174,8 +174,8 @@ def build():
     poses['frames'].update(actors('zhang-seat','zhang-seated-body',SEAT,weapon,poses['frames']['rider']))
     poses['frames']['horse']=repack_horse()
     village=Image.open('art/zhuo-village.webp').convert('RGB')
-    village.save('assets/scene-zhuo.webp',quality=73,method=6)
-    village.crop((0,round(village.height*.535),village.width,village.height)).resize((1380,280),F).save('assets/ground-zhuo.webp',quality=83)
+    from zhuo_art import build as pack_scroll
+    pack_scroll()
     props=parts(Image.open('art/zhuo-layers.webp'),3,2)
     for i,p in enumerate(props):
         p=p.crop(opaque_box(p));p.thumbnail((380,230),F);props[i]=p

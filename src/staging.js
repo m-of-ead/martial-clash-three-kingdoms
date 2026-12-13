@@ -29,14 +29,49 @@ const labels=['待机','迈步','过步','换步','蓄势','挥击','收势','�
 const extras=['举刀','斜挥','归势','落地','擒拿','投摔'];
 const horseNames=['驻立','左触地','收腿','右触地','蹬地','腾跃','半扬蹄','扬蹄'];
 const riderNames=['驻马','行进','蓄势','骑击','收势','扬蹄'];
+// The original combat indexes are also used by hitboxes and arrow sockets.
+const gaitFrames=[1,2,3,12,13,14,15,16];
+const gaitNames=['近脚着地','近脚承重','远膝过步','远脚前送','远脚着地','远脚承重','近膝过步','近脚前送'];
+const marches=new Map();
+for(const [id,frames] of Object.entries(data.frames)){
+ if(frames[1]?.plant==null)continue;
+ const step=frames[0].stepLength;
+ const halves=[0,4].map(start=>{
+  const keys=gaitFrames.slice(start,start+4),lead=frames[keys[0]].plant;
+  // Bound the hold on each painting when neighboring support boots nearly overlap.
+  const stops=keys.map((key,i)=>Math.max((i-.32)*step/4,
+    Math.min((i+.32)*step/4,lead-frames[key].plant)));
+  return {keys,lead,stops};
+ });
+ marches.set(id,{step,halves});
+}
+const infantry=id=>marches.has(id);
+function poseOrder(id){
+ return infantry(id)?[0,...gaitFrames,4,5,6,7,8,9,10,11]:data.frames[id].map((_,i)=>i);
+}
+function footMarch(o,id){
+ const frames=data.frames[id];
+ const {step,halves}=marches.get(id);
+ const phase=((o.march||0)%(2*step)+2*step)%(2*step);
+ const {keys,lead,stops}=halves[Number(phase>=step)],distance=phase%step;
+ let index=0;
+ while(index<3 && distance>=(stops[index]+stops[index+1])/2)index++;
+ const key=keys[index],frame=frames[key];
+ // Track the painted support boot against the world, including during a
+ // held drawing. Lane-only travel keeps the body centered on its lane.
+ const dx=(lead-distance-frame.plant)*(o.marchHorizontal??1);
+ const dy=(stops[index]-distance)*(o.marchLane||0);
+ return part(id,key,dx,dy);
+}
 function name(id,i){
+ if(infantry(id)&&gaitFrames.includes(i))return gaitNames[gaitFrames.indexOf(i)];
  if(id==='ritualist')return ['持杖','迈步','过步','换步','聚雷','引雷','收式','引雷','腾空','受击','倒地','整阵'][i];
  if(id==='ritualist-seat')return ['驻马','行进','聚雷','引雷','收式','勒马'][i];
  return (id==='horse'?horseNames:seated(id)?riderNames:id.endsWith('-sig')?['起手','发力','出击','随势','收势','归位']:id==='guan-detail'?extras:labels)[i]}
 function part(id,i,x=0,y=0){let m=data.frames[id][i],r=m.crop;
- return {id,i,x:x-m.origin[0],y:y-m.origin[1],w:r[2]/data.density,h:r[3]/data.density};}
+ return {id,i,x:x-m.origin[0],y:y-m.origin[1],w:r[2]/(m.density||data.density),h:r[3]/(m.density||data.density)};}
 const officerSeats=new Set(['boss','warden','admiral','li','ren','dao','jie','yan','liao','pin','yuan'].map(seat));
-const sheet=id=>id==='command-cuts'||officerSeats.has(id)?'command-seats':id;
+const sheet=id=>id.endsWith('-ready')?id.slice(0,-6):id==='command-cuts'||officerSeats.has(id)?'command-seats':id;
 const officerLook=id=>({levy:'li',retainer:'ren',elite:'jie'})[id]||id;
 function mounted(h,f=null,dx=0,dy=0,id="rider"){
  let m=data.frames.horse[h],parts=[part('horse',h)];
@@ -75,13 +110,56 @@ function officerPose(o,a,stage,riding,level=a.aim?.level){
 }
 // The pelvis, cloak, both hands and visible boot are one drawing. The same
 // transform around the saddle is used by the compositor and weapon contacts.
-const cutStart={ma:0,guan:6,zhang:12,huang:18,zhao:21,wei:24};
-const rearStart={zhao:27,wei:29,huang:31};
-function saddlePose(o,a,stage,level,back){
- const id=o.look||o.id,start=cutStart[id];
- if(start!=null){
-  if(back&&rearStart[id]!=null)return ['hero-cuts',rearStart[id]+Number(level)];
-  return ['hero-cuts',start+(back?(stage===0?3:level?5:4):stage)];
+const rearClips=new Map();
+for(const [i,m] of data.frames['hero-cuts'].entries()){
+ if(!rearClips.has(m.owner))rearClips.set(m.owner,[]);
+ rearClips.get(m.owner).push(i);
+}
+// Each index selects one complete drawing, including the seated pelvis and near boot.
+const strokeClips=new Map();
+for(const [i,m] of data.frames.strokes.entries()){
+ if(!strokeClips.has(m.owner))strokeClips.set(m.owner,[]);
+ strokeClips.get(m.owner)[m.step]=i;
+}
+function strokePose(id,a,stage,level,contact=false){
+ const clip=strokeClips.get(id);
+ if(!clip)return null;
+ const hero=clip.length===6;
+ const forward=hero&&['ma','zhang','zhao'].includes(id)?[0,2,1]:[0,1,2];
+ let key=0;
+ if(a){
+  const hit=hero?3:2;
+  if(contact||stage===1)key=level?(hero?2:1):hit;
+  else if(stage===0){
+   const progress=a.t/Math.max(1,a.startup);
+   key=hero?forward[progress<.2?0:progress<.66?1:2]:progress<.55?0:level?3:1;
+  }else{
+   const progress=(a.t-a.startup-a.active)/Math.max(1,a.recovery);
+   key=progress<.16?(level?(hero?2:1):hit):hero?(progress<.7?4:5):3;
+  }
+ }
+ if(a?.mode==='twincut'&&stage===1&&a.t>=a.startup+10)key=level?2:1;
+ return ['strokes',clip[key]];
+}
+function saddlePose(o,a,stage,level,back,contact=false){
+ const id=o.look||o.id;
+ if(o.title==='程远志'&&o.portrait===0){
+  // Cinematic signal. Lift on 听令, point on 一举, then lower the arm.
+  // Each exposure includes the whole rider on the same saddle anchor.
+  if(a?.mode==='signal')return ['command-cuts',
+    a.t<24?0:a.t<44?1:a.t<86?4:a.t<140?5:a.t<153?4:a.t<165?1:0];
+  const key=!a||a.mode==='call'?0:stage===0?1:stage===1?(level?4:2):3;
+  return ['command-cuts',key];
+ }
+ if(!back&&(!a||!['call','thunder'].includes(a.mode))){
+  const pose=strokePose(id,a,stage,level,contact);
+  if(pose)return pose;
+ }
+ if(a?.mode==='call'&&strokeClips.has(id))return strokePose(id,null,0,false);
+
+ if(back&&rearClips.has(id)){
+  const clip=rearClips.get(id);
+  return ['hero-cuts',clip[clip.length===2?Number(level):stage===0?0:level?2:1]];
  }
  if(a?.mode){const pose=officerPose(o,a,stage,true,level);if(pose)return pose;}
  if([0,10,11].includes(o.portrait)){
@@ -96,7 +174,7 @@ function rotated(x,y,pitch=0){
  return [x*c-y*s,x*s+y*c];
 }
 function mountedAim(o,a,target,back=false){
- const level=!!target?.mount,[id,i]=saddlePose(o,a,1,level,back),m=data.frames[id][i];
+ const level=!!target?.mount,[id,i]=saddlePose(o,a,1,level,back,true),m=data.frames[id][i];
  const hand=m.grip||[m.belt[0]+10,m.belt[1]-15];
  const tip=m.contact||m.spearEnds?.reduce((best,p)=>p[0]>best[0]?p:best)||[m.front,m.nock?.[1]??hand[1]];
  const reverse=back?-1:1,seatY=data.frames.horse[0].seat[1];
@@ -104,8 +182,8 @@ function mountedAim(o,a,target,back=false){
  // Ground strikes use the painted downward contact. Level the weapon when
  // meeting cavalry, with only a modest rotation of the entire seated figure.
  let pitch=0;
- if(!back&&level)pitch=-Math.min(.38,Math.max(-.16,m.nock?Math.atan(m.slope||0):angle));
- if(!level&&id!=='hero-cuts'&&id!=='command-cuts')
+ if(!back&&level&&id!=='strokes')pitch=-Math.min(.38,Math.max(-.16,m.nock?Math.atan(m.slope||0):angle));
+ if(!level&&id!=='strokes'&&id!=='hero-cuts'&&id!=='command-cuts')
   pitch=Math.min(.30,Math.max(0,.46-angle));
  const line=[hand,tip].map(p=>rotated(...p,pitch)).map(([x,y])=>[x*reverse,seatY+y]);
  return {back,dir:o.face*reverse,reach:Math.max(...line.map(p=>p[0])),level,line,pitch};
@@ -118,6 +196,7 @@ function nock(o){
          length:o.id==='archer'?113:o.mount?91:82,slope,dir};
 }
 function plan(o,win=false){
+ if(o.standing)return [part(o.look||o.id,0)];
  let a=o.attack,wind=a&&a.t<=a.startup,active=a&&!wind&&a.t<=a.startup+a.active;
  let step=Math.floor((o.stride||0)/23);
  const stage=a&&(a.t<a.startup?0:a.t<a.startup+a.active?1:2);
@@ -127,7 +206,7 @@ function plan(o,win=false){
  }
  if(o.mount&&o.hp){
   let rear=a?.type==='rear',h=rear?(wind?6:active?7:a.t<=a.startup+a.active+7?6:0):o.walk?[1,2,4,3,2,5][step%6]:0;
-  const attack=o.stun?null:a,phase=aiming(o)?1:(stage||0);
+  const attack=o.stun?null:a,phase=stage||0;
   const pose=saddlePose(o,attack,phase,!!attack?.aim?.level,!!attack?.aim?.back);
   const [sx,sy]=data.frames.horse[h].seat,board=(o.board||0)/10;
   const rider=part(...pose,sx+(o.boardX||0)*(o.face||1)*board,sy+board*30);
@@ -155,18 +234,38 @@ function plan(o,win=false){
   return [part(o.id+'-sig',wind?(a.t<=a.startup*.64?0:1):active?(a.t<=a.startup+a.active*.63?2:3):(a.t<=a.startup+a.active+a.recovery*.53?4:5),0,-z)];
  }
  let id=o.equipment&&!o.armed?bare(o.id):foot(o.look||o.id,o.classic),i=o.walk?[1,2,3,2][step%4]:0;
+ if(infantry(id)&&o.walk&&o.hp&&!o.z&&!a&&!o.stun&&!win)return [footMarch(o,id)];
  if(o.z)i=8;
  if(a)i=wind?4:active?(a.chain===1||a.charge||(id==="wei"&&a.type==="rush")?7:5):6;
  if(aiming(o))i=5;
  if(o.stun)i=o.down&&o.stun>8?10:9;
  if(!o.hp)i=10;if(win)i=11;
- if(id==='guan'&&o.hp&&!win&&!o.stun){
+ if(o.equipment&&o.armed&&i===0&&data.frames[id+'-ready'])return [part(id+'-ready',0)];
+ if(id==='guan'&&!o.equipment&&o.hp&&!win&&!o.stun){
   let detail=a?.type==='throw'?(wind?4:5):!a&&o.land?3:null;
   if(detail!=null)return [part('guan-detail',detail)];
  }
  return [part(id,i)];
 }
-function paint(c,art,list,x,y,face=1,portrait=-1){
+// Retain only the participating riders' complete exposures. A WebKit paint
+// otherwise repeatedly samples a 3072 × 4023 WebP for a 500px pose.
+function prepareRiders(art,roster){
+ const keep=new Map();
+ for(const id of new Set(roster))for(const i of strokeClips.get(id)||[]){
+  const m=data.frames.strokes[i],old=art.riders?.get(m);
+  if(old){keep.set(m,old);continue}
+  const [,,w,h]=m.crop,cell=document.createElement('canvas');
+  cell.width=w;cell.height=h;
+  const layer=cell.getContext('2d');
+  if(!layer)continue;
+  layer.drawImage(art.strokes,...m.crop,0,0,w,h);
+  keep.set(m,cell);
+ }
+ art.riders=keep;
+}
+// A whole actor keeps its unit colours when crossing animation sheets.
+const regiment={'颜良':'saturate(0.56) contrast(1.12)','严颜':'sepia(.35) saturate(1.33)','张郃':'hue-rotate(-26deg) saturate(.82)','蔡阳':'sepia(.48) saturate(1.68)','孔秀':'sepia(.28)','韩福':'sepia(.66) brightness(.9)','孟坦':'saturate(1.42)','王植':'saturate(.51)','秦琪':'sepia(.55)'};
+function paint(c,art,list,x,y,face=1,portrait=-1,title){
  c.save();c.translate(x,y);c.scale(face,1);
  const rider=list[1],frame=rider&&data.frames[rider.id][rider.i],leg=frame?.farLeg;
  if(leg&&list[0].id==='horse'){
@@ -176,7 +275,9 @@ function paint(c,art,list,x,y,face=1,portrait=-1){
  for(const p of list){
   const m=data.frames[p.id][p.i],im=art[p.id]||art[sheet(p.id)];
   const draw=(ctx=c)=>{
-   ctx.drawImage(im,...m.crop,p.x,p.y,p.w,p.h);
+   const cell=p.id==='strokes'&&art.riders?.get(m);
+   if(cell)ctx.drawImage(cell,p.x,p.y,p.w,p.h);
+   else ctx.drawImage(im,...m.crop,p.x,p.y,p.w,p.h);
    if(m.owner||p.id==='ascended'||p.id.startsWith('ritualist')||p.id==='officer-forms'||p.id==='command-cuts'||p.id==='xun'||p.id==='xun-seat'||portrait<0||!Number.isInteger(portrait)||!m.face||!art['officer-faces'])return;
    // The painted face sits within the original coif or helmet. Its local axes
    // follow the pose, including a fallen body.
@@ -188,6 +289,7 @@ function paint(c,art,list,x,y,face=1,portrait=-1){
    ctx.restore();
   };
   if(p.id==='huang'||p.id.startsWith('huang-'))c.filter='contrast(1.4) brightness(1.1)';
+  if(p.id!=='horse'&&regiment[title])c.filter=regiment[title];
   if(!p.pitch){draw();continue;}
   const x=p.x+m.origin[0],y=p.y+m.origin[1];
   c.save();c.translate(x,y);c.rotate(p.pitch);c.translate(-x,-y);draw();c.restore();
@@ -195,9 +297,17 @@ function paint(c,art,list,x,y,face=1,portrait=-1){
  c.restore();
 }
 function reach(id,thrust=false){let i=id.endsWith('-sig')?2:seated(id)?3:thrust?7:5;return Math.round(data.frames[id][i].front);}
+// The eight battle paintings put each face at a different height. Locate
+// the eyes within the actual panel, independent of the decoded resolution.
+const eyes=[[.657,.229],[.654,.2],[.651,.185],[.614,.207],
+ [.728,.236],[.643,.269],[.825,.273],[.632,.215]];
+function panelFace(image,index){
+ const w=image.width/2,h=image.height/4,edge=h*.39,[u,v]=eyes[index];
+ return [(index%2+u)*w-edge*.5,(index>>1)*h+v*h-edge*.421,edge,edge];
+}
 const rate={far:.15,mid:.49,ground:1,near:1.32};
 function project(x,cam,plane='ground'){return x-cam*rate[plane]}
 const props={cache:[0,51,23],crate:[0,51,23],bun:[1,22,13],coin:[2,19,9],drum:[4,68,22],tally:[5,23,16]};
-return {hasOfficerForm,body:id=>data.frames[id]?.[0],sheet,officerLook,mountedAim,nock,aiming,bare,foot,seat,seated,cast,name,part,plan,mounted,paint,reach,rate,project,props};
+return {infantry,poseOrder,hasOfficerForm,body:id=>data.frames[id]?.[0],sheet,officerLook,mountedAim,nock,aiming,bare,foot,seat,seated,cast,name,part,plan,mounted,paint,panelFace,prepareRiders,reach,rate,project,props};
 })();
 if(typeof module!=='undefined')module.exports=StageArt;

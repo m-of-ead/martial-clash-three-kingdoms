@@ -1,0 +1,227 @@
+{
+  "rumble": {
+    "script": "我爹说，打了雷，就有雨了。可那天，我听见的，是战鼓。爹背着我往外跑。只有他们三个，迎了上去。",
+    "instruction": "低沉温暖的中年男声，带一点朴实的地方口音，男人在回忆自己靠在父亲背上的童年，笑了一下，神情却突然变了，那个声音他永远忘不了。第一句平和，中间有些气息不稳，最后一句由衷敬重。口语松弛，不念稿。",
+    "seed": 1272,
+    "temperature": 0.81,
+    "model": "Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit",
+    "sampleRate": 24000,
+    "frames": 311040
+  },
+  "sage2": {
+    "script": "苍天已死！黄天当立！",
+    "instruction": "成熟低沉中国男性，冷静，坚毅，有极强感召力的道士在众人前沉声宣告。四字一顿，自然、清楚有力，不拖。历史电影实录，安静干声。",
+    "seed": 232,
+    "temperature": 0.8,
+    "model": "Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit",
+    "sampleRate": 24000,
+    "frames": 84480
+  },
+  "captain": {
+    "script": "众将听令！一举击溃汉军！涿郡义兵，可敢与我一战！",
+    "instruction": "壮年男性，北方汉子，低中音，凶悍沙砾嗓，热血，愤怒，张口大吼。第一句是战场上将领下达的紧急军令，节奏紧凑短促果断；第二句挑衅，在马上高声叫阵，最后一个字上扬，霸道强势。中文电影现场收音，干声。",
+    "seed": 511,
+    "temperature": 0.76,
+    "model": "Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit",
+    "sampleRate": 24000,
+    "frames": 147840
+  },
+  "west4": {
+    "script": "往西跑！拉住娃，别走散了！",
+    "instruction": "一个粗糙、朴实、略带西北口音的大叔，奔跑着，嗓音劈裂，急切，在人群中没命地朝身后喊，喊得气喘吁吁。一句比一句急。",
+    "seed": 451,
+    "temperature": 0.86,
+    "model": "Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit",
+    "sampleRate": 24000,
+    "frames": 76800
+  },
+  "win": {
+    "script": "乡亲们，快救人！把伤员抬到村口！",
+    "instruction": "中国成年男性，三十岁，嗓音有些粗哑，刚喘过气来就着急对自己人高声喊叫、救人，语速快，战后真实自然的现场对白。",
+    "seed": 179,
+    "temperature": 0.77,
+    "model": "Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit",
+    "sampleRate": 24000,
+    "frames": 74880
+  },
+  "command2": {
+    "script": "云长破阵，我护乡亲！翼德开路，我护乡亲！云长、翼德，速去解围！诸位将军，速去解围！今日虽胜，天下之乱，才刚开始。",
+    "instruction": "中国北方男性约三十五岁，电影对白。低沉干净带有胸腔共鸣的低音，坚毅，自带威望的亲和。官话清楚。前四句对兄弟下令，节奏明快，心急但冷静果断，喊得短促有力。最后一句嗓音放轻，话语里是经战后的疲惫与深深的忧虑。",
+    "seed": 332,
+    "temperature": 0.79,
+    "model": "Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit",
+    "sampleRate": 24000,
+    "frames": 370560
+  },
+  "echo": {
+    "script": "黄天当立！",
+    "instruction": "中国北方三十岁成年男子，带一点乡音。情绪悲怆而激昂，数百人面前高声呼喊誓词，短促齐声，重音清楚，干声。",
+    "seed": 976,
+    "temperature": 0.76,
+    "model": "Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit",
+    "sampleRate": 24000,
+    "frames": 38400
+  },
+  "echo2": {
+    "script": "黄天当立！",
+    "instruction": "二十七岁男子，用普通话发自肺腑呼喊，饱含愤怒与希望，高声响亮的宣誓，一字一顿，短促。",
+    "seed": 89,
+    "temperature": 0.81,
+    "model": "Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit",
+    "sampleRate": 24000,
+    "frames": 34560
+  },
+  "echo3": {
+    "script": "黄天当立！",
+    "instruction": "低沉粗哑的男性。中国北方农夫，扯着粗嗓子，奋力大喊，很用力，斩钉截铁。",
+    "seed": 348,
+    "temperature": 0.81,
+    "model": "Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit",
+    "sampleRate": 24000,
+    "frames": 55680
+  },
+  "lord": {
+    "script": "大哥放心！",
+    "instruction": "中国北方男性，三十五岁。低沉厚重又有威严，胸腔极有共鸣，义气豪爽，端正得体，简短有力地答应大哥的嘱托。略有喉音，坚定沉着，普通话，戏剧电影人声干净。",
+    "seed": 413,
+    "temperature": 0.74,
+    "model": "Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit",
+    "sampleRate": 24000,
+    "frames": 26880
+  },
+  "zhang": {
+    "script": "大哥，且看俺的！",
+    "instruction": "三十岁的粗犷男性，北方口音的普通话，豹吼般饱满的粗嗓，大胡子壮汉，战场上充满自信，扯开嗓子朝大哥高声喊话，痛快豪爽，声震四方，尾音带一点得意的笑意。",
+    "seed": 712,
+    "temperature": 0.87,
+    "model": "Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit",
+    "sampleRate": 24000,
+    "frames": 67200
+  },
+  "tiger": {
+    "script": "且看俺的！驾！",
+    "instruction": "中国北方大汉，粗犷结实的男性，略带沙哑的低音，笑着大声应战，勇猛豪迈，气势十足，语气生动，普通话。",
+    "seed": 74,
+    "temperature": 0.82,
+    "model": "Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit",
+    "sampleRate": 24000,
+    "frames": 59520
+  },
+  "move": {
+    "script": "驾！驾！",
+    "instruction": "三十多岁成年男性，低音粗嗓子，骑在马上，用北方普通话非常有力地大喝，催动战马跑起来，两次短促的爆发，有气息，写实。",
+    "seed": 784,
+    "temperature": 0.84,
+    "model": "Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit",
+    "sampleRate": 24000,
+    "frames": 26880
+  },
+  "shot": {
+    "script": "护住乡亲，跟我上！",
+    "instruction": "二十多岁的健壮青年男性，激情，条理清晰，北方普通话。声音沉稳响亮，发令干脆，不拖音。",
+    "seed": 194,
+    "temperature": 0.73,
+    "model": "Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit",
+    "sampleRate": 24000,
+    "frames": 42240
+  },
+  "roar": {
+    "script": "啊——！啊！",
+    "instruction": "三十岁男人奋力长声嘶吼，豪迈的怒吼和狂叫，爆发力，沉重有力，自然真实。",
+    "seed": 122,
+    "temperature": 0.84,
+    "model": "Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit",
+    "sampleRate": 24000,
+    "frames": 32640
+  },
+  "rioter": {
+    "script": "冲啊！冲啊！",
+    "instruction": "成年男性，声嘶力竭奋力怒吼，亢奋，疯狂，长长的啊音，声如洪钟。",
+    "seed": 117,
+    "temperature": 0.8,
+    "model": "Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit",
+    "sampleRate": 24000,
+    "frames": 46080
+  },
+  "children": {
+    "script": "快走！快走啊！",
+    "instruction": "成年中国北方男人，逃难时高声惊恐地招呼远处的家人跑的声音，焦急气喘，很着急。",
+    "seed": 154,
+    "temperature": 0.76,
+    "model": "Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit",
+    "sampleRate": 24000,
+    "frames": 34560
+  },
+  "kindling": {
+    "script": "我爹说，打了雷，就有雨了。可那天，我听见的，是战鼓。爹背着我往外跑。只有他们三个，迎了上去。",
+    "instruction": "四十多岁的北方男子，低沉、呼吸轻，中近距离说话。微哑，压着嗓子跟身旁的人说一件他至今念念不忘的事，像在私下交谈。前两句有苦笑，说到爹背着他跑越来越急。想起当年的救命恩人，低低一叹。",
+    "seed": 626,
+    "temperature": 0.79,
+    "model": "Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit",
+    "sampleRate": 24000,
+    "frames": 382080
+  },
+  "callRoad": {
+    "script": "黄天当立！",
+    "instruction": "成年男子，愤怒，嗓子吼得有些破音了。一起喊的号子，发自内心。干净清晰，很快。",
+    "seed": 1347,
+    "temperature": 0.84,
+    "model": "Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit",
+    "sampleRate": 24000,
+    "frames": 30720
+  },
+  "callBaritone": {
+    "script": "黄天当立！",
+    "instruction": "四五十岁男声，低沉沙哑，撕心裂肺地呼喊，发誓一样，一口气喊完。带一点北方乡音。",
+    "seed": 2328,
+    "temperature": 0.79,
+    "model": "Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit",
+    "sampleRate": 24000,
+    "frames": 28800
+  },
+  "callHill": {
+    "script": "黄天当立！",
+    "instruction": "中国男人，三十五岁种田人，嗓子浑厚，十分激动，扯着嗓子朝远处喊出这四个字。一字一顿，粗粝，有气势。",
+    "seed": 1238,
+    "temperature": 0.8,
+    "model": "Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit",
+    "sampleRate": 24000,
+    "frames": 55680
+  },
+  "callEast": {
+    "script": "黄天当立！",
+    "instruction": "一个二十多岁来自中原的年轻男子，在山坡上用尽浑身力气喊，气息很足，声音嘹亮，很自然，短促有力。",
+    "seed": 911,
+    "temperature": 0.8,
+    "model": "Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit",
+    "sampleRate": 24000,
+    "frames": 32640
+  },
+  "callStone": {
+    "script": "黄天当立！",
+    "instruction": "男性，四十岁，喉音很重。向整个山谷怒吼，声音洪亮带沙哑，急促有力。",
+    "seed": 788,
+    "temperature": 0.78,
+    "model": "Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit",
+    "sampleRate": 24000,
+    "frames": 71040
+  },
+  "rollCall": {
+    "script": "弟兄们，跟上！上啊！",
+    "instruction": "三十岁男人，一边急促奔跑一边回头向远处叫喊，沙哑短促。",
+    "seed": 838,
+    "temperature": 0.82,
+    "model": "Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit",
+    "sampleRate": 24000,
+    "frames": 48000
+  },
+  "oldGate": {
+    "script": "来了！他们来了！",
+    "instruction": "男人，四十来岁，北方口音，站在村口声嘶力竭向人们大喊，很急迫。声音哑，急得要命。",
+    "seed": 251,
+    "temperature": 0.78,
+    "model": "Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit",
+    "sampleRate": 24000,
+    "frames": 46080
+  }
+}

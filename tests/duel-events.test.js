@@ -70,11 +70,15 @@ test('every chapter telegraphs a distinct opening and the five spear officers dr
   for(const mount of [0,650])for(const t of [a.startup-1,a.startup+2]){
    const p=S.plan({...e,mount,attack:{...a,t}}).at(-1);
    if(!S.hasOfficerForm(e.portrait))continue;
-   const m=F[p.id][p.i];assert.equal(p.id,'officer-forms');keys.add(p.i);
+   const m=F[p.id][p.i];assert.equal(p.id,mount?'strokes':'officer-forms');assert.equal(m.owner,e.look);keys.add(p.id+'/'+p.i);
    assert.ok(Math.hypot(m.grip[0]-m.otherWrist[0],m.grip[1]-m.otherWrist[1])>22);
    assert.ok(Math.abs(m.gear-m.propLength)<1&&m.propLength>=180);
   }
  }
+ // Yang Ling is now the advance commander at Changsha.
+ const advanceGuard=K.create(0,19);advanceGuard.zone=2;advanceGuard.locked=false;advanceGuard.enemies=[];advanceGuard.p.x=K.stages[19].origins[3]+290;K.tick(advanceGuard);
+ const yang=advanceGuard.enemies.find(e=>e.title==='杨龄');
+ for(const mount of [0,650])for(const t of [19,22]){const p=S.plan({...yang,mount,attack:{mode:'lunge',startup:20,t,active:9}}).at(-1);keys.add(p.id+'/'+p.i);}
  assert.equal(starts.size,11);assert.equal(keys.size,20);
 });
 test('Li Dian answers a frontal hit during his tell and Liu Xun plants his guard',()=>{

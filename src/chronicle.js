@@ -4,7 +4,7 @@ const first=12;
 const chapters=[
  {name:'涿郡破黄巾',en:'YELLOW TURBANS',date:'中平元年',place:'幽州 · 涿郡',biome:0,
   intro:'张角起兵，黄巾将程远志率军进犯涿郡。刘备与关羽、张飞初领乡勇，沿田陌迎战。',zones:'乡亭 粮场 田陌 土桥 烽堠 围栅',
-  events:['乡民沿渠撤，守住粮场出口。','程远志亲率后队，黄巾旗已过土桥。'],line:'黄巾列阵！随我迎上涿郡义军。',after:'围栅开了。最后一辆粮车出村，关羽把剩下的粟留给守桥的人。',boss:'程远志',officer:'yan',skin:'levy',plan:'quake:当头劈 call:聚众|sweep:扫阵 flank:绕栅',waves:'ll ggl/l ag lg/ll ss *g',marks:[0,1,4]},
+  events:['乡道已空，黄巾前队正从粮场压来。','程远志亲率后队，黄巾旗已过土桥。'],line:'黄巾列阵！随我迎上涿郡义军。',after:'围栅开了。乡民已沿渠避走，义军守住了回村的路。',boss:'程远志',officer:'yan',skin:'levy',plan:'quake:当头劈 call:聚众|sweep:扫阵 flank:绕栅',waves:'ll ggl/l ag lg/ll ss *g',marks:[0,1,4]},
  {name:'邺城会子龙',en:'THE NORTHERN ROAD',date:'建安四至五年',place:'徐州 → 河北 · 邺',biome:1,
   intro:'刘备还军徐州。刺史车胄守下邳，关羽随军逼近城外渡头。此战之后，刘备才北走河北。',zones:'徐郊 荒驿 旧垒 泗水渡 河堤 下邳',
   events:['沿泗水收拢旧部，再向下邳进兵。','刺史车胄已率部出城，在渡口布下阵势。'],line:'我是徐州刺史。下邳的城门，由我来守！',after:'车胄败亡。次年刘备兵败北投，至邺城与赵云重逢，同帐叙旧。赵云带来的兵士已在帐前列队。',boss:'车胄',officer:'dao',skin:'elite',plan:'lunge:截渡 flank:侧锋|dash:夺舟 press:逼岸',waves:'gl/ll sa agl/g llg se *a',marks:[1,4,3]},
@@ -52,7 +52,7 @@ const itinerary=[
 const units={l:'levy',g:'guard',a:'archer',s:'retainer',e:'elite'};
 for(const [i,s] of chapters.entries()){
  const [site,lon,lat,labelX,labelY,episode]=itinerary[i];s.map={site,lon,lat,labelX,labelY};s.episode=episode;
- s.number=i+1;s.portrait=s.opener?11:i;s.officer??=s.skin;s.chief=s.boss;s.boss=s.skin;s.chiefs=[s.skin];s.extras=[];s.scene='chronicle-'+(i+1);s.battleScene='scene'+['-zhuo','-scroll-2',3,'-scroll-4','-scroll-5',9,11,3,'-scroll-9','-scroll-10','-scroll-11'][i];s.story=s.intro;
+ s.number=i+1;s.portrait=s.opener?11:i;s.officer??=s.skin;s.chief=s.boss;s.boss=s.skin;s.chiefs=[s.skin];s.extras=[];s.battleScene='scene'+['-zhuo','-scroll-2',3,'-scroll-4','-scroll-5',9,11,3,'-scroll-9','-scroll-10','-scroll-11'][i];s.scene=s.battleScene.replace('scene-scroll-','chronicle-');s.story=s.intro;
  s.zones=s.zones.split(' ');const rows=s.waves.split(' ').map(v=>v.split('/'));
  const parse=v=>Array.from(v||'',k=>k==='*'?s.skin:units[k]);
  s.waves=rows.map(v=>parse(v[0]));s.backup=rows.map(v=>parse(v[1]));

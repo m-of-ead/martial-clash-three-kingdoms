@@ -1,0 +1,18 @@
+{
+  "start": [
+    "zhang",
+    220,
+    8
+  ],
+  "attackKeyPresses": 12,
+  "seenAttacks": [],
+  "pausedTick": 166,
+  "result": {
+    "hero": "zhang",
+    "x": 493.68818177180196,
+    "ticks": 177,
+    "kills": 2,
+    "score": 300,
+    "health": 155
+  }
+}

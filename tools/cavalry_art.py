@@ -135,6 +135,12 @@ def build():
     p['li']=armour('li',LI,190,136);p['jie']=armour('jie',JIE,192,139)
     chron=Path('src/chronicle-poses.js');extra=manifest(chron);split_ma(extra)
     write_manifest(chron,'ChroniclePoses',extra)
+    # Officer studies calibrate against the new foot armour; the saddle atlas
+    # then reuses the finished studies. Build them in that order.
+    write_manifest(path,'Poses',data)
+    from officer_forms import build as pack_forms
+    pack_forms()
+    extra=manifest(chron)
     p.update(officers({**p,**extra}))
     write_manifest(path,'Poses',data)
 

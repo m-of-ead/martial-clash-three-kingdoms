@@ -11,7 +11,7 @@ for(let kind of ['archer','huang','riding'])for(let dir of [-1,1])test(kind+' ar
 });
 test('boss guard is directional and recovery punishable',()=>{const e={id:'ren',x:0,face:1,phase:1,turn:0,command:true};e.attack=D.next(e);A.ok(D.resist(e,{x:55},{})<D.resist(e,{x:-55},{}));e.attack.t=e.attack.startup+e.attack.active;A.ok(D.resist(e,{x:55},{})>1)});
 test('Zhao sword is rigid from hand across eighteen poses',()=>{for(let m of [...F['zhao-foot'],...F['zhao-sig']]){A.equal(m.blade,52);A.equal(m.gear,64);A.ok(m.grip);A.ok(m.gear/156>.38&&m.gear/156<.43)}});
-test('cast neutral scale falls within shared adult range',()=>{for(let [id,ps] of Object.entries(F).filter(([,m])=>m.length===12)){let m=ps[0],ratio=.5-m.face[1]/m.head;A.ok(m.head>=16&&m.head<=22.5,id);A.ok(ratio>=6.5&&ratio<=9,id)}A.equal(-F['zhao-foot'][0].face[1],146);A.ok(-F['zhao-foot'][0].belt[1]>90);A.equal(-F.huang[0].face[1],139);});
+test('cast neutral scale falls within shared adult range',()=>{for(let [id,ps] of Object.entries(F).filter(([id,m])=>m.length===12||S.infantry(id))){let m=ps[0],ratio=.5-m.face[1]/m.head;A.ok(m.head>=16&&m.head<=22.5,id);A.ok(ratio>=6.5&&ratio<=9,id)}A.equal(-F['zhao-foot'][0].face[1],146);A.ok(-F['zhao-foot'][0].belt[1]>90);A.equal(-F.huang[0].face[1],139);});
 for(let [id,row] of Object.entries(D.book))test('readable two-phase action plan '+id,()=>{
  const pair=[];
  for(let phase of [1,2])for(let turn of [0,1]){

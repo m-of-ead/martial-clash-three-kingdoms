@@ -1,6 +1,6 @@
 # 角色定稿与动作检查
 
-[原作角色与本作缺项](original-cast.md)。九关名册见[逐人档案](profiles.md)，包含五名武将、十一名主将、三名前锋与五类兵卒。[当期全员比例及装备](census.md)。比例和服装见[现代美术规范](../modern-art-direction.md)，关卡配对见[原版规范](../original-game-specification.md)。[六将同尺](../qa/lineup.jpg) · [招式与骑乘](signatures.jpg) · [逐姿势尺寸表](frames.md)。下表主将配对对应三章别传。尺度以角色本身为准，兵器、头饰与披风不计入身高。标定值使用游戏坐标，不能解读为历史人物身高。
+九关名册见[逐人档案](profiles.md)，包含五名武将、十一名主将、三名前锋与五类兵卒。[当期全员比例及装备](census.md)。[六将同尺](../qa/lineup.jpg) · [招式与骑乘](signatures.jpg) · [逐姿势尺寸表](frames.md)。下表主将配对对应三章别传。尺度以角色本身为准，兵器、头饰与披风不计入身高。标定值使用游戏坐标，不能解读为历史人物身高。
 
 [全员待命、蓄势、击出及收势同尺图](../qa/combat-scale.jpg)逐人对照步战普通出招的头高和面腰距。
 
@@ -78,3 +78,5 @@
 
 ## 历史人物与装备参考库
 [人物卡、服装甲胄、兵器、马匹及史料](../../references/historical-reference/README.md)。独立历史研究与原创建议，引用 ID 可跨人物复用；此处实际游戏校阅和实现不被覆盖。
+
+六将的正面、背面、独立左右侧、四分之三、高清面部、表情、装备和骑乘原画收录在[角色母版](casting/README.md)。[身高总表](casting/standing.jpg)按游戏尺度排列。[步姿对照](casting/runtime-comparison.jpg)提供实际贴图的待机和第一步。

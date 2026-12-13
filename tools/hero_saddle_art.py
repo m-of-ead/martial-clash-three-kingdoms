@@ -69,14 +69,14 @@ def isolated(master,face):
     cut.putalpha(ImageChops.multiply(master.getchannel('A'),mask))
     return cut
 
-def with_weapon(im,m,local,rear,front,tip,prop,length):
+def with_weapon(im,m,local,rear,front,tip,prop,length,density=1.5):
     # Replace only exposed portions, preserve the painted hands and sleeve intersections.
-    density=1.5
     hands=[np.array(local(p)) for p in (rear,front)]
     u=hands[1]-hands[0];u/=np.linalg.norm(u)
     v=np.array([-u[1],u[0]])
     # The advance grip sits a little forward of the balance point.
-    butt=hands[0]-u*min(54,length*.23)
+    tail=22 if m.get("study")=="guan-stroke" else min(54,length*.23)
+    butt=hands[0]-u*tail
     end=butt+u*length
     pad=math.ceil(length*density)
     canvas=Image.new('RGBA',(im.width+2*pad,im.height+2*pad))
@@ -107,7 +107,16 @@ def with_weapon(im,m,local,rear,front,tip,prop,length):
     # The ferrule is the only painted item behind the rear grip on this narrow band.
     raw[exposed&(back<-8)&(np.abs(cross)<5),3]=0
     output=Image.fromarray(raw)
-    w=round(length*density);weapon=prop.resize((w,max(3,round(w*prop.height/prop.width))),Image.Resampling.LANCZOS)
+    width=1.34 if m.get("study")=="guan-stroke" else 1
+    w=round(length*density);weapon=prop.resize((w,max(3,round(w*width*prop.height/prop.width))),Image.Resampling.LANCZOS)
+    if m.get('study')=='guan-stroke':
+        # Give the crescent room to read against banners at phone scale.
+        cut=round(.79*w)
+        join=round(.71*w)
+        h=weapon.height
+        shaft=weapon.crop((0,0,cut,h)).resize((join,h),Image.Resampling.LANCZOS)
+        crown=weapon.crop((cut,0,w,h)).resize((w-join,h),Image.Resampling.LANCZOS)
+        weapon.paste(shaft,(0,0));weapon.paste(crown,(join,0))
     # The shaft axis is taken near its straight rear quarter, independent of curved blade form.
     alpha=np.asarray(weapon)[:,:,3];axis=float(np.average(np.arange(weapon.height),weights=alpha[:,w//4]))
     b=butt*density+origin
@@ -137,7 +146,9 @@ def build():
         master=master.resize((width,round(master.height*width/master.width)),Image.Resampling.LANCZOS)
         ref=base[name][0]
         scale=face_to_boot[name]/(sole_y[key][0]-row[0][0][1])
-        for sole,(face,belt,seat_x,rear,hand,tip) in zip(sole_y[key],row):
+        # The forward clip now has its own complete sequence. Only turns live here.
+        frames=list(zip(sole_y[key],row))
+        for sole,(face,belt,seat_x,rear,hand,tip) in (frames if key.startswith('rear-') else frames[3:]):
             root=(seat_x,sole-(face_y[name]+face_to_boot[name])/scale)
             single=isolated(master,face)
             im,m,local=tile(single,width,(0,0,*single.size),face,belt,root,scale,ref['head'])

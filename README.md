@@ -1,26 +1,36 @@
-# 烽火三国 · 3K Warriors
+# 斗武：三国 · Martial Clash: Three Kingdoms
 
-原创中文横版街机动作游戏，单人移动 Web / PWA 开发版。故事从 184 年涿郡起兵，一路打到 219 年定军山。新档可选关羽、张飞，随后招募赵云、黄忠、马超与特殊武将魏延。[下载可离线运行的静态包](dist/3K-Warriors.zip) · [十一章战役、角色与来源](docs/chronicle.md)
+脊令 JILING · 游艺新生
 
-![六将街机点将](docs/qa/chronicle-free.jpg)
+在横向展开的三国战场里，玩家可以并骑迎敌、落马步战，可随家眷过五关，在长坂接应阿斗。我们把汉末人物、地方生活和章回故事写进战斗规则，通过当代绘画、声音与玩家协作演绎这段历史。首轮集中打磨中平元年的「涿郡破黄巾」，战役可一路玩到定军山。
 
-## 游玩
+[本机试玩包](dist/3K-Warriors.zip) · [原十一回逐项核对](docs/campaign-audit.md) · [十七回战役与敌将](docs/annals.md) · [历史参考](references/historical-reference/README.md) · [战役实测](docs/qa/annals.json) · [关羽马上下斩慢放](docs/qa/guan-stroke.gif)
 
-解压 ZIP 后打开根目录的 `index.html`。也可以在解包目录执行 `python3 -m http.server 8000 --bind 127.0.0.1`，在浏览器访问本机 8000 端口。PWA 离线缓存需要 HTTPS 或 localhost，并首次在线完成安装。游戏资源全部随包提供。
+## 第一章 · 听雷
 
-- 键盘方向键或 WASD 八向移动，J 攻击，K 跳跃，I 或 ↓↑J 发名技，L 或攻击加跳跃发绝技。双击左右可冲刺，近身移动中按攻击可擒投。Esc 暂停。
-- 触屏摇杆和 A、B 支持同时按。技键发动名技，绝键消耗 50 气。黄忠可长按攻击后松手蓄射。骑乘时按 B 扬蹄，↓+B 主动下马。
-- 满血骑马带专兵出阵。伤至七成血落马，仍能持械步战。伤至四分之一血失械，徒手走近本人兵器可拾回，地上保留 30 秒。关羽、张飞、赵云和马超的长兵在持握、骑乘及掉落时沿用同一长度。[六将装备状态](docs/qa/equipment-states.jpg) · [兵器同尺](docs/qa/polearm-scale.jpg)
-- 自动保存章节起点、已过章节和招募结果。每章胜利后可换将，主线通关后自由挑战。旧九关和旧别传存档可在原设备继续，进度单独保存。入口参数 `?select=1` 打开当前章节点将，`?arsenal=1` 打开同尺兵器对照，`?cast=1` 展开全员比例校阅。
+[网页试玩](https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/ink-153929e1/) · [手机片头](https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/ink-153929e1-phone.mp4) · [高清片头](https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/ink-153929e1.mp4) · [从片头到实战](https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/ink-153929e1-entry.mp4) · [第一章完整实录](https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/ink-153929e1-chapter.mp4) · [观片与复验](docs/narrative/reviews/2026-12-13/README.md)
 
-## 验证与复现
+首页「观看序幕」可单独看完片头与三骑出阵，保留当前存档。「开始征战」从点将进入战斗。有进度的玩家可用「第一回点将」入口。
 
-Node 20+ 执行 `node --test tests/*.test.js`。Python 3 运行 `python3 tools/build.py` 可重建 ZIP、服务工作线程与校验清单。使用 Pillow 运行 `python3 tools/art.py` 可从项目母版重建图集。浏览器回归用 Playwright 与本机 Chrome，运行 `node tests/browser.cjs`。设置 `SKIP_VIDEO=1` 可跳过实时录像。macOS 的 `bash tests/ios/run.sh` 使用一次性 iPhone 模拟器。[本轮实测与剩余验收](docs/chronicle.md) · [安装包清单](dist/inventory.json) · [项目交接](AGENTS.md)
+Music: Imperial China Cinematic by Shane Ivers - [Silverman Sound](https://www.silvermansound.com)
 
-## 研究与原创资产
+[原曲](https://www.silvermansound.com/free-music/imperial-china-cinematic) © 2016 Shane Ivers，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 节选、重新剪辑，与对白和拟音混合。
 
-保留了原街机人物核对表、实玩证据、汉代参考和独立美术记录。新战役沿用自制战场与原创人物，采用独立编队、剧情和数值。正式发行仍待真机、玩家与独立知识产权审查。代码与文档采用 MIT，项目自制美术和合成音频的声明见 ASSETS.txt。[原街机人物对照](docs/roles/original-cast.md) · [实玩研究](docs/research/README.md) · [美术来源](art/prompts.json) · [资产声明](ASSETS.txt)
+[马蹄录音合辑](https://opengameart.org/content/horse-gallop-on-different-surfaces)由 congusbongus 整理，选用 D4XX 和 StephenSaldanha 的片段。[雷暴录音](https://opengameart.org/content/thunder-lightning-ambience-field-recording)由 Gregor Quendel 录制。合辑及雷暴录音按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 节选、滤波及混音。衣料和脚步来自 Iochi Glaucus 和 HaelDB。[声音来源与剪辑记录](art/sound/README.md)
+
+## 出阵
+
+解压后打开根目录的 `index.html`，或在解包目录执行 `python3 -m http.server 8000 --bind 127.0.0.1` 后访问本机 8000 端口。首次在 localhost 或 HTTPS 完成缓存后可离线重开。章节进度保存在当前浏览器。
+
+- 关羽擅长横扫，张飞擅长重击与擒投。在点将页可加入第二位玩家，选择不同武将协力作战。赵云、黄忠、马超、魏延随战役或支线加入。
+- 键盘 WASD 移动，J 攻击，K 跳跃，I 名技，L 突围，Esc 暂停。2P 用方向键、逗号、句号、右 Shift 和斜杠。触屏有摇杆与动作键，推荐横屏。
+- 敌兵近身时可下斩。伤至七成落马，四分之一失械，专兵落地后三十秒内可捡回。涿郡开战前九名乡民自行撤离，可跳过。全队无阵亡击败程远志后迎战张角。
+- 图鉴内「马上下击 · 整身慢放」支持换将、暂停和单步。入口参数 `?stroke=guan` 直接看关羽。「战地手记」标明史书、文学及本作创作的依据。
+
+## 参与
+
+首章进入内部试玩，免费开放协作是发行方向。现有代码许可、既有美术声明、新资产审核和品牌使用分项管理。项目欢迎可复现的体验记录、带出处的史料勘误和动作改进。[创作依据](docs/edition.md) · [试玩记录方法](docs/playtesting.md) · [贡献方法](CONTRIBUTING.md) · [治理与分发](GOVERNANCE.md) · [本轮验收](docs/qa/README.md)
 
 ## 长期开发目标与叙事导演
 
-[Development Objective](DEVELOPMENT-OBJECTIVE.md) · [Game Narrative Director](docs/narrative/README.md) · [第一章 V3 导演脚本](docs/narrative/chapter-01-yellow-turban.md) · [阶段实施计划及验收](docs/narrative/execution-plan.md) · [实际进度台账](docs/narrative/status.md)。这些是长期开发规范与待实施目标，不代表当前运行包已经包含新增演出。
+[Development Objective](DEVELOPMENT-OBJECTIVE.md) · [Game Narrative Director](docs/narrative/README.md) · [第一章 V3 导演脚本](docs/narrative/chapter-01-yellow-turban.md) · [阶段实施计划及验收](docs/narrative/execution-plan.md) · [实际进度台账](docs/narrative/status.md)。第一章候选包已接入有声历史序幕与实时开战、战后演出。[实玩录像与人物对照](docs/narrative/chapter-01-production.md)。

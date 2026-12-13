@@ -42,8 +42,33 @@ pack_ma_weapon()
 from ritualist_art import build as pack_ritualist
 pack_ritualist()
 
-from officer_forms import build as pack_officer_forms
-pack_officer_forms()
-
 from campaign_art import build as pack_campaign
 pack_campaign()
+
+from ascended_art import build as pack_ascended
+from hero_saddle_art import build as pack_rear
+from stroke_art import build as pack_strokes
+from escort_art import build as pack_cart
+pack_ascended()
+pack_rear()
+pack_strokes()
+pack_cart()
+
+# Apply the existing mobile distribution settings to the freshly prepared
+# high-resolution atlases, after registration and all intermediate reads.
+for n in ('horse','rider','chun-seat','dun-seat','huang-seat','huangxu-seat',
+          'ma-seat','ritualist-seat','wei-seat','zhang-seat','zhao-seat','boss','guan-foot'):
+    path = D / (n + '.webp')
+    with Image.open(path) as source:
+        im = source.convert('RGBA')
+    quality = 72 if n in ('boss','guan-foot') else 70
+    im.save(path, quality=quality, alpha_quality=82, method=6)
+
+from mobile_alpha import build as compact_alpha
+import annal_art  # pack battle plates, family and gate portraits
+from infantry_art import build as pack_infantry
+pack_infantry()
+
+from chapter_art import build as pack_first_chapter
+pack_first_chapter()
+compact_alpha()

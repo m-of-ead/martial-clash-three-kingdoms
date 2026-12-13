@@ -1099,11 +1099,11 @@
         "围栅"
       ],
       "events": [
-        "乡民沿渠撤，守住粮场出口。",
-        "程远志亲率后队，黄巾旗已过土桥。"
+        "邓茂领黄巾前锋拦住田陌。",
+        "营中鼓急，程远志正召集后队。"
       ],
       "line": "黄巾列阵！随我迎上涿郡义军。",
-      "after": "围栅开了。最后一辆粮车出村，关羽把剩下的粟留给守桥的人。",
+      "after": "前锋邓茂、主将程远志相继败阵，涿郡乡道重开。黄巾主力虽败，汉室兵乱未息。数年后，关东诸侯起兵讨董。",
       "boss": "levy",
       "officer": "yan",
       "skin": "levy",
@@ -1143,11 +1143,11 @@
       "map": {
         "site": "涿郡",
         "lon": 115.98,
-        "lat": 39.48,
+        "lat": 39.49,
         "labelX": 6,
         "labelY": -17
       },
-      "episode": "涿郡初战，程远志列阵",
+      "episode": "掩乡民退入渠后",
       "number": 1,
       "portrait": 0,
       "chief": "程远志",
@@ -1179,10 +1179,35 @@
         2820,
         3540
       ],
-      "reward": 500
+      "reward": 500,
+      "captains": {
+        "2": [
+          {
+            "title": "邓茂",
+            "look": "dao",
+            "pattern": "brace:架兵拒路 quake:举斧当关|lunge:抢步压阵 quake:奋力一劈",
+            "hp": 138,
+            "trait": "vanguard"
+          }
+        ]
+      },
+      "eventId": "EV-184-oath",
+      "siteId": "LOC-zhuo",
+      "lon": 115.98,
+      "lat": 39.49,
+      "precision": "近似",
+      "grade": "演义",
+      "refs": [
+        "YY001"
+      ],
+      "focus": "关羽、张飞",
+      "goal": "掩乡民退入渠后",
+      "note": "程远志出自演义，张角雷法为原创",
+      "index": 0,
+      "stage": 12
     },
     {
-      "name": "邺城会子龙",
+      "name": "下邳诛车胄",
       "en": "THE NORTHERN ROAD",
       "date": "建安四至五年",
       "place": "徐州 → 河北 · 邺",
@@ -1201,7 +1226,7 @@
         "刺史车胄已率部出城，在渡口布下阵势。"
       ],
       "line": "我是徐州刺史。下邳的城门，由我来守！",
-      "after": "车胄败亡。次年刘备兵败北投，至邺城与赵云重逢，同帐叙旧。赵云带来的兵士已在帐前列队。",
+      "after": "车胄败亡，刘备复据徐州。曹军东来，刘备北投袁绍，关羽暂留曹营，兄弟自此分途。",
       "boss": "elite",
       "officer": "dao",
       "skin": "elite",
@@ -1241,12 +1266,12 @@
       ],
       "map": {
         "site": "下邳",
-        "lon": 117.95,
-        "lat": 34.14,
+        "lon": 117.88689,
+        "lat": 34.11826,
         "labelX": 9,
         "labelY": -15
       },
-      "episode": "下邳破车胄，邺城会子龙",
+      "episode": "破车胄，夺下邳",
       "number": 2,
       "portrait": 1,
       "chief": "车胄",
@@ -1278,7 +1303,23 @@
         2815,
         3590
       ],
-      "reward": 600
+      "reward": 600,
+      "eventId": "EV-199-chezhou",
+      "siteId": "LOC-xiapi",
+      "lon": 117.88689,
+      "lat": 34.11826,
+      "precision": "古县治",
+      "grade": "史传",
+      "refs": [
+        "SG32",
+        "SG01",
+        "SG36"
+      ],
+      "focus": "关羽、张飞",
+      "goal": "破车胄，夺下邳",
+      "note": "车胄败亡有史据，阵前交手为改编",
+      "index": 2,
+      "stage": 13
     },
     {
       "name": "博望设伏",
@@ -1300,7 +1341,7 @@
         "火种在坡口。末阵靠近火把可点燃伏火。"
       ],
       "line": "前队止步！林后还有人。",
-      "after": "伏兵收拢，刘备退回荆州驻地。往后数年，新野成了南北之间的门闩。",
+      "after": "伏兵收拢，刘备退回荆州驻地。往后数年，新野成了南北之间的门闩。刘备三顾诸葛亮于隆中，问计荆益。",
       "boss": "li",
       "skin": "li",
       "plan": "counter:察伏回锋 lunge:探营|counter:止军反刺 flank:回阵",
@@ -1340,12 +1381,12 @@
       "event": "fire",
       "map": {
         "site": "博望",
-        "lon": 112.74,
-        "lat": 33.22,
-        "labelX": 18,
-        "labelY": -18
+        "lon": 112.75,
+        "lat": 33.13,
+        "labelX": 50,
+        "labelY": -7
       },
-      "episode": "伏火起，追兵入林",
+      "episode": "引追军入伏火",
       "number": 3,
       "portrait": 2,
       "officer": "li",
@@ -1380,7 +1421,35 @@
         2765,
         3505
       ],
-      "reward": 700
+      "reward": 700,
+      "eventId": "EV-202-bowang",
+      "siteId": "LOC-bowang",
+      "lon": 112.75,
+      "lat": 33.13,
+      "precision": "近似",
+      "grade": "史传",
+      "refs": [
+        "SG32",
+        "SG18"
+      ],
+      "focus": "赵云",
+      "goal": "引追军入伏火",
+      "note": "李典察伏有史据，决战为改编",
+      "interludes": [
+        {
+          "id": "EV-207-longzhong",
+          "name": "三顾与隆中对",
+          "era": "约建安十二年",
+          "detail": "刘备延请诸葛亮，形成战略构想；躬耕地存在争议。",
+          "site": "隆中",
+          "lon": 112.04,
+          "lat": 31.99,
+          "precision": "争议",
+          "grade": "B"
+        }
+      ],
+      "index": 5,
+      "stage": 14
     },
     {
       "name": "弃新野",
@@ -1441,12 +1510,12 @@
       ],
       "map": {
         "site": "新野",
-        "lon": 112.36,
-        "lat": 32.52,
+        "lon": 112.35843,
+        "lat": 32.52487,
         "labelX": -17,
         "labelY": -10
       },
-      "episode": "护百姓，突围出南门",
+      "episode": "护百姓出南门",
       "number": 4,
       "portrait": 3,
       "chief": "曹仁",
@@ -1481,7 +1550,24 @@
         2820,
         3540
       ],
-      "reward": 800
+      "reward": 800,
+      "eventId": "EV-208-retreat",
+      "siteId": "LOC-xinye",
+      "lon": 112.35843,
+      "lat": 32.52487,
+      "precision": "古县治",
+      "grade": "史传",
+      "refs": [
+        "SG01",
+        "SG32",
+        "SG06",
+        "YY040"
+      ],
+      "focus": "张飞",
+      "goal": "护百姓出南门",
+      "note": "曹仁为演义对手",
+      "index": 6,
+      "stage": 15
     },
     {
       "name": "鏖兵长坂",
@@ -1543,11 +1629,11 @@
       "map": {
         "site": "长坂",
         "lon": 111.79,
-        "lat": 30.83,
+        "lat": 30.81,
         "labelX": -29,
         "labelY": -13
       },
-      "episode": "张飞拒桥，虎豹骑至",
+      "episode": "寻阿斗，守断桥",
       "number": 5,
       "portrait": 4,
       "officer": "chun",
@@ -1583,7 +1669,40 @@
         2815,
         3590
       ],
-      "reward": 900
+      "reward": 900,
+      "trait": "bridge",
+      "eventId": "EV-208-changban",
+      "siteId": "LOC-changban",
+      "lon": 111.79,
+      "lat": 30.81,
+      "precision": "近似",
+      "grade": "史传",
+      "refs": [
+        "SG32",
+        "SG36",
+        "SG09",
+        "YY041",
+        "YY042",
+        "CT-ZHAO"
+      ],
+      "focus": "赵云、张飞",
+      "goal": "寻阿斗，守断桥",
+      "note": "史载曹纯追击，桥头交锋为改编",
+      "interludes": [
+        {
+          "id": "EV-208-alliance",
+          "name": "夏口孙刘联盟",
+          "era": "建安十三年",
+          "detail": "孙刘合作抗曹。",
+          "site": "夏口",
+          "lon": 114.27,
+          "lat": 30.55,
+          "precision": "近似",
+          "grade": "B"
+        }
+      ],
+      "index": 7,
+      "stage": 16
     },
     {
       "name": "火烧赤壁",
@@ -1591,7 +1710,7 @@
       "date": "建安十三年冬",
       "place": "长江 · 赤壁至乌林",
       "biome": 2,
-      "intro": "孙刘合兵拒曹。黄盖的火船已出江口，岸上接应队要夺下栈桥。曹操在水营督战，文聘护持退路。",
+      "intro": "刘备遣使联孙权，周瑜统军，黄盖率火船先发。夺栈桥接应吴军，截住文聘的后队。",
       "zones": [
         "芦岸",
         "江埠",
@@ -1647,11 +1766,11 @@
       "map": {
         "site": "赤壁",
         "lon": 113.63,
-        "lat": 29.87,
+        "lat": 29.88,
         "labelX": 33,
         "labelY": 0
       },
-      "episode": "火船入营，争夺栈桥",
+      "episode": "接火船，夺栈桥",
       "number": 6,
       "portrait": 11,
       "chief": "文聘",
@@ -1661,7 +1780,7 @@
       "extras": [],
       "scene": "chronicle-6",
       "battleScene": "scene9",
-      "story": "孙刘合兵拒曹。黄盖的火船已出江口，岸上接应队要夺下栈桥。曹操在水营督战，文聘护持退路。",
+      "story": "刘备遣使联孙权，周瑜统军，黄盖率火船先发。夺栈桥接应吴军，截住文聘的后队。",
       "backup": [
         [
           "levy",
@@ -1686,7 +1805,24 @@
         2765,
         3505
       ],
-      "reward": 1000
+      "reward": 1000,
+      "eventId": "EV-208-redcliffs",
+      "siteId": "LOC-chibi",
+      "lon": 113.63,
+      "lat": 29.88,
+      "precision": "争议",
+      "grade": "史传",
+      "refs": [
+        "SG54",
+        "SG01",
+        "SG32",
+        "SG47"
+      ],
+      "focus": "刘备军、周瑜、黄盖",
+      "goal": "接火船，夺栈桥",
+      "note": "文聘接战为改编，曹操撤离",
+      "index": 8,
+      "stage": 17
     },
     {
       "name": "华容道",
@@ -1708,7 +1844,7 @@
         "张辽引骑殿后，曹军主队已越过山口。"
       ],
       "line": "车马留给你们。要追主队，就先过我这里。",
-      "after": "主队已远，谷中只剩泥水和断辕。诸军转向南岸，争夺荆州的郡县。",
+      "after": "演义写关羽念旧，放曹操北还。史载曹军由华容泥道撤离。刘备转而南取荆州诸郡。",
       "boss": "retainer",
       "officer": "liao",
       "skin": "retainer",
@@ -1748,12 +1884,12 @@
       "event": "rocks",
       "map": {
         "site": "华容道",
-        "lon": 112.87,
-        "lat": 30,
+        "lon": 112.77368,
+        "lat": 30.22024,
         "labelX": -2,
         "labelY": 23
       },
-      "episode": "泥道逐敌，破殿后阵",
+      "episode": "追至泥道，放曹北还",
       "number": 7,
       "portrait": 6,
       "chief": "张辽",
@@ -1788,7 +1924,24 @@
         2820,
         3540
       ],
-      "reward": 1100
+      "reward": 1100,
+      "eventId": "EV-208-huarong",
+      "siteId": "LOC-huarong",
+      "lon": 112.77368,
+      "lat": 30.22024,
+      "precision": "古县治",
+      "grade": "史传与演义",
+      "refs": [
+        "SG01",
+        "SG54",
+        "YY050",
+        "GUAN"
+      ],
+      "focus": "关羽",
+      "goal": "追至泥道，放曹北还",
+      "note": "义释为演义，张辽殿后为改编",
+      "index": 9,
+      "stage": 18
     },
     {
       "name": "取荆南四郡",
@@ -1806,15 +1959,15 @@
         "长沙城外"
       ],
       "events": [
-        "长沙前军已过堰口，迎着校尉旗向前。",
-        "城上鼓响，杨龄挺枪出阵。"
+        "杨龄出城请战。",
+        "城上弓声响，黄忠亲自来迎。"
       ],
-      "line": "长沙校尉杨龄，来会关将军！",
-      "after": "长沙兵籍交割。黄忠收起弓，立在刘备军前，愿随军西行。",
-      "boss": "levy",
-      "officer": "jie",
+      "line": "关将军，今日还你不杀之恩！",
+      "after": "两将惜才，各留余地。魏延救下黄忠，长沙归附。黄忠愿随刘备西行，魏延之名也传到军中。",
+      "boss": "huang",
+      "officer": "huang",
       "skin": "levy",
-      "plan": "sweep:回身挑 flank:抄堰|lunge:破栅 sweep:挑帘",
+      "plan": "shoot:引弓 shoot:鸣弦|shoot:连珠",
       "waves": [
         [
           "levy",
@@ -1838,8 +1991,7 @@
           "guard"
         ],
         [
-          "levy",
-          "retainer"
+          "huang"
         ]
       ],
       "marks": [
@@ -1849,19 +2001,21 @@
       ],
       "map": {
         "site": "长沙",
-        "lon": 112.98,
+        "lon": 112.97,
         "lat": 28.2,
         "labelX": 14,
         "labelY": 14
       },
-      "episode": "郡栅交兵，杨龄迎战",
+      "episode": "战杨龄，会黄忠",
       "number": 8,
-      "portrait": 7,
-      "chief": "杨龄",
+      "portrait": -1,
+      "chief": "黄忠",
       "chiefs": [
-        "levy"
+        "huang"
       ],
-      "extras": [],
+      "extras": [
+        "jie"
+      ],
       "scene": "chronicle-8",
       "battleScene": "scene3",
       "story": "刘备南取四郡。关羽兵临长沙，韩玄帐下管军校尉杨龄请战，领兵出城。",
@@ -1888,7 +2042,37 @@
         2815,
         3590
       ],
-      "reward": 1200
+      "reward": 1200,
+      "panel": 6,
+      "trait": "mercy",
+      "resolve": "收弓相敬",
+      "captains": {
+        "3": [
+          {
+            "title": "杨龄",
+            "look": "jie",
+            "pattern": "lunge:请战|sweep:挑帘",
+            "hp": 160,
+            "trait": ""
+          }
+        ]
+      },
+      "eventId": "EV-209-changsha",
+      "siteId": "LOC-changsha",
+      "lon": 112.97,
+      "lat": 28.2,
+      "precision": "近似",
+      "grade": "演义",
+      "refs": [
+        "YY053",
+        "SG36",
+        "SG40"
+      ],
+      "focus": "关羽、黄忠",
+      "goal": "战杨龄，会黄忠",
+      "note": "二将相惜为演义",
+      "index": 10,
+      "stage": 19
     },
     {
       "name": "进兵西川",
@@ -1952,10 +2136,10 @@
         "site": "涪",
         "lon": 104.73,
         "lat": 31.47,
-        "labelX": -20,
-        "labelY": -17
+        "labelX": -42,
+        "labelY": -8
       },
-      "episode": "涪水迎张任，栈道接粮队",
+      "episode": "接粮队，破张任",
       "number": 9,
       "portrait": 8,
       "chief": "张任",
@@ -1991,7 +2175,23 @@
         2765,
         3505
       ],
-      "reward": 1300
+      "reward": 1300,
+      "eventId": "EV-212-luo",
+      "siteId": "LOC-fu",
+      "lon": 104.73,
+      "lat": 31.47,
+      "precision": "近似",
+      "grade": "史传",
+      "refs": [
+        "SG31",
+        "SG32",
+        "SG37"
+      ],
+      "focus": "黄忠、魏延",
+      "goal": "接粮队，破张任",
+      "note": "涪水单挑为改编",
+      "index": 11,
+      "stage": 20
     },
     {
       "name": "刘璋献成都",
@@ -2053,12 +2253,12 @@
       "event": "horse",
       "map": {
         "site": "雒城",
-        "lon": 104.24,
+        "lon": 104.29,
         "lat": 30.99,
         "labelX": -10,
         "labelY": 21
       },
-      "episode": "破雒城，入成都受降",
+      "episode": "破雒城，赴成都受降",
       "number": 10,
       "portrait": 9,
       "chief": "刘循",
@@ -2093,7 +2293,36 @@
         2820,
         3540
       ],
-      "reward": 1400
+      "reward": 1400,
+      "eventId": "EV-212-luo",
+      "siteId": "LOC-luocheng",
+      "lon": 104.29,
+      "lat": 30.99,
+      "precision": "近似",
+      "grade": "史传",
+      "refs": [
+        "SG31",
+        "SG32",
+        "SG37"
+      ],
+      "focus": "刘备军",
+      "goal": "破雒城，赴成都受降",
+      "note": "刘循守雒，受降在成都",
+      "interludes": [
+        {
+          "id": "EV-214-chengdu",
+          "name": "马超归刘、成都受降",
+          "era": "建安十九年",
+          "detail": "马超转投刘备，刘璋出降；不等同击杀刘璋。",
+          "site": "成都",
+          "lon": 104.07,
+          "lat": 30.67,
+          "precision": "近似",
+          "grade": "B"
+        }
+      ],
+      "index": 14,
+      "stage": 21
     },
     {
       "name": "定军山",
@@ -2116,7 +2345,7 @@
         "黄忠军旗越过山脊。夏侯渊回身列阵。"
       ],
       "line": "高处鼓已响。合阵！守住这道坡。",
-      "after": "定军山的鼓声停了。黄忠一战斩夏侯渊，汉中争夺由此转势。五位武将的道路，终于汇到同一面军旗下。",
+      "after": "黄忠乘高下击，夏侯渊阵亡。刘备遂有汉中。秋，群下推刘备为汉中王，魏延受命镇汉中。",
       "boss": "yuan",
       "skin": "yuan",
       "plan": "flank:下坡斩 sweep:断坡|call:收阵 lunge:回马锋",
@@ -2165,7 +2394,7 @@
         "labelX": 14,
         "labelY": -16
       },
-      "episode": "战鼓催阵，黄忠下山",
+      "episode": "乘高破鹿角，定汉中",
       "number": 11,
       "portrait": 10,
       "officer": "yuan",
@@ -2207,7 +2436,1014 @@
         3590,
         4200
       ],
-      "reward": 1500
+      "reward": 1500,
+      "eventId": "EV-219-dingjun",
+      "siteId": "LOC-dingjun",
+      "lon": 106.68,
+      "lat": 33.12,
+      "precision": "近似",
+      "grade": "史传",
+      "refs": [
+        "SG36",
+        "SG32",
+        "SG09"
+      ],
+      "focus": "黄忠",
+      "goal": "乘高破鹿角，定汉中",
+      "note": "黄忠下击有史据",
+      "interludes": [
+        {
+          "id": "EV-219-hanshui",
+          "name": "汉水营战",
+          "era": "建安二十四年",
+          "detail": "裴注引《云别传》记赵云营战、救黄忠相关事件；具体地望待核。",
+          "site": "汉水营战",
+          "lon": 106.85,
+          "lat": 33.07,
+          "precision": "区域",
+          "grade": "B-注"
+        },
+        {
+          "id": "EV-219-king",
+          "name": "刘备为汉中王、魏延镇汉中",
+          "era": "建安二十四年",
+          "detail": "刘备称汉中王，魏延受命守汉中。",
+          "site": "汉中／南郑",
+          "lon": 107.02,
+          "lat": 33.07,
+          "precision": "近似",
+          "grade": "B"
+        }
+      ],
+      "index": 16,
+      "stage": 22
+    },
+    {
+      "name": "三英战吕布",
+      "date": "初平元年",
+      "place": "司隶 · 虎牢关",
+      "panel": 0,
+      "site": "虎牢",
+      "label": [
+        33,
+        0
+      ],
+      "intro": "关东诸侯会兵讨董。华雄压到营前，刘备与关、张闻鼓出阵。先解围，再会关下的飞将。",
+      "after": "吕布收骑退入关中。诸侯各怀异志，刘备转依公孙瓒，后相徐州。吕布夺下邳，及曹军围城，徐州又易其主。",
+      "line": "诸侯营中，还有谁敢上前！",
+      "zones": [
+        "盟营",
+        "汜水",
+        "前哨",
+        "关道",
+        "辕门",
+        "虎牢"
+      ],
+      "waves": [
+        [
+          "levy",
+          "guard"
+        ],
+        [
+          "guard"
+        ],
+        [
+          "archer",
+          "retainer"
+        ],
+        [
+          "elite",
+          "levy"
+        ],
+        [
+          "retainer",
+          "guard"
+        ],
+        [
+          "boss"
+        ]
+      ],
+      "scene": "scene0",
+      "chief": "吕布",
+      "officer": "boss",
+      "plan": "ride:辕门驰突 sweep:画戟横江|leap:飞将越阵 twincut:双回戟",
+      "trait": "alliance",
+      "captains": {
+        "1": [
+          {
+            "title": "华雄",
+            "look": "yan",
+            "pattern": "quake:搦战|press:夺营",
+            "hp": 180,
+            "trait": ""
+          }
+        ]
+      },
+      "battleScene": "scene0",
+      "biome": 0,
+      "number": 2,
+      "portrait": -1,
+      "boss": "boss",
+      "chiefs": [
+        "boss"
+      ],
+      "extras": [
+        "yan"
+      ],
+      "backup": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "origins": [
+        0,
+        690,
+        1380,
+        2070,
+        2760,
+        3450
+      ],
+      "reward": 700,
+      "events": [
+        "华雄压到营前，刘备与关、张闻鼓出阵",
+        "诸侯营中，还有谁敢上前！"
+      ],
+      "story": "关东诸侯会兵讨董。华雄压到营前，刘备与关、张闻鼓出阵。先解围，再会关下的飞将。",
+      "marks": [
+        0,
+        1,
+        3
+      ],
+      "en": "三英战吕布",
+      "map": {
+        "site": "虎牢",
+        "labelX": 33,
+        "labelY": 0,
+        "lon": 113.21,
+        "lat": 34.84
+      },
+      "eventId": "EV-190-hulao",
+      "siteId": "LOC-hulao",
+      "lon": 113.21,
+      "lat": 34.84,
+      "precision": "文学锚点",
+      "grade": "演义",
+      "refs": [
+        "YY005",
+        "SG46"
+      ],
+      "focus": "刘备、关羽、张飞",
+      "goal": "破华雄，合战吕布",
+      "note": "三英战吕布为演义，史载孙坚军破华雄",
+      "interludes": [
+        {
+          "id": "EV-191-pingyuan",
+          "name": "刘备依公孙瓒、平原任职与早期赵云",
+          "era": "初平二–三年前后",
+          "detail": "刘备依公孙瓒领平原相，赵云曾为主骑；早年相识见裴注，具体会面日期地点不详。",
+          "site": "平原",
+          "lon": 116.43,
+          "lat": 37.16,
+          "precision": "近似",
+          "grade": "B"
+        },
+        {
+          "id": "EV-193-xuzhou",
+          "name": "救援徐州、刘备领徐州",
+          "era": "初平四年–兴平元年",
+          "detail": "曹操征徐州，刘备助陶谦，陶谦死后刘备领徐州。",
+          "site": "下邳",
+          "lon": 117.88689,
+          "lat": 34.11826,
+          "precision": "古县治",
+          "grade": "B"
+        },
+        {
+          "id": "EV-196-xiapi",
+          "name": "吕布夺下邳、刘备失徐州",
+          "era": "建安元年",
+          "detail": "刘备与袁术相持，吕布夺下邳；刘备再辗转。",
+          "site": "下邳",
+          "lon": 117.88689,
+          "lat": 34.11826,
+          "precision": "古县治",
+          "grade": "B"
+        },
+        {
+          "id": "EV-198-lubu",
+          "name": "下邳之围、吕布败亡",
+          "era": "建安三年末",
+          "detail": "曹刘合兵围吕布；公历岁末常见198/199差异。",
+          "site": "下邳",
+          "lon": 117.88689,
+          "lat": 34.11826,
+          "precision": "古县治",
+          "grade": "B"
+        }
+      ],
+      "index": 1,
+      "stage": 23,
+      "episode": "破华雄，合战吕布"
+    },
+    {
+      "name": "白马解围",
+      "date": "建安五年",
+      "place": "东郡 · 白马",
+      "panel": 1,
+      "site": "白马",
+      "label": [
+        22,
+        -18
+      ],
+      "intro": "刘备在袁绍营中，关羽暂从曹操。白马被围，关羽望见颜良麾盖，须穿过卫队打开渡口。",
+      "after": "颜良阵亡，白马围解。关羽自觉已报曹公厚遇，封存赏赐，遣书告辞，往寻刘备。",
+      "line": "麾盖所在，便是河北前军！",
+      "zones": [
+        "河堤",
+        "渡津",
+        "苇岸",
+        "前垒",
+        "中军",
+        "麾盖"
+      ],
+      "waves": [
+        [
+          "archer",
+          "guard"
+        ],
+        [
+          "retainer",
+          "levy"
+        ],
+        [
+          "guard",
+          "guard"
+        ],
+        [
+          "archer",
+          "retainer"
+        ],
+        [
+          "elite"
+        ],
+        [
+          "yuan",
+          "guard",
+          "guard"
+        ]
+      ],
+      "scene": "chronicle-2",
+      "biome": 1,
+      "chief": "颜良",
+      "officer": "yuan",
+      "trait": "standard",
+      "plan": "twincut:麾下连斩 press:逼河|dash:突围 twincut:横刀回阵",
+      "battleScene": "scene-scroll-2",
+      "number": 3,
+      "portrait": -1,
+      "boss": "yuan",
+      "chiefs": [
+        "yuan"
+      ],
+      "extras": [],
+      "backup": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "origins": [
+        0,
+        690,
+        1380,
+        2070,
+        2760,
+        3450
+      ],
+      "reward": 800,
+      "events": [
+        "白马被围，关羽望见颜良麾盖，须穿过卫队打开渡口",
+        "麾盖所在，便是河北前军！"
+      ],
+      "story": "刘备在袁绍营中，关羽暂从曹操。白马被围，关羽望见颜良麾盖，须穿过卫队打开渡口。",
+      "marks": [
+        0,
+        1,
+        3
+      ],
+      "en": "白马解围",
+      "map": {
+        "site": "白马",
+        "labelX": 22,
+        "labelY": -18,
+        "lon": 114.52,
+        "lat": 35.57
+      },
+      "eventId": "EV-200-baima",
+      "siteId": "LOC-baima",
+      "lon": 114.52,
+      "lat": 35.57,
+      "precision": "近似",
+      "grade": "史传",
+      "refs": [
+        "SG36",
+        "SG01",
+        "CT-GUAN"
+      ],
+      "focus": "关羽",
+      "goal": "破麾下卫队，解白马围",
+      "note": "关羽斩颜良见关羽传",
+      "index": 3,
+      "stage": 24,
+      "episode": "破麾下卫队，解白马围"
+    },
+    {
+      "name": "千里走单骑",
+      "date": "建安五年",
+      "place": "中原 · 五关至古城",
+      "panel": 4,
+      "site": "洛阳",
+      "label": [
+        -54,
+        -12
+      ],
+      "intro": "关羽护家眷出许都。每清一处关口，便发信放行后车。前路渺茫，古城鼓声却似故人。",
+      "after": "蔡阳倒在阵前，张飞疑心尽释，兄弟相认。另据云别传，刘备在邺与赵云重会，同帐叙旧。",
+      "line": "古城城下，今日要分胜负！",
+      "zones": [
+        "东岭关",
+        "洛阳",
+        "汜水关",
+        "荥阳",
+        "滑州渡",
+        "古城"
+      ],
+      "waves": [
+        [
+          "levy"
+        ],
+        [
+          "guard"
+        ],
+        [
+          "retainer"
+        ],
+        [
+          "levy",
+          "archer"
+        ],
+        [
+          "guard"
+        ],
+        [
+          "yuan"
+        ]
+      ],
+      "scene": "scene3",
+      "fields": [
+        "scene3",
+        "scene-scroll-10",
+        "scene0",
+        "scene-scroll-4",
+        "scene-scroll-2",
+        "scene-scroll-10"
+      ],
+      "chief": "蔡阳",
+      "officer": "yuan",
+      "trait": "drums",
+      "plan": "dash:催鼓 sweep:回斩|twincut:连鼓扑阵",
+      "captains": {
+        "0": [
+          {
+            "title": "孔秀",
+            "look": "jie",
+            "pattern": "gate:闭关|lunge:拒道",
+            "hp": 114,
+            "trait": "",
+            "gateFace": 0
+          }
+        ],
+        "1": [
+          {
+            "title": "韩福",
+            "look": "huang",
+            "pattern": "shoot:遥应|shoot:引弦",
+            "hp": 92,
+            "trait": "",
+            "gateFace": 1
+          },
+          {
+            "title": "孟坦",
+            "look": "dao",
+            "pattern": "flank:诱追|dash:返骑",
+            "hp": 103,
+            "trait": "",
+            "gateFace": 2
+          }
+        ],
+        "2": [
+          {
+            "title": "卞喜",
+            "look": "liao",
+            "pattern": "call:伏兵|volley:飞袭",
+            "hp": 108,
+            "trait": "",
+            "gateFace": 3
+          }
+        ],
+        "3": [
+          {
+            "title": "王植",
+            "look": "ren",
+            "pattern": "brace:守驿|press:逼舍",
+            "hp": 122,
+            "trait": "embers",
+            "gateFace": 4
+          }
+        ],
+        "4": [
+          {
+            "title": "秦琪",
+            "look": "li",
+            "pattern": "ride:锁渡|counter:拒舟",
+            "hp": 138,
+            "trait": "",
+            "gateFace": 5
+          }
+        ]
+      },
+      "battleScene": "scene3",
+      "biome": 0,
+      "number": 4,
+      "portrait": -1,
+      "boss": "yuan",
+      "chiefs": [
+        "yuan"
+      ],
+      "extras": [
+        "jie",
+        "huang",
+        "dao",
+        "liao",
+        "ren",
+        "li"
+      ],
+      "backup": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "origins": [
+        0,
+        690,
+        1380,
+        2070,
+        2760,
+        3450
+      ],
+      "reward": 900,
+      "events": [
+        "每清一处关口，便发信放行后车",
+        "古城城下，今日要分胜负！"
+      ],
+      "story": "关羽护家眷出许都。每清一处关口，便发信放行后车。前路渺茫，古城鼓声却似故人。",
+      "marks": [
+        0,
+        1,
+        3
+      ],
+      "en": "千里走单骑",
+      "map": {
+        "site": "洛阳",
+        "labelX": -54,
+        "labelY": -12,
+        "lon": 112.66,
+        "lat": 34.73
+      },
+      "eventId": "EV-200-fivepasses",
+      "siteId": "LOC-luoyang",
+      "lon": 112.66,
+      "lat": 34.73,
+      "precision": "近似",
+      "grade": "演义",
+      "refs": [
+        "YY027",
+        "GUAN",
+        "FIVE",
+        "SG36"
+      ],
+      "focus": "关羽",
+      "goal": "护两嫂过五关，古城释疑",
+      "note": "五关与古城为演义，洛阳作文学锚点，其余不定线",
+      "interludes": [
+        {
+          "id": "EV-200-gucheng",
+          "name": "古城会",
+          "era": "小说对应建安五年",
+          "detail": "小说关张重会；具体古城地望未证。",
+          "site": "古城",
+          "lon": null,
+          "lat": null,
+          "precision": "未定位",
+          "grade": "D"
+        },
+        {
+          "id": "EV-200-ye",
+          "name": "邺城会赵云",
+          "era": "约建安五年",
+          "detail": "裴注《云别传》述刘备在邺与赵云相见；月份未定。",
+          "site": "邺",
+          "lon": 114.48,
+          "lat": 36.28,
+          "precision": "近似",
+          "grade": "B"
+        }
+      ],
+      "index": 4,
+      "stage": 25,
+      "episode": "护两嫂过五关，古城释疑"
+    },
+    {
+      "name": "义释严颜",
+      "date": "建安十八至十九年",
+      "place": "巴郡 · 江州",
+      "panel": 2,
+      "site": "江州",
+      "label": [
+        20,
+        22
+      ],
+      "intro": "刘备进围雒城，张飞溯江西上。巴郡太守严颜守江州，须破其守势，生擒主将。",
+      "after": "严颜挺立帐下，至死不屈。张飞壮其言，亲解其缚，待以上宾之礼。江州既定，援军西上。",
+      "line": "我州但有断头将军，无降将军！",
+      "zones": [
+        "舟岸",
+        "石梁",
+        "竹道",
+        "郡垒",
+        "城曲",
+        "江州"
+      ],
+      "waves": [
+        [
+          "archer",
+          "retainer"
+        ],
+        [
+          "retainer",
+          "guard"
+        ],
+        [
+          "archer",
+          "levy"
+        ],
+        [
+          "retainer"
+        ],
+        [
+          "elite"
+        ],
+        [
+          "ren"
+        ]
+      ],
+      "scene": "chronicle-9",
+      "chief": "严颜",
+      "officer": "ren",
+      "trait": "capture",
+      "resolve": "解缚释严颜",
+      "plan": "brace:坚壁 counter:还击|gate:守江州 sweep:出垒",
+      "battleScene": "scene-scroll-9",
+      "biome": 0,
+      "number": 9,
+      "portrait": -1,
+      "boss": "ren",
+      "chiefs": [
+        "ren"
+      ],
+      "extras": [],
+      "backup": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "origins": [
+        0,
+        690,
+        1380,
+        2070,
+        2760,
+        3450
+      ],
+      "reward": 1400,
+      "events": [
+        "巴郡太守严颜守江州，须破其守势，生擒主将",
+        "我州但有断头将军，无降将军！"
+      ],
+      "story": "刘备进围雒城，张飞溯江西上。巴郡太守严颜守江州，须破其守势，生擒主将。",
+      "marks": [
+        0,
+        1,
+        3
+      ],
+      "en": "义释严颜",
+      "map": {
+        "site": "江州",
+        "labelX": 20,
+        "labelY": 22,
+        "lon": 106.56,
+        "lat": 29.56
+      },
+      "eventId": "EV-213-bajun",
+      "siteId": "LOC-bajun",
+      "lon": 106.56,
+      "lat": 29.56,
+      "precision": "近似",
+      "grade": "史传",
+      "refs": [
+        "SG36",
+        "SG32"
+      ],
+      "focus": "张飞",
+      "goal": "生擒严颜，解缚为宾",
+      "note": "张飞擒释严颜见张飞传",
+      "index": 12,
+      "stage": 26,
+      "episode": "生擒严颜，解缚为宾"
+    },
+    {
+      "name": "葭萌战马超",
+      "date": "建安十九年",
+      "place": "益州 · 葭萌",
+      "panel": 5,
+      "site": "葭萌",
+      "label": [
+        -51,
+        -40
+      ],
+      "intro": "马超潼关败后辗转汉中。演义写他来争葭萌，张飞请战，刘备在关上观阵，盼能结识西凉豪杰。",
+      "after": "两骑挑灯罢斗，刘备遣人通意。史载马超在成都被围时来归，西凉部众将到城北。",
+      "line": "关上点灯，你我再战一阵！",
+      "zones": [
+        "山驿",
+        "西麓",
+        "暮关",
+        "夜哨",
+        "灯阵",
+        "葭萌"
+      ],
+      "waves": [
+        [
+          "guard",
+          "levy"
+        ],
+        [
+          "retainer",
+          "archer"
+        ],
+        [
+          "elite",
+          "guard"
+        ],
+        [
+          "retainer"
+        ],
+        [
+          "archer",
+          "levy"
+        ],
+        [
+          "ma"
+        ]
+      ],
+      "scene": "scene3",
+      "chief": "马超",
+      "officer": "ma",
+      "trait": "gallop",
+      "resolve": "挑灯罢斗",
+      "plan": "ride:西凉驰阵 flank:回辔|dash:踏沙回锋 lunge:追灯",
+      "battleScene": "scene3",
+      "biome": 0,
+      "number": 9,
+      "portrait": -1,
+      "boss": "ma",
+      "chiefs": [
+        "ma"
+      ],
+      "extras": [],
+      "backup": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "origins": [
+        0,
+        690,
+        1380,
+        2070,
+        2760,
+        3450
+      ],
+      "reward": 1400,
+      "events": [
+        "演义写他来争葭萌，张飞请战，刘备在关上观阵，盼能结识西凉豪杰",
+        "关上点灯，你我再战一阵！"
+      ],
+      "story": "马超潼关败后辗转汉中。演义写他来争葭萌，张飞请战，刘备在关上观阵，盼能结识西凉豪杰。",
+      "marks": [
+        0,
+        1,
+        3
+      ],
+      "en": "葭萌战马超",
+      "map": {
+        "site": "葭萌",
+        "labelX": -51,
+        "labelY": -40,
+        "lon": 105.71,
+        "lat": 32.32
+      },
+      "eventId": "EV-214-jiameng-duel",
+      "siteId": "LOC-jiameng",
+      "lon": 105.71,
+      "lat": 32.32,
+      "precision": "近似",
+      "grade": "演义",
+      "refs": [
+        "YY065",
+        "SG36"
+      ],
+      "focus": "张飞、马超",
+      "goal": "挑灯较勇，战至罢斗",
+      "note": "挑灯夜战为演义，马超归刘有史据",
+      "interludes": [
+        {
+          "id": "EV-211-tongguan",
+          "name": "潼关之战",
+          "era": "建安十六年",
+          "detail": "马超韩遂等抗曹败；演义许褚裸衣战马超另属D。",
+          "site": "潼关",
+          "lon": 110.25,
+          "lat": 34.55,
+          "precision": "近似",
+          "grade": "B"
+        }
+      ],
+      "index": 13,
+      "stage": 27,
+      "episode": "挑灯较勇，战至罢斗"
+    },
+    {
+      "name": "宕渠破张郃",
+      "date": "建安二十至二十一年",
+      "place": "巴西 · 宕渠",
+      "panel": 3,
+      "site": "宕渠",
+      "label": [
+        34,
+        0
+      ],
+      "intro": "张郃徙巴西百姓往汉中，张飞与之相拒五十余日。别军已绕山侧，待前后军隔断，山口合围。",
+      "after": "张郃弃马缘山而走，率余众退回南郑。巴西得安，刘备得以向汉中进军。",
+      "line": "山路只容一队，传令后军跟上！",
+      "zones": [
+        "巴西",
+        "山径",
+        "别道",
+        "石峡",
+        "隘口",
+        "宕渠"
+      ],
+      "waves": [
+        [
+          "levy",
+          "retainer"
+        ],
+        [
+          "guard",
+          "archer"
+        ],
+        [
+          "elite"
+        ],
+        [
+          "archer",
+          "archer"
+        ],
+        [
+          "guard",
+          "retainer"
+        ],
+        [
+          "li"
+        ]
+      ],
+      "scene": "chronicle-11",
+      "chief": "张郃",
+      "officer": "li",
+      "trait": "ravine",
+      "resolve": "弃马遁山",
+      "event": "rocks",
+      "plan": "flank:换道 counter:回阵|lunge:穿隘 flank:争山口",
+      "battleScene": "scene-scroll-11",
+      "biome": 0,
+      "number": 10,
+      "portrait": -1,
+      "boss": "li",
+      "chiefs": [
+        "li"
+      ],
+      "extras": [],
+      "backup": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "origins": [
+        0,
+        690,
+        1380,
+        2070,
+        2760,
+        3450
+      ],
+      "reward": 1500,
+      "events": [
+        "别军已绕山侧，待前后军隔断，山口合围",
+        "山路只容一队，传令后军跟上！"
+      ],
+      "story": "张郃徙巴西百姓往汉中，张飞与之相拒五十余日。别军已绕山侧，待前后军隔断，山口合围。",
+      "marks": [
+        0,
+        1,
+        3
+      ],
+      "en": "宕渠破张郃",
+      "map": {
+        "site": "宕渠",
+        "labelX": 34,
+        "labelY": 0,
+        "lon": 106.97,
+        "lat": 30.84
+      },
+      "eventId": "EV-215-dangqu",
+      "siteId": "LOC-dangqu",
+      "lon": 106.97,
+      "lat": 30.84,
+      "precision": "区域",
+      "grade": "史传",
+      "refs": [
+        "SG36",
+        "SG17",
+        "SG09",
+        "YY070"
+      ],
+      "focus": "张飞",
+      "goal": "断前后军，安巴西",
+      "note": "张郃败走见张飞传",
+      "interludes": [
+        {
+          "id": "EV-215-yiyang",
+          "name": "益阳会谈与湘水划界",
+          "era": "建安二十年",
+          "detail": "鲁肃邀关羽会面，史传有双方将军单刀会谈；湘水划界；关羽独闯宴会为文学强化。",
+          "site": "益阳",
+          "lon": 112.35,
+          "lat": 28.59,
+          "precision": "区域",
+          "grade": "B+D"
+        }
+      ],
+      "index": 15,
+      "stage": 28,
+      "episode": "断前后军，安巴西"
+    },
+    {
+      "name": "潼关争渡",
+      "date": "建安十六年",
+      "place": "关中 · 潼关",
+      "panel": null,
+      "site": "白马",
+      "label": [
+        22,
+        -18
+      ],
+      "intro": "马超与关中诸将起兵拒曹。曹操北渡，许褚护主争舟。此时马超尚未归刘备。",
+      "after": "许褚护曹操渡河，关中诸军终因离间而败。马超辗转依张鲁，始有葭萌相会之事。",
+      "line": "舟至河心，再无追路！",
+      "zones": [
+        "潼关",
+        "河滩",
+        "沙嘴",
+        "津道",
+        "芦岸",
+        "北渡"
+      ],
+      "waves": [
+        [
+          "levy",
+          "guard"
+        ],
+        [
+          "retainer"
+        ],
+        [
+          "guard",
+          "archer"
+        ],
+        [
+          "levy",
+          "archer"
+        ],
+        [
+          "elite"
+        ],
+        [
+          "warden"
+        ]
+      ],
+      "scene": "chronicle-2",
+      "biome": 1,
+      "chief": "许褚",
+      "officer": "warden",
+      "trait": "ferry",
+      "plan": "leap:虎跃 quake:撼岸|brace:护舟 quake:断流",
+      "battleScene": "scene-scroll-2",
+      "number": 9,
+      "portrait": -1,
+      "boss": "warden",
+      "chiefs": [
+        "warden"
+      ],
+      "extras": [],
+      "backup": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "origins": [
+        0,
+        690,
+        1380,
+        2070,
+        2760,
+        3450
+      ],
+      "reward": 800,
+      "events": [
+        "关中骑军已到津道。",
+        "许褚殿后，渡舟正在离岸。"
+      ],
+      "story": "马超与关中诸将起兵拒曹。曹操北渡，许褚护主争舟。此时马超尚未归刘备。",
+      "marks": [
+        0,
+        1,
+        3
+      ],
+      "en": "TONG PASS",
+      "map": {
+        "site": "潼关",
+        "lon": 110.3,
+        "lat": 34.6
+      },
+      "eventId": "EV-211-tongguan",
+      "siteId": "LOC-tongguan",
+      "lon": 114.52,
+      "lat": 35.57,
+      "precision": "近似",
+      "grade": "史传与演义",
+      "refs": [
+        "SG36",
+        "SG01",
+        "CT-GUAN"
+      ],
+      "focus": "马超",
+      "goal": "追至北渡，迫退虎卫",
+      "note": "许褚护渡见史传，阵前较武取演义",
+      "index": null,
+      "stage": 29,
+      "episode": "破麾下卫队，解白马围",
+      "resolve": "护主北渡"
     }
   ],
   "moves": [
@@ -2231,8 +3467,7 @@
       "step": 1.5,
       "duration": 25,
       "hitstop": 4,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "guan",
@@ -2254,8 +3489,7 @@
       "step": 1.5,
       "duration": 25,
       "hitstop": 4,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "guan",
@@ -2277,8 +3511,7 @@
       "step": 1.5,
       "duration": 27,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "guan",
@@ -2300,8 +3533,7 @@
       "step": 1,
       "duration": 24,
       "hitstop": 4,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "guan",
@@ -2323,8 +3555,7 @@
       "step": 6,
       "duration": 21,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "guan",
@@ -2346,8 +3577,7 @@
       "step": 0,
       "duration": 36,
       "hitstop": 7,
-      "invulnerability": 40,
-      "originalFrames": null
+      "invulnerability": 40
     },
     {
       "hero": "guan",
@@ -2369,8 +3599,7 @@
       "step": 0,
       "duration": 25,
       "hitstop": 7,
-      "invulnerability": 25,
-      "originalFrames": null
+      "invulnerability": 25
     },
     {
       "hero": "guan",
@@ -2392,8 +3621,7 @@
       "step": 5,
       "duration": 40,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "guan",
@@ -2415,8 +3643,7 @@
       "step": 2.5,
       "duration": 25,
       "hitstop": 4,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "guan",
@@ -2438,8 +3665,7 @@
       "step": 2.5,
       "duration": 25,
       "hitstop": 4,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "guan",
@@ -2461,8 +3687,7 @@
       "step": 2.5,
       "duration": 27,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "guan",
@@ -2484,8 +3709,7 @@
       "step": 7,
       "duration": 21,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "guan",
@@ -2507,8 +3731,7 @@
       "step": 1,
       "duration": 36,
       "hitstop": 7,
-      "invulnerability": 40,
-      "originalFrames": null
+      "invulnerability": 40
     },
     {
       "hero": "guan",
@@ -2530,8 +3753,7 @@
       "step": 0,
       "duration": 36,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "guan",
@@ -2553,8 +3775,7 @@
       "step": 0,
       "duration": 25,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "guan",
@@ -2576,8 +3797,7 @@
       "step": 1.5,
       "duration": 25,
       "hitstop": 4,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "guan",
@@ -2599,8 +3819,7 @@
       "step": 1.5,
       "duration": 25,
       "hitstop": 4,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "guan",
@@ -2622,8 +3841,7 @@
       "step": 1.5,
       "duration": 27,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "guan",
@@ -2645,8 +3863,7 @@
       "step": 1,
       "duration": 24,
       "hitstop": 4,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "guan",
@@ -2668,8 +3885,7 @@
       "step": 6,
       "duration": 21,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "guan",
@@ -2691,8 +3907,7 @@
       "step": 0,
       "duration": 36,
       "hitstop": 7,
-      "invulnerability": 40,
-      "originalFrames": null
+      "invulnerability": 40
     },
     {
       "hero": "guan",
@@ -2714,8 +3929,7 @@
       "step": 0,
       "duration": 25,
       "hitstop": 7,
-      "invulnerability": 25,
-      "originalFrames": null
+      "invulnerability": 25
     },
     {
       "hero": "guan",
@@ -2737,8 +3951,7 @@
       "step": 5,
       "duration": 40,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "guan",
@@ -2760,8 +3973,7 @@
       "step": 2.5,
       "duration": 25,
       "hitstop": 4,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "guan",
@@ -2783,8 +3995,7 @@
       "step": 2.5,
       "duration": 25,
       "hitstop": 4,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "guan",
@@ -2806,8 +4017,7 @@
       "step": 2.5,
       "duration": 27,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "guan",
@@ -2829,8 +4039,7 @@
       "step": 7,
       "duration": 21,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "guan",
@@ -2852,8 +4061,7 @@
       "step": 1,
       "duration": 36,
       "hitstop": 7,
-      "invulnerability": 40,
-      "originalFrames": null
+      "invulnerability": 40
     },
     {
       "hero": "guan",
@@ -2875,8 +4083,7 @@
       "step": 0,
       "duration": 36,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "guan",
@@ -2898,8 +4105,7 @@
       "step": 0,
       "duration": 25,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "zhao",
@@ -2921,8 +4127,7 @@
       "step": 4,
       "duration": 19,
       "hitstop": 4,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "zhao",
@@ -2944,8 +4149,7 @@
       "step": 4,
       "duration": 19,
       "hitstop": 4,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "zhao",
@@ -2967,8 +4171,7 @@
       "step": 4,
       "duration": 21,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "zhao",
@@ -2990,8 +4193,7 @@
       "step": 1,
       "duration": 24,
       "hitstop": 4,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "zhao",
@@ -3013,8 +4215,7 @@
       "step": 6,
       "duration": 18,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "zhao",
@@ -3036,8 +4237,7 @@
       "step": 7,
       "duration": 36,
       "hitstop": 7,
-      "invulnerability": 40,
-      "originalFrames": null
+      "invulnerability": 40
     },
     {
       "hero": "zhao",
@@ -3059,8 +4259,7 @@
       "step": 0,
       "duration": 25,
       "hitstop": 7,
-      "invulnerability": 25,
-      "originalFrames": null
+      "invulnerability": 25
     },
     {
       "hero": "zhao",
@@ -3082,8 +4281,7 @@
       "step": 3,
       "duration": 39,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "zhao",
@@ -3105,8 +4303,7 @@
       "step": 5,
       "duration": 19,
       "hitstop": 4,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "zhao",
@@ -3128,8 +4325,7 @@
       "step": 5,
       "duration": 19,
       "hitstop": 4,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "zhao",
@@ -3151,8 +4347,7 @@
       "step": 5,
       "duration": 21,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "zhao",
@@ -3174,8 +4369,7 @@
       "step": 7,
       "duration": 18,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "zhao",
@@ -3197,8 +4391,7 @@
       "step": 8,
       "duration": 36,
       "hitstop": 7,
-      "invulnerability": 40,
-      "originalFrames": null
+      "invulnerability": 40
     },
     {
       "hero": "zhao",
@@ -3220,8 +4413,7 @@
       "step": 0,
       "duration": 36,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "zhao",
@@ -3243,8 +4435,7 @@
       "step": 0,
       "duration": 25,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "zhao",
@@ -3266,8 +4457,7 @@
       "step": 4,
       "duration": 19,
       "hitstop": 4,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "zhao",
@@ -3289,8 +4479,7 @@
       "step": 4,
       "duration": 19,
       "hitstop": 4,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "zhao",
@@ -3312,8 +4501,7 @@
       "step": 4,
       "duration": 21,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "zhao",
@@ -3335,8 +4523,7 @@
       "step": 1,
       "duration": 24,
       "hitstop": 4,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "zhao",
@@ -3358,8 +4545,7 @@
       "step": 6,
       "duration": 18,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "zhao",
@@ -3381,8 +4567,7 @@
       "step": 7,
       "duration": 36,
       "hitstop": 7,
-      "invulnerability": 40,
-      "originalFrames": null
+      "invulnerability": 40
     },
     {
       "hero": "zhao",
@@ -3404,8 +4589,7 @@
       "step": 0,
       "duration": 25,
       "hitstop": 7,
-      "invulnerability": 25,
-      "originalFrames": null
+      "invulnerability": 25
     },
     {
       "hero": "zhao",
@@ -3427,8 +4611,7 @@
       "step": 3,
       "duration": 39,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "zhao",
@@ -3450,8 +4633,7 @@
       "step": 5,
       "duration": 19,
       "hitstop": 4,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "zhao",
@@ -3473,8 +4655,7 @@
       "step": 5,
       "duration": 19,
       "hitstop": 4,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "zhao",
@@ -3496,8 +4677,7 @@
       "step": 5,
       "duration": 21,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "zhao",
@@ -3519,8 +4699,7 @@
       "step": 7,
       "duration": 18,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "zhao",
@@ -3542,8 +4721,7 @@
       "step": 8,
       "duration": 36,
       "hitstop": 7,
-      "invulnerability": 40,
-      "originalFrames": null
+      "invulnerability": 40
     },
     {
       "hero": "zhao",
@@ -3565,8 +4743,7 @@
       "step": 0,
       "duration": 36,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "zhao",
@@ -3588,8 +4765,7 @@
       "step": 0,
       "duration": 25,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "zhang",
@@ -3611,8 +4787,7 @@
       "step": 1.5,
       "duration": 29,
       "hitstop": 4,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "zhang",
@@ -3634,8 +4809,7 @@
       "step": 1.5,
       "duration": 29,
       "hitstop": 4,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "zhang",
@@ -3657,8 +4831,7 @@
       "step": 1.5,
       "duration": 31,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "zhang",
@@ -3680,8 +4853,7 @@
       "step": 1,
       "duration": 24,
       "hitstop": 4,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "zhang",
@@ -3703,8 +4875,7 @@
       "step": 6,
       "duration": 23,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "zhang",
@@ -3726,8 +4897,7 @@
       "step": 0,
       "duration": 36,
       "hitstop": 7,
-      "invulnerability": 40,
-      "originalFrames": null
+      "invulnerability": 40
     },
     {
       "hero": "zhang",
@@ -3749,8 +4919,7 @@
       "step": 0,
       "duration": 25,
       "hitstop": 7,
-      "invulnerability": 25,
-      "originalFrames": null
+      "invulnerability": 25
     },
     {
       "hero": "zhang",
@@ -3772,8 +4941,7 @@
       "step": 7,
       "duration": 35,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "zhang",
@@ -3795,8 +4963,7 @@
       "step": 2.5,
       "duration": 29,
       "hitstop": 4,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "zhang",
@@ -3818,8 +4985,7 @@
       "step": 2.5,
       "duration": 29,
       "hitstop": 4,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "zhang",
@@ -3841,8 +5007,7 @@
       "step": 2.5,
       "duration": 31,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "zhang",
@@ -3864,8 +5029,7 @@
       "step": 7,
       "duration": 23,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "zhang",
@@ -3887,8 +5051,7 @@
       "step": 1,
       "duration": 36,
       "hitstop": 7,
-      "invulnerability": 40,
-      "originalFrames": null
+      "invulnerability": 40
     },
     {
       "hero": "zhang",
@@ -3910,8 +5073,7 @@
       "step": 0,
       "duration": 36,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "zhang",
@@ -3933,8 +5095,7 @@
       "step": 0,
       "duration": 25,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "zhang",
@@ -3956,8 +5117,7 @@
       "step": 1.5,
       "duration": 29,
       "hitstop": 4,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "zhang",
@@ -3979,8 +5139,7 @@
       "step": 1.5,
       "duration": 29,
       "hitstop": 4,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "zhang",
@@ -4002,8 +5161,7 @@
       "step": 1.5,
       "duration": 31,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "zhang",
@@ -4025,8 +5183,7 @@
       "step": 1,
       "duration": 24,
       "hitstop": 4,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "zhang",
@@ -4048,8 +5205,7 @@
       "step": 6,
       "duration": 23,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "zhang",
@@ -4071,8 +5227,7 @@
       "step": 0,
       "duration": 36,
       "hitstop": 7,
-      "invulnerability": 40,
-      "originalFrames": null
+      "invulnerability": 40
     },
     {
       "hero": "zhang",
@@ -4094,8 +5249,7 @@
       "step": 0,
       "duration": 25,
       "hitstop": 7,
-      "invulnerability": 25,
-      "originalFrames": null
+      "invulnerability": 25
     },
     {
       "hero": "zhang",
@@ -4117,8 +5271,7 @@
       "step": 7,
       "duration": 35,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "zhang",
@@ -4140,8 +5293,7 @@
       "step": 2.5,
       "duration": 29,
       "hitstop": 4,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "zhang",
@@ -4163,8 +5315,7 @@
       "step": 2.5,
       "duration": 29,
       "hitstop": 4,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "zhang",
@@ -4186,8 +5337,7 @@
       "step": 2.5,
       "duration": 31,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "zhang",
@@ -4209,8 +5359,7 @@
       "step": 7,
       "duration": 23,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "zhang",
@@ -4232,8 +5381,7 @@
       "step": 1,
       "duration": 36,
       "hitstop": 7,
-      "invulnerability": 40,
-      "originalFrames": null
+      "invulnerability": 40
     },
     {
       "hero": "zhang",
@@ -4255,8 +5403,7 @@
       "step": 0,
       "duration": 36,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "zhang",
@@ -4278,8 +5425,7 @@
       "step": 0,
       "duration": 25,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "huang",
@@ -4301,8 +5447,7 @@
       "step": 0,
       "duration": 26,
       "hitstop": 4,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "huang",
@@ -4324,8 +5469,7 @@
       "step": 0,
       "duration": 26,
       "hitstop": 4,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "huang",
@@ -4347,8 +5491,7 @@
       "step": 0,
       "duration": 28,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "huang",
@@ -4370,8 +5513,7 @@
       "step": 0,
       "duration": 19,
       "hitstop": 4,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "huang",
@@ -4393,8 +5535,7 @@
       "step": 6,
       "duration": 24,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "huang",
@@ -4416,8 +5557,7 @@
       "step": 0,
       "duration": 36,
       "hitstop": 7,
-      "invulnerability": 40,
-      "originalFrames": null
+      "invulnerability": 40
     },
     {
       "hero": "huang",
@@ -4439,8 +5579,7 @@
       "step": 0,
       "duration": 25,
       "hitstop": 7,
-      "invulnerability": 25,
-      "originalFrames": null
+      "invulnerability": 25
     },
     {
       "hero": "huang",
@@ -4462,8 +5601,7 @@
       "step": 1,
       "duration": 38,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "huang",
@@ -4485,8 +5623,7 @@
       "step": 0,
       "duration": 26,
       "hitstop": 4,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "huang",
@@ -4508,8 +5645,7 @@
       "step": 0,
       "duration": 26,
       "hitstop": 4,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "huang",
@@ -4531,8 +5667,7 @@
       "step": 0,
       "duration": 28,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "huang",
@@ -4554,8 +5689,7 @@
       "step": 7,
       "duration": 24,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "huang",
@@ -4577,8 +5711,7 @@
       "step": 1,
       "duration": 36,
       "hitstop": 7,
-      "invulnerability": 40,
-      "originalFrames": null
+      "invulnerability": 40
     },
     {
       "hero": "huang",
@@ -4600,8 +5733,7 @@
       "step": 0,
       "duration": 36,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "huang",
@@ -4623,8 +5755,7 @@
       "step": 0,
       "duration": 25,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "huang",
@@ -4646,8 +5777,7 @@
       "step": 0,
       "duration": 26,
       "hitstop": 4,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "huang",
@@ -4669,8 +5799,7 @@
       "step": 0,
       "duration": 26,
       "hitstop": 4,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "huang",
@@ -4692,8 +5821,7 @@
       "step": 0,
       "duration": 28,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "huang",
@@ -4715,8 +5843,7 @@
       "step": 0,
       "duration": 19,
       "hitstop": 4,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "huang",
@@ -4738,8 +5865,7 @@
       "step": 6,
       "duration": 24,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "huang",
@@ -4761,8 +5887,7 @@
       "step": 0,
       "duration": 36,
       "hitstop": 7,
-      "invulnerability": 40,
-      "originalFrames": null
+      "invulnerability": 40
     },
     {
       "hero": "huang",
@@ -4784,8 +5909,7 @@
       "step": 0,
       "duration": 25,
       "hitstop": 7,
-      "invulnerability": 25,
-      "originalFrames": null
+      "invulnerability": 25
     },
     {
       "hero": "huang",
@@ -4807,8 +5931,7 @@
       "step": 1,
       "duration": 38,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "huang",
@@ -4830,8 +5953,7 @@
       "step": 0,
       "duration": 26,
       "hitstop": 4,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "huang",
@@ -4853,8 +5975,7 @@
       "step": 0,
       "duration": 26,
       "hitstop": 4,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "huang",
@@ -4876,8 +5997,7 @@
       "step": 0,
       "duration": 28,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "huang",
@@ -4899,8 +6019,7 @@
       "step": 7,
       "duration": 24,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "huang",
@@ -4922,8 +6041,7 @@
       "step": 1,
       "duration": 36,
       "hitstop": 7,
-      "invulnerability": 40,
-      "originalFrames": null
+      "invulnerability": 40
     },
     {
       "hero": "huang",
@@ -4945,8 +6063,7 @@
       "step": 0,
       "duration": 36,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "huang",
@@ -4968,8 +6085,7 @@
       "step": 0,
       "duration": 25,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "wei",
@@ -4991,8 +6107,7 @@
       "step": 1.5,
       "duration": 23,
       "hitstop": 4,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "wei",
@@ -5014,8 +6129,7 @@
       "step": 1.5,
       "duration": 23,
       "hitstop": 4,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "wei",
@@ -5037,8 +6151,7 @@
       "step": 1.5,
       "duration": 25,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "wei",
@@ -5060,8 +6173,7 @@
       "step": 1,
       "duration": 24,
       "hitstop": 4,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "wei",
@@ -5083,8 +6195,7 @@
       "step": 9,
       "duration": 24,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "wei",
@@ -5106,8 +6217,7 @@
       "step": 0,
       "duration": 36,
       "hitstop": 7,
-      "invulnerability": 40,
-      "originalFrames": null
+      "invulnerability": 40
     },
     {
       "hero": "wei",
@@ -5129,8 +6239,7 @@
       "step": 0,
       "duration": 25,
       "hitstop": 7,
-      "invulnerability": 25,
-      "originalFrames": null
+      "invulnerability": 25
     },
     {
       "hero": "wei",
@@ -5152,8 +6261,7 @@
       "step": 2,
       "duration": 37,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "wei",
@@ -5175,8 +6283,7 @@
       "step": 2.5,
       "duration": 23,
       "hitstop": 4,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "wei",
@@ -5198,8 +6305,7 @@
       "step": 2.5,
       "duration": 23,
       "hitstop": 4,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "wei",
@@ -5221,8 +6327,7 @@
       "step": 2.5,
       "duration": 25,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "wei",
@@ -5244,8 +6349,7 @@
       "step": 9,
       "duration": 24,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "wei",
@@ -5267,8 +6371,7 @@
       "step": 1,
       "duration": 36,
       "hitstop": 7,
-      "invulnerability": 40,
-      "originalFrames": null
+      "invulnerability": 40
     },
     {
       "hero": "wei",
@@ -5290,8 +6393,7 @@
       "step": 0,
       "duration": 36,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "wei",
@@ -5313,8 +6415,7 @@
       "step": 0,
       "duration": 25,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "wei",
@@ -5336,8 +6437,7 @@
       "step": 1.5,
       "duration": 23,
       "hitstop": 4,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "wei",
@@ -5359,8 +6459,7 @@
       "step": 1.5,
       "duration": 23,
       "hitstop": 4,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "wei",
@@ -5382,8 +6481,7 @@
       "step": 1.5,
       "duration": 25,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "wei",
@@ -5405,8 +6503,7 @@
       "step": 1,
       "duration": 24,
       "hitstop": 4,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "wei",
@@ -5428,8 +6525,7 @@
       "step": 9,
       "duration": 24,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "wei",
@@ -5451,8 +6547,7 @@
       "step": 0,
       "duration": 36,
       "hitstop": 7,
-      "invulnerability": 40,
-      "originalFrames": null
+      "invulnerability": 40
     },
     {
       "hero": "wei",
@@ -5474,8 +6569,7 @@
       "step": 0,
       "duration": 25,
       "hitstop": 7,
-      "invulnerability": 25,
-      "originalFrames": null
+      "invulnerability": 25
     },
     {
       "hero": "wei",
@@ -5497,8 +6591,7 @@
       "step": 2,
       "duration": 37,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "wei",
@@ -5520,8 +6613,7 @@
       "step": 2.5,
       "duration": 23,
       "hitstop": 4,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "wei",
@@ -5543,8 +6635,7 @@
       "step": 2.5,
       "duration": 23,
       "hitstop": 4,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "wei",
@@ -5566,8 +6657,7 @@
       "step": 2.5,
       "duration": 25,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "wei",
@@ -5589,8 +6679,7 @@
       "step": 9,
       "duration": 24,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "wei",
@@ -5612,8 +6701,7 @@
       "step": 1,
       "duration": 36,
       "hitstop": 7,
-      "invulnerability": 40,
-      "originalFrames": null
+      "invulnerability": 40
     },
     {
       "hero": "wei",
@@ -5635,8 +6723,7 @@
       "step": 0,
       "duration": 36,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "wei",
@@ -5658,8 +6745,7 @@
       "step": 0,
       "duration": 25,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "ma",
@@ -5681,8 +6767,7 @@
       "step": 1.5,
       "duration": 25,
       "hitstop": 4,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "ma",
@@ -5704,8 +6789,7 @@
       "step": 1.5,
       "duration": 25,
       "hitstop": 4,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "ma",
@@ -5727,8 +6811,7 @@
       "step": 1.5,
       "duration": 27,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "ma",
@@ -5750,8 +6833,7 @@
       "step": 1,
       "duration": 24,
       "hitstop": 4,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "ma",
@@ -5773,8 +6855,7 @@
       "step": 6,
       "duration": 21,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "ma",
@@ -5796,8 +6877,7 @@
       "step": 0,
       "duration": 36,
       "hitstop": 7,
-      "invulnerability": 40,
-      "originalFrames": null
+      "invulnerability": 40
     },
     {
       "hero": "ma",
@@ -5819,8 +6899,7 @@
       "step": 0,
       "duration": 25,
       "hitstop": 7,
-      "invulnerability": 25,
-      "originalFrames": null
+      "invulnerability": 25
     },
     {
       "hero": "ma",
@@ -5842,8 +6921,7 @@
       "step": 5,
       "duration": 41,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "ma",
@@ -5865,8 +6943,7 @@
       "step": 2.5,
       "duration": 25,
       "hitstop": 4,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "ma",
@@ -5888,8 +6965,7 @@
       "step": 2.5,
       "duration": 25,
       "hitstop": 4,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "ma",
@@ -5911,8 +6987,7 @@
       "step": 2.5,
       "duration": 27,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "ma",
@@ -5934,8 +7009,7 @@
       "step": 7,
       "duration": 21,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "ma",
@@ -5957,8 +7031,7 @@
       "step": 1,
       "duration": 36,
       "hitstop": 7,
-      "invulnerability": 40,
-      "originalFrames": null
+      "invulnerability": 40
     },
     {
       "hero": "ma",
@@ -5980,8 +7053,7 @@
       "step": 0,
       "duration": 36,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "ma",
@@ -6003,8 +7075,7 @@
       "step": 0,
       "duration": 25,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "ma",
@@ -6026,8 +7097,7 @@
       "step": 1.5,
       "duration": 25,
       "hitstop": 4,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "ma",
@@ -6049,8 +7119,7 @@
       "step": 1.5,
       "duration": 25,
       "hitstop": 4,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "ma",
@@ -6072,8 +7141,7 @@
       "step": 1.5,
       "duration": 27,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "ma",
@@ -6095,8 +7163,7 @@
       "step": 1,
       "duration": 24,
       "hitstop": 4,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "ma",
@@ -6118,8 +7185,7 @@
       "step": 6,
       "duration": 21,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "ma",
@@ -6141,8 +7207,7 @@
       "step": 0,
       "duration": 36,
       "hitstop": 7,
-      "invulnerability": 40,
-      "originalFrames": null
+      "invulnerability": 40
     },
     {
       "hero": "ma",
@@ -6164,8 +7229,7 @@
       "step": 0,
       "duration": 25,
       "hitstop": 7,
-      "invulnerability": 25,
-      "originalFrames": null
+      "invulnerability": 25
     },
     {
       "hero": "ma",
@@ -6187,8 +7251,7 @@
       "step": 5,
       "duration": 41,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "ma",
@@ -6210,8 +7273,7 @@
       "step": 2.5,
       "duration": 25,
       "hitstop": 4,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "ma",
@@ -6233,8 +7295,7 @@
       "step": 2.5,
       "duration": 25,
       "hitstop": 4,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "ma",
@@ -6256,8 +7317,7 @@
       "step": 2.5,
       "duration": 27,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "ma",
@@ -6279,8 +7339,7 @@
       "step": 7,
       "duration": 21,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "ma",
@@ -6302,8 +7361,7 @@
       "step": 1,
       "duration": 36,
       "hitstop": 7,
-      "invulnerability": 40,
-      "originalFrames": null
+      "invulnerability": 40
     },
     {
       "hero": "ma",
@@ -6325,8 +7383,7 @@
       "step": 0,
       "duration": 36,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     },
     {
       "hero": "ma",
@@ -6348,8 +7405,7 @@
       "step": 0,
       "duration": 25,
       "hitstop": 7,
-      "invulnerability": 0,
-      "originalFrames": null
+      "invulnerability": 0
     }
   ]
 }

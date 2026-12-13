@@ -1,76 +1,155 @@
 {
+  "tickHz": 59.95203836930455,
+  "phase": "done",
   "stages": [
     {
-      "continues": 0,
-      "score": 4820,
-      "kills": 16,
+      "continues": 1,
+      "score": 11150,
+      "kills": 19,
       "stage": 12
     },
     {
       "continues": 0,
-      "score": 10060,
+      "score": 16715,
+      "kills": 11,
+      "stage": 23
+    },
+    {
+      "continues": 0,
+      "score": 22120,
       "kills": 17,
       "stage": 13
     },
     {
       "continues": 0,
-      "score": 16040,
+      "score": 27340,
+      "kills": 12,
+      "stage": 24
+    },
+    {
+      "continues": 0,
+      "score": 38560,
+      "kills": 14,
+      "stage": 25
+    },
+    {
+      "continues": 0,
+      "score": 44455,
       "kills": 18,
       "stage": 14
     },
     {
       "continues": 0,
-      "score": 21950,
+      "score": 50865,
       "kills": 18,
       "stage": 15
     },
     {
       "continues": 0,
-      "score": 28115,
-      "kills": 18,
+      "score": 57180,
+      "kills": 19,
       "stage": 16
     },
     {
       "continues": 0,
-      "score": 37625,
+      "score": 63990,
       "kills": 19,
       "stage": 17
     },
     {
       "continues": 0,
-      "score": 44025,
+      "score": 70605,
       "kills": 18,
       "stage": 18
     },
     {
       "continues": 0,
-      "score": 50295,
-      "kills": 17,
+      "score": 78480,
+      "kills": 16,
       "stage": 19
     },
     {
       "continues": 0,
-      "score": 59950,
-      "kills": 20,
+      "score": 91135,
+      "kills": 21,
       "stage": 20
     },
     {
       "continues": 0,
-      "score": 68885,
+      "score": 96775,
+      "kills": 8,
+      "stage": 26
+    },
+    {
+      "continues": 0,
+      "score": 102735,
+      "kills": 9,
+      "stage": 27
+    },
+    {
+      "continues": 0,
+      "score": 111230,
       "kills": 19,
       "stage": 21
     },
     {
       "continues": 0,
-      "score": 80015,
+      "score": 118160,
+      "kills": 10,
+      "stage": 28
+    },
+    {
+      "continues": 0,
+      "score": 130835,
       "kills": 25,
       "stage": 22
     }
   ],
-  "drawHz": 58.56486108334999,
-  "phase": "done",
-  "tickHz": 59.76414151509095,
+  "drawHz": 58.553157474020786,
+  "departure": true,
   "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148",
+  "opening": {
+    "beats": {
+      "C03": {
+        "at": 24.813,
+        "frames": 180
+      },
+      "P03": {
+        "at": 8.696,
+        "frames": 135
+      },
+      "C02": {
+        "at": 21.729,
+        "frames": 175
+      },
+      "C05": {
+        "at": 30.813,
+        "frames": 119
+      },
+      "P02": {
+        "at": 4.196,
+        "frames": 270
+      },
+      "C01": {
+        "at": 18.729,
+        "frames": 175
+      },
+      "C04": {
+        "at": 27.813,
+        "frames": 179
+      },
+      "P01": {
+        "at": 0.003,
+        "frames": 246
+      },
+      "P04": {
+        "at": 10.946,
+        "frames": 450
+      }
+    },
+    "seconds": 32.829,
+    "muted": true
+  },
   "touchPoints": 5,
   "viewport": [
     874,
@@ -110,5 +189,5 @@
   ],
   "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-27-0",
   "device": "com.apple.CoreSimulator.SimDeviceType.iPhone-17",
-  "zip": "7a66e3a3023cdf4e8218f7b61754f00984d10f34fcd3f8ac0486ef79f559059f"
+  "zip": "153929e1a89e4aacf3d24213a21b81171787eb52f8b8beef69ef0f0f3a2718fe"
 }

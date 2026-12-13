@@ -146,7 +146,7 @@ def build():
   for p in ps:p.thumbnail((440,240),F)
   frames[id]=pack(id,ps,[{} for p in ps],1,2)
  for j in range(3):
-  id='ground'+str(j);im=master(id);im.resize((2180,330),F).save(D/(id+'.webp'),quality=80)
+  id='ground'+str(j);im=master(id);im.resize((1770,268),F).save(D/(id+'.webp'),quality=76,method=6)
  for j in range(3):
   im=master('panorama'+str(j))
   for k in range(3):

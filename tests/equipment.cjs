@@ -12,7 +12,7 @@ const {chromium}=require('playwright');
   for(const kind of ['equipment','zhao-sword']){
    const data=await p.evaluate(async kind=>{
     const overview=kind==='equipment';
-    const poses=overview?StageArt.cast.filter(([id])=>Poses.frames[id]?.length===12).map(([id,n])=>[id,0,n+(['guan','zhao','zhang'].includes(id)?' · 别传':'')]):[0,5,6].map(i=>['zhao-foot',i,StageArt.name('zhao-foot',i)]);
+    const poses=overview?StageArt.cast.filter(([id])=>Poses.frames[id]?.length===12||StageArt.infantry(id)).map(([id,n])=>[id,0,n+(['guan','zhao','zhang'].includes(id)?' · 别传':'')]):[0,5,6].map(i=>['zhao-foot',i,StageArt.name('zhao-foot',i)]);
     const w=overview?360:275,h=overview?310:222,floor=h-36,d=overview?1:1.5,canvas=document.createElement('canvas');
     canvas.width=3*w*d;canvas.height=Math.ceil(poses.length/3)*h*d;
     const c=canvas.getContext('2d');c.scale(d,d);c.fillStyle='#ddcbac';c.fillRect(0,0,canvas.width,canvas.height);

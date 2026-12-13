@@ -10,7 +10,7 @@ const {chromium}=require('playwright'),fs=require('node:fs'),os=require('node:os
   const files=await p.evaluate(async()=>{
    const F=Poses.frames,A=StageArt,out={};
    const all=A.cast.filter(r=>['武将','敌兵','主将','前锋'].includes(r[2])),riders=all.filter(([id])=>F[A.seat(id)]);
-   const images={};const keys=new Set(['horse','hero-cuts','officer-forms','command-seats','officer-faces',...all.map(r=>r[0]),...riders.map(([id])=>A.sheet(A.seat(id)))]);
+   const images={};const keys=new Set(['horse','hero-cuts','strokes','officer-forms','command-seats','officer-faces',...all.map(r=>r[0]),...riders.map(([id])=>A.sheet(A.seat(id)))]);
    await Promise.all([...keys].map(async key=>{const im=new Image;im.src='assets/'+key+'.webp';await im.decode();images[key]=im;}));
    function riding(id,pose){
     const chapter=Chronicle.chapters.find(s=>s.officer===id),o={id,hp:100,x:0,y:0,face:1,mount:650,walk:pose===1};

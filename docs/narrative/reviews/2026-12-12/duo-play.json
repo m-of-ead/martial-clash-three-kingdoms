@@ -1,0 +1,84 @@
+{
+  "frames": 2186,
+  "cues": [
+    {
+      "id": "P01",
+      "line": "汉末大旱。交过租，粮斗便见了底。",
+      "at": 0
+    },
+    {
+      "id": "P02",
+      "line": "走投无路的人，系上黄巾，响应张角。",
+      "at": 4.254
+    },
+    {
+      "id": "P03",
+      "line": "黄旗逼近涿郡，城门贴出了募兵榜。",
+      "at": 9.504
+    },
+    {
+      "id": "P04",
+      "line": "刘备、关羽、张飞，应募而来。乡亲往回逃，他们往前去。",
+      "at": 13.503
+    },
+    {
+      "id": "C01",
+      "line": "苍天已死，黄天当立。",
+      "at": 20.254
+    },
+    {
+      "id": "C02",
+      "line": "众将听令！一举击溃汉军！",
+      "at": 23.345
+    },
+    {
+      "id": "C03",
+      "line": "带上孩子！往村西走！",
+      "at": 26.254
+    },
+    {
+      "id": "C04",
+      "line": "云长、翼德，前去解围！我守乡道。",
+      "at": 29.345
+    },
+    {
+      "id": "C05",
+      "line": "兄弟并骑，随我破阵！",
+      "at": 32.255
+    }
+  ],
+  "zones": [
+    {
+      "index": 0,
+      "name": "乡亭",
+      "t": 0,
+      "at": 34.266
+    }
+  ],
+  "officers": [],
+  "dismounted": [],
+  "events": [],
+  "audioTracks": 1,
+  "size": [
+    1560,
+    780
+  ],
+  "party": [
+    "guan",
+    "zhang"
+  ],
+  "state": "fight",
+  "deaths": 0,
+  "encounterTick": 142,
+  "elapsedSeconds": 36.62909999999404,
+  "p50FrameMs": 16.69999998807907,
+  "p95FrameMs": 17.5,
+  "zip": "061dec653e449ce8f7723c1a279ea8b0f3b3c7ddcd66ad204fdd9983af68de51",
+  "errors": [],
+  "browser": "159.0.8154.58",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "input": "Real time at 60Hz using tests/pilot.js controls, no direct state edits. Touch through lobby, pick, deploy and revive."
+}

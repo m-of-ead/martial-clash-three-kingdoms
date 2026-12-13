@@ -16,7 +16,7 @@ const {chromium}=require('playwright'),fs=require('node:fs'),os=require('node:os
    assert.ok(faces.every(v=>Math.abs(v-.75)<.015));
   }
   await p.setViewportSize({width:1280,height:840});await p.locator('.versus').screenshot({path:'docs/qa/duo-select.jpg',quality:90});
-  await p.click('#go');await p.waitForFunction(()=>game?.p2&&!kind);
+  await p.click('#go');await p.waitForSelector('#battle:visible');if(await p.locator('#skip-opening').isVisible())await p.click('#skip-opening');await p.waitForFunction(()=>game?.p2&&!kind);
   const pos=()=>p.evaluate(()=>[game.p.x,game.p2.x]);const start=await pos();
   await p.keyboard.down('a');await p.keyboard.down('ArrowRight');await p.waitForTimeout(120);
   await p.keyboard.up('a');await p.keyboard.up('ArrowRight');const moved=await pos();assert.ok(moved[0]<start[0]&&moved[1]>start[1]);
@@ -53,7 +53,7 @@ const {chromium}=require('playwright'),fs=require('node:fs'),os=require('node:os
   await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:left.x+left.width*.2,y:left.y+left.height/2,id:5},{x:right.x+right.width*.8,y:right.y+right.height/2,id:6}]});
   await p.waitForFunction(()=>dx===-1&&dx2===1);await cdp.send('Input.dispatchTouchEvent',{type:'touchCancel',touchPoints:[]});
   await p.waitForFunction(()=>!dx&&!dx2);await p.screenshot({path:'docs/qa/duo-touch.jpg',quality:90});
-  await p.click('#pause');await p.click('#modal .secondary');await p.click('#start');await p.click('#leave-two');await p.click('#go');await p.waitForFunction(()=>game&&!game.p2&&!kind);
+  await p.click('#pause');await p.click('#modal .secondary');await p.click('#start');await p.click('#leave-two');await p.click('#go');await p.waitForSelector('#battle:visible');if(await p.locator('#skip-opening').isVisible())await p.click('#skip-opening');await p.waitForFunction(()=>game&&!game.p2&&!kind);
   await p.click('#pause');await p.click('#join-midway');await p.waitForFunction(()=>game?.p2&&!kind&&!paused);
   await p.evaluate(()=>write('chronicle-entry.v1',{hero:0,stage:Chronicle.first,score:0,free:false,secondHero:0}));
   await p.reload();await p.click('#resume');await p.waitForFunction(()=>game?.p2&&!kind);

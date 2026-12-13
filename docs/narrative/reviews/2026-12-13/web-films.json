@@ -1,0 +1,46 @@
+[
+  {
+    "file": "phone.mp4",
+    "url": "https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/ink-153929e1-phone.mp4",
+    "sha256": "3f911ede9d27e181e9a5fe1b7727534098afb746fd1e10a85d08534ddf947363",
+    "bytes": 6749439,
+    "width": 1024,
+    "height": 512,
+    "duration": 18.75,
+    "seek": 16.85,
+    "passed": true
+  },
+  {
+    "file": "overture.mp4",
+    "url": "https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/ink-153929e1.mp4",
+    "sha256": "0cc3d345ddf4a3c15f8f0866169439a579d522d33ec581fc0747a1392e2fbf03",
+    "bytes": 31306363,
+    "width": 1760,
+    "height": 880,
+    "duration": 18.75,
+    "seek": 16.85,
+    "passed": true
+  },
+  {
+    "file": "opening.mp4",
+    "url": "https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/ink-153929e1-entry.mp4",
+    "sha256": "2aefb6adc36acf231756b065b1c7b7e88ceb0f703271ebeb7bf39e46b40e4e2a",
+    "bytes": 24155436,
+    "width": 1440,
+    "height": 720,
+    "duration": 35,
+    "seek": 32.76,
+    "passed": true
+  },
+  {
+    "file": "chapter.mp4",
+    "url": "https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/ink-153929e1-chapter.mp4",
+    "sha256": "be2baafcd715928f192502d6a4795360cdf77f6ec1bfb655bb904abdc7e55c2f",
+    "bytes": 37153548,
+    "width": 1120,
+    "height": 560,
+    "duration": 129.666667,
+    "seek": 94.4,
+    "passed": true
+  }
+]

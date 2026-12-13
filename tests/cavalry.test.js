@@ -55,7 +55,7 @@ test('both player slots keep the same whole rider across a full mounted attack',
   const g=K.create(index===0?2:0,12,0,{secondHero:index});
   for(const actor of [g.p,g.p2]){
    const original=actor.id,rest=S.plan(actor)[1],base=F[rest.id][rest.i];
-   assert.equal(base.owner,original);assert.equal(rest.id,'hero-cuts');
+   assert.equal(base.owner,original);assert.equal(rest.id,'strokes');
    for(const back of [false,true])for(const level of [false,true]){
     const a={type:'normal',t:0,startup:7,active:8,recovery:10,missile:original==='huang'};
     a.aim=S.mountedAim(actor,a,{x:actor.x+(back?-95:95),y:actor.y,mount:level?650:0},back);

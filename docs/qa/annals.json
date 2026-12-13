@@ -1,0 +1,168 @@
+{
+  "zip": "153929e1a89e4aacf3d24213a21b81171787eb52f8b8beef69ef0f0f3a2718fe",
+  "results": [
+    {
+      "id": 12,
+      "chief": "程远志",
+      "seen": [
+        "邓茂",
+        "程远志",
+        "张角"
+      ],
+      "state": "won"
+    },
+    {
+      "id": 23,
+      "chief": "吕布",
+      "seen": [
+        "华雄",
+        "吕布"
+      ],
+      "state": "won"
+    },
+    {
+      "id": 13,
+      "chief": "车胄",
+      "seen": [
+        "车胄"
+      ],
+      "state": "won"
+    },
+    {
+      "id": 24,
+      "chief": "颜良",
+      "seen": [
+        "颜良"
+      ],
+      "state": "won"
+    },
+    {
+      "id": 25,
+      "chief": "蔡阳",
+      "seen": [
+        "孔秀",
+        "韩福",
+        "孟坦",
+        "卞喜",
+        "王植",
+        "秦琪",
+        "蔡阳"
+      ],
+      "state": "won",
+      "escorted": 5
+    },
+    {
+      "id": 14,
+      "chief": "李典",
+      "seen": [
+        "李典"
+      ],
+      "state": "won"
+    },
+    {
+      "id": 15,
+      "chief": "曹仁",
+      "seen": [
+        "曹仁"
+      ],
+      "state": "won"
+    },
+    {
+      "id": 16,
+      "chief": "曹纯",
+      "seen": [
+        "曹纯"
+      ],
+      "state": "won",
+      "rescued": true
+    },
+    {
+      "id": 17,
+      "chief": "文聘",
+      "seen": [
+        "曹操",
+        "文聘"
+      ],
+      "state": "won"
+    },
+    {
+      "id": 18,
+      "chief": "张辽",
+      "seen": [
+        "张辽"
+      ],
+      "state": "won"
+    },
+    {
+      "id": 19,
+      "chief": "黄忠",
+      "seen": [
+        "杨龄",
+        "黄忠"
+      ],
+      "state": "won",
+      "resolution": "收弓相敬"
+    },
+    {
+      "id": 20,
+      "chief": "张任",
+      "seen": [
+        "张任"
+      ],
+      "state": "won"
+    },
+    {
+      "id": 26,
+      "chief": "严颜",
+      "seen": [
+        "严颜"
+      ],
+      "state": "won",
+      "resolution": "解缚释严颜"
+    },
+    {
+      "id": 27,
+      "chief": "马超",
+      "seen": [
+        "马超"
+      ],
+      "state": "won",
+      "resolution": "挑灯罢斗"
+    },
+    {
+      "id": 21,
+      "chief": "刘循",
+      "seen": [
+        "刘循"
+      ],
+      "state": "won"
+    },
+    {
+      "id": 28,
+      "chief": "张郃",
+      "seen": [
+        "张郃"
+      ],
+      "state": "won",
+      "resolution": "弃马遁山"
+    },
+    {
+      "id": 22,
+      "chief": "夏侯渊",
+      "seen": [
+        "夏侯渊"
+      ],
+      "state": "won"
+    },
+    {
+      "id": 29,
+      "chief": "许褚",
+      "seen": [
+        "许褚"
+      ],
+      "state": "won",
+      "resolution": "护主北渡"
+    }
+  ],
+  "errors": []
+}

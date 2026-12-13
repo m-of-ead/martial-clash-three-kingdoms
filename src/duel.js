@@ -2,6 +2,7 @@
 const Duel=(()=>{
 // windup / active / recovery / reach / depth / movement / damage
 const actions={
+ shoot:[31,7,32,490,19,0,15],
  counter:[36,8,29,136,19,4,19],gate:[42,10,34,124,33,0,21],twincut:[25,19,29,108,29,3,13],
  thunder:[43,12,32,430,34,0,26],
  dash:[28,17,32,90,24,11,22],ride:[32,21,39,100,26,13,26],flank:[24,16,29,100,22,9,19],
@@ -29,6 +30,9 @@ function next(e){
  if(mode==='ride'&&!e.mount)mode='dash';
  if(mode==='call'&&e.called===e.phase){mode='lunge';label=e.script?'回锋':'倚天'}
  let [startup,active,recovery,reach,lane,step,damage]=actions[mode];
+ if(mode==='shoot'&&e.phase===2)recovery=6;
+ if(e.trait==='drums')recovery-=Math.min(12,Math.floor(e.beat/180)*4);
+ if(e.trait==='capture'&&mode==='brace'){step=0;recovery=50;}
  return {mode,label,t:0,startup:startup-(e.phase===2?3:0),active,recovery,reach,lane,step,damage,all:['quake','sweep'].includes(mode),charge:['dash','ride','flank','lunge'].includes(mode)};
 }
 const exposed=e=>e.attack&&e.attack.t>=e.attack.startup+e.attack.active;

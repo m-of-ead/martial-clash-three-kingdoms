@@ -12,11 +12,14 @@ const os=require('node:os'),path=require('node:path'),assert=require('node:asser
   const out=await page.evaluate(async()=>{
    const A=StageArt,F=Poses.frames,art={},cases=[];
    const first=['quake','lunge','counter','brace','ride','press','twincut','sweep','leap','gate','flank'];
-   for(const [i,s] of Chronicle.chapters.entries())cases.push([s.officer,s.chief,s.portrait,first[i]]);
+   for(const s of Annals.chapters){
+    cases.push([s.officer,s.chief,s.portrait,s.plan.split(':')[0]]);
+    for(const r of Object.values(s.captains||{}).flat())cases.push([r.look,r.title,r.title==='杨龄'?7:-1,r.pattern.split(':')[0]]);
+   }
    for(const [id,name] of A.cast.filter(([k])=>F[A.seat(k)])){
     if(!cases.some(([key,n])=>key===id&&n===name))cases.push([id,name,name==='曹操'?5:name==='张角'?12:undefined,null]);
    }
-   const keys=new Set(['horse','hero-cuts','officer-forms','command-seats','officer-faces',...cases.map(([k])=>A.sheet(A.seat(k)))]);
+   const keys=new Set(['horse','hero-cuts','strokes','officer-forms','command-seats','officer-faces',...cases.map(([k])=>A.sheet(A.seat(k)))]);
    await Promise.all([...keys].map(async k=>{const im=new Image();im.src='assets/'+k+'.webp';await im.decode();art[k]=im}));
    const probe=document.createElement('canvas');probe.width=370;probe.height=286;
    const ctx=probe.getContext('2d',{willReadFrequently:true}),sx=185,sy=173;
