@@ -1011,6 +1011,36 @@
       "scope": "prior",
       "recipe": "art/prompts.json / project source record"
     },
+    "art/sound/booth/callBaritone.flac": {
+      "sha256": "3ad9e95d9e2bbcc96498b6f67927b9a3b14a04d31fce06a10fd9f3ae0b7e56ef",
+      "priorBlob": null,
+      "scope": "new",
+      "recipe": "Qwen3-TTS VoiceDesign / art/sound/performance.json / art/sound/README.md"
+    },
+    "art/sound/booth/callEast.flac": {
+      "sha256": "4fa74b99db15abda75cc9e7f8d582723982a4d5e11f5fb396d9e9848ac5ad291",
+      "priorBlob": null,
+      "scope": "new",
+      "recipe": "Qwen3-TTS VoiceDesign / art/sound/performance.json / art/sound/README.md"
+    },
+    "art/sound/booth/callHill.flac": {
+      "sha256": "b47bd59a32ff207b02a150892bd7621cbb2c3084bd9c374c65804cfed18ef069",
+      "priorBlob": null,
+      "scope": "new",
+      "recipe": "Qwen3-TTS VoiceDesign / art/sound/performance.json / art/sound/README.md"
+    },
+    "art/sound/booth/callRoad.flac": {
+      "sha256": "a55edcfceba708497ad48f9b5233036224710b80216e1b5a91e4795bb9603114",
+      "priorBlob": null,
+      "scope": "new",
+      "recipe": "Qwen3-TTS VoiceDesign / art/sound/performance.json / art/sound/README.md"
+    },
+    "art/sound/booth/callStone.flac": {
+      "sha256": "9202d34b3515225797fa7d465d53eb01352e92cb103f3a510d15b0ac138784b2",
+      "priorBlob": null,
+      "scope": "new",
+      "recipe": "Qwen3-TTS VoiceDesign / art/sound/performance.json / art/sound/README.md"
+    },
     "art/sound/booth/captain.flac": {
       "sha256": "6301b8992c52ed682bc38a7608b559cc10433e1b9bfacd2731a35d6fbdd48f9f",
       "priorBlob": null,
@@ -1047,6 +1077,12 @@
       "scope": "new",
       "recipe": "Qwen3-TTS VoiceDesign / art/sound/performance.json / art/sound/README.md"
     },
+    "art/sound/booth/kindling.flac": {
+      "sha256": "782e5b554147867de924d651c188140a8f9b11bb588388574f485390f3f25457",
+      "priorBlob": null,
+      "scope": "new",
+      "recipe": "Qwen3-TTS VoiceDesign / art/sound/performance.json / art/sound/README.md"
+    },
     "art/sound/booth/lord.flac": {
       "sha256": "b5f5ea3274efd28dd4792fc14582a6bbdb934f14f788658aa915881417dce49f",
       "priorBlob": null,
@@ -1059,6 +1095,12 @@
       "scope": "new",
       "recipe": "Qwen3-TTS VoiceDesign / art/sound/performance.json / art/sound/README.md"
     },
+    "art/sound/booth/oldGate.flac": {
+      "sha256": "fcbf5ca0f4532d466e020d22fa64b64c7bc041b3b1b656fed006338161108128",
+      "priorBlob": null,
+      "scope": "new",
+      "recipe": "Qwen3-TTS VoiceDesign / art/sound/performance.json / art/sound/README.md"
+    },
     "art/sound/booth/rioter.flac": {
       "sha256": "29ce9f6c36431b0834d4df1fd7f931ed719c272b2e26fceeb17bcd03a456419a",
       "priorBlob": null,
@@ -1067,6 +1109,12 @@
     },
     "art/sound/booth/roar.flac": {
       "sha256": "d234d982af1210ca5d34150a3f44dc3f6835f2f07ae64e0bb61c7b9ba025d2a4",
+      "priorBlob": null,
+      "scope": "new",
+      "recipe": "Qwen3-TTS VoiceDesign / art/sound/performance.json / art/sound/README.md"
+    },
+    "art/sound/booth/rollCall.flac": {
+      "sha256": "b51e7b11c5cb749c150550318d0e475e2c1b6fd4c119cbbb4998275b740b4655",
       "priorBlob": null,
       "scope": "new",
       "recipe": "Qwen3-TTS VoiceDesign / art/sound/performance.json / art/sound/README.md"
@@ -1113,8 +1161,14 @@
       "scope": "new",
       "recipe": "Qwen3-TTS VoiceDesign / art/sound/performance.json / art/sound/README.md"
     },
+    "art/sound/foley.flac": {
+      "sha256": "f52b4d1322c4ed9f3cb0101af5998de7a36fade21abca1bb507184a03450192d",
+      "priorBlob": null,
+      "scope": "new",
+      "recipe": "HaelDB, Iochi Glaucus, D4XX and StephenSaldanha / CC0 / collection by congusbongus and storm by Gregor Quendel CC BY 4.0 / art/sound/README.md / tools/zhuo_foley.py"
+    },
     "art/sound/performance.json": {
-      "sha256": "7076d7e9d3210c0a4ad17207a1f129d3556eaa088455154570085eb8f54d0050",
+      "sha256": "91c6f5b1d07acdb03e82f218d9935a2340b5c23c0c7dc3df648d9f77c4577825",
       "priorBlob": null,
       "scope": "new",
       "recipe": "Qwen3-TTS VoiceDesign / art/sound/performance.json / art/sound/README.md"
@@ -1510,7 +1564,7 @@
       "recipe": "docs/narrative/chapter-01-production.md / tools/chapter_art.py / tools/chapter_voice.py"
     },
     "assets/ch01-voice.m4a": {
-      "sha256": "1efca9e2d37a38bae50d13b28ff59732177e6a0875fe2a884abedd0d594011de",
+      "sha256": "4f1b2c0d79364fdbe0f52b476da14fbee1f018fe410a9769adce14dc2892945f",
       "priorBlob": null,
       "scope": "new",
       "recipe": "Shane Ivers / CC BY 4.0 / art/sound/README.md / tools/ink_score.py"
@@ -2206,13 +2260,19 @@
       "recipe": "tools/art.py / project master pipeline"
     },
     "assets/zhuo-field.m4a": {
-      "sha256": "a09f785fc3806fbfbe172ee23c177148cea09aa06b9b6481e1c214b3116b18ab",
+      "sha256": "c56ff17bfc473bb64c85fa7d6b12654c08dc069130bbe73f3de0ad039fb2f61f",
       "priorBlob": null,
       "scope": "new",
       "recipe": "Shane Ivers / CC BY 4.0 / art/sound/README.md / tools/ink_score.py"
     },
+    "assets/zhuo-foley.m4a": {
+      "sha256": "cfb9b17cb7f2f5d750f41df6050ca3e7fd1c75d7f133bb769d2db33a932c22d4",
+      "priorBlob": null,
+      "scope": "new",
+      "recipe": "HaelDB, Iochi Glaucus, D4XX and StephenSaldanha / CC0 / collection by congusbongus and storm by Gregor Quendel CC BY 4.0 / art/sound/README.md / tools/zhuo_foley.py"
+    },
     "src/audio.js": {
-      "sha256": "006d242b7606c1f100fd715eec88e4a8515f7e52fb214a2658546daa2f283b5a",
+      "sha256": "682d661247fbdb3d2b758b8693257d5dde7d1e2a02ce67f63de7aa74565e3a8e",
       "priorBlob": "dda39c56e15f9f760b88be6d7e353da3c477871c",
       "scope": "revised",
       "recipe": "src/audio.js / mix clock, contact synthesis and field edit / art/sound/README.md"

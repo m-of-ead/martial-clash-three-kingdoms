@@ -1,6 +1,6 @@
 {
-  "zip": "2e6f6ed9db7e3b83a29023615afac15ddbf7d3719b25ed841935602680e8143e",
-  "edition": "ink-60c4395863fe6176",
+  "zip": "ab3a709fc36e0cc026cc1a219496bb9c545e3c0b18042cbc9668ea092c37893a",
+  "edition": "ink-a3eb0cfc8634dbf7",
   "scenarios": [
     "new player",
     "paused and resumed",
@@ -23,8 +23,8 @@
     "C04",
     "C05"
   ],
-  "elapsed": 33.252,
-  "drift": 0.014666666666666384,
+  "elapsed": 33.115,
+  "drift": 0.014666666666666828,
   "saveUnchanged": true,
   "audio": [
     {

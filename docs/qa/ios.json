@@ -1,4 +1,6 @@
 {
+  "drawHz": 39.97601439136518,
+  "phase": "done",
   "stages": [
     {
       "continues": 1,
@@ -103,11 +105,51 @@
       "stage": 22
     }
   ],
-  "drawHz": 34.193161367726454,
-  "tickHz": 57.588482303539294,
-  "phase": "done",
-  "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148",
+  "tickHz": 60.163901659004594,
   "departure": true,
+  "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148",
+  "opening": {
+    "beats": {
+      "P03": {
+        "at": 8.751,
+        "frames": 134
+      },
+      "C03": {
+        "at": 25.134,
+        "frames": 125
+      },
+      "P02": {
+        "at": 4.251,
+        "frames": 269
+      },
+      "C02": {
+        "at": 22.051,
+        "frames": 120
+      },
+      "C05": {
+        "at": 31.135,
+        "frames": 90
+      },
+      "P01": {
+        "at": 0.003,
+        "frames": 249
+      },
+      "C04": {
+        "at": 28.134,
+        "frames": 137
+      },
+      "P04": {
+        "at": 11.001,
+        "frames": 434
+      },
+      "C01": {
+        "at": 19.051,
+        "frames": 175
+      }
+    },
+    "muted": true,
+    "seconds": 33.154
+  },
   "touchPoints": 5,
   "viewport": [
     874,
@@ -147,5 +189,5 @@
   ],
   "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-27-0",
   "device": "com.apple.CoreSimulator.SimDeviceType.iPhone-17",
-  "zip": "2e6f6ed9db7e3b83a29023615afac15ddbf7d3719b25ed841935602680e8143e"
+  "zip": "ab3a709fc36e0cc026cc1a219496bb9c545e3c0b18042cbc9668ea092c37893a"
 }

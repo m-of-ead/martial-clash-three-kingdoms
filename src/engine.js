@@ -337,6 +337,7 @@ function thunderThreshold(g,e){
   if(e.hp*10>=e.max*3||!party(g).some(p=>p.hp*5>p.max*3))return false;
   if(e.mount)g.items.push({id:'horse',x:e.x,y:e.y,face:e.face});
   Object.assign(e,{phase:3,hp:e.max,mount:0,attack:null,stun:0,push:0,down:false,arc:16,cd:18,turn:0,guard:0});
+  g.oathAt=g.t;
   g.bolts=[];announce(g,'天公显圣','苍天已死，黄天当立！');return true;
  }
  if(e.ultimateUsed||e.hp*10>=e.max)return false;
@@ -348,7 +349,7 @@ function thunderThreshold(g,e){
 function stormFlight(g,e){
  const s=e.storm,t=g.t-s.start;
  if(t>=300){
-  e.x=s.x;e.y=s.y;e.arc=0;e.storm=null;e.cd=65;g.events.push('thunder');g.shake=8;
+  e.x=s.x;e.y=s.y;e.arc=0;e.storm=null;e.cd=65;g.skyfallAt=g.t;g.events.push('thunder');g.shake=8;
   for(const p of party(g))if(Math.abs(p.x-e.x)<100&&Math.abs(p.y-e.y)<49)hurt(g,55,e.face,true,p);
   fx(g,e.x,e.y-40,'万雷归地','hit');return;
  }

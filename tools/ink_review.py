@@ -12,7 +12,7 @@ import subprocess
 credit = ('Music: Imperial China Cinematic by Shane Ivers - https://www.silvermansound.com | '
           'https://www.silvermansound.com/free-music/imperial-china-cinematic | '
           'CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ | '
-          'Excerpted, re-sequenced and mixed with original sound design and dialogue.')
+          'Excerpted, re-sequenced and mixed with original sound design and dialogue. | Steps: HaelDB. Fabric: Iochi Glaucus. Ground and grass: D4XX and StephenSaldanha, selected by congusbongus. CC0 source clips, collection CC BY 4.0. Edited and mixed. https://opengameart.org/content/horse-gallop-on-different-surfaces | Thunder / Lightning Ambience - Field Recording by Gregor Quendel, CC BY 4.0. Cut, filtered and mixed. https://opengameart.org/content/thunder-lightning-ambience-field-recording')
 
 
 def convert(*args):
@@ -103,6 +103,15 @@ def build():
             '-frames:v', '1', '-q:v', '2', out/'screening.jpg')
     levels = {name: measure(out/name) for name in ('opening.mp4', 'chapter.mp4', 'zhang-entry.mp4', 'duo-entry.mp4')}
     levels['first 18.75 seconds'] = measure(out/'opening.mp4', 18.75)
+    if config.master:
+        # A lighter film for phone review. Preserve the entire AAC stream
+        # and the credits from the master, including the two ends of the cue.
+        convert('-i', config.master, '-vf', 'scale=1024:512:flags=lanczos,setsar=1',
+                '-c:v', 'libx264', '-preset', 'slow', '-crf', '21',
+                '-maxrate', '2600k', '-bufsize', '4M', '-g', '60',
+                '-c:a', 'copy', '-map_metadata', '0', '-movflags', '+faststart', out/'phone.mp4')
+        levels['overture.mp4'] = measure(config.master)
+        levels['phone.mp4'] = measure(out/'phone.mp4')
     (out/'levels.json').write_text(json.dumps(levels, indent=2)+'\n')
 
 
@@ -111,6 +120,7 @@ if __name__ == '__main__':
     parser.add_argument('takes', type=Path)
     parser.add_argument('out', type=Path)
     parser.add_argument('--ffmpeg', default='ffmpeg')
+    parser.add_argument('--master', type=Path, help='Also make a smaller edition of the HD film for phones')
     config = parser.parse_args()
     out = config.out
     out.mkdir(exist_ok=True,parents=True)

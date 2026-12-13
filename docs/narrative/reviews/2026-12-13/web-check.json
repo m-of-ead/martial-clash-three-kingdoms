@@ -1,9 +1,9 @@
 {
-  "base": "https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/ink-2e6f6ed9/",
-  "edition": "ink-60c4395863fe6176",
-  "zip": "2e6f6ed9db7e3b83a29023615afac15ddbf7d3719b25ed841935602680e8143e",
+  "base": "https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/ink-ab3a709f/",
+  "edition": "ink-a3eb0cfc8634dbf7",
+  "zip": "ab3a709fc36e0cc026cc1a219496bb9c545e3c0b18042cbc9668ea092c37893a",
   "browser": "159.0.8154.58",
-  "matched": 118,
+  "matched": 119,
   "mismatch": [],
   "screening": "open, skip, return",
   "offlineAfterReload": true,

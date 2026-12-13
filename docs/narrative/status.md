@@ -1,6 +1,6 @@
 # Narrative Development Status · 进度与证据台账
 
-更新于 2026-12-13。**第一章《听雷》可试玩，独立评审待进行。** [本轮录像、实测结果及下一步](reviews/2026-12-13/README.md)
+更新于 2026-12-13。**第一章《听雷》第二次混音可试玩，独立评审待进行。** [手机看片](https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/ink-ab3a709f-phone.mp4) · [在线试玩](https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/ink-ab3a709f/) · [本轮录像、实测结果及下一步](reviews/2026-12-13/README.md)
 上级：[长期目标](../../DEVELOPMENT-OBJECTIVE.md)；[首章导演脚本](chapter-01-yellow-turban.md)；[阶段计划](execution-plan.md)。
 
 现有可玩十一章为保留基线，读取 [chronicle.md](../chronicle.md) 与当前分支实际实现。建档时 main 已确认在 2fa75eaf7b845d80364f46c6e0afb811c13091be；历史研究分支基于 09f2503330a549e282e3a326398f49dc3c1d4f32 的资料库。这里的SHA是读取的历史基线，不代表最新开发提交或本次叙事实现。
@@ -12,7 +12,7 @@
 | 03 Assets | 首章新增十二幅图层与原画，沿用实战母版 | [六人面貌](evidence/faces.jpg)及[图像来源和修订](chapter-01-production.md) |
 | 04 Opening | 幸存者回忆，18.75 秒片头接 14 秒演出 | [关羽](reviews/2026-12-13/opening.mp4)、[张飞](reviews/2026-12-13/zhang-entry.mp4)、[双人](reviews/2026-12-13/duo-entry.mp4) |
 | 05 Integration | 六段可玩，已录到隐藏战和战后 | [全程](reviews/2026-12-13/chapter.mp4)及[战报](reviews/2026-12-13/chapter-result.jpg) |
-| 06 Refinement | 校正撤离时的镜头位移、骑队间距、双人操作区和战报焦点 | [三组出阵](reviews/2026-12-13/riders.jpg)、[小屏检查](reviews/2026-12-13/mobile-zones.jpg) |
+| 06 Refinement | 重演旁白，调整应答和张角的声场，校正守将取景与骑队交接 | [三组出阵](reviews/2026-12-13/riders.jpg)、[小屏检查](reviews/2026-12-13/mobile-zones.jpg) |
 | 07 Acceptance | 进行中 | Chrome、iPhone 模拟器已验证；独立玩家、真机、蓝牙手柄及权利评审待补 |
 | 08 Expansion | 未到门槛 | 第一章独立验收后继续正式关卡矩阵 |
 
@@ -66,4 +66,14 @@
 
 ### 2026-12-13 · 听雷，重新录音与实演
 
-用孩子长大后的回忆串起等雨、战鼓、张榜和三骑。已淘汰两份试音，改用一条连续合成男声和署名管弦曲。历经 18.75 秒序幕和 14 秒实时出阵，按玩家名单分四种答令。网页独立目录 `ink-2e6f6ed9` 已核对 118 项文件。预览提交 `3a2ca2c`。[录像、测试限制与复验说明](reviews/2026-12-13/README.md) · [分镜](prologue/storyboard.md) · [原声](prologue/mix.md)。仍需检视阵亡时的乐句、连打听感、关卡头像取景和真机流畅度。保留独立听审门槛。
+用孩子长大后的回忆串起等雨、战鼓、张榜和三骑。已淘汰两份试音，改用一条连续合成男声和署名管弦曲。历经 18.75 秒序幕和 14 秒实时出阵，按玩家名单分四种答令。网页独立目录 `ink-2e6f6ed9` 已核对 118 项文件。预览提交 `3a2ca2c`。[上一版录像、测试限制与复验说明](https://github.com/m-of-ead/martial-clash-three-kingdoms/blob/a01dd1a64dfa460976ba4c67f32af63dcf5d67c1/docs/narrative/reviews/2026-12-13/README.md) · [分镜](prologue/storyboard.md) · [原声](prologue/mix.md)。仍需检视阵亡时的乐句、连打听感、关卡头像取景和真机流畅度。保留独立听审门槛。
+
+### 2026-12-13 · 第二次混音与可玩检查
+
+[声音记录](../../art/sound/README.md) · [同镜头前后比较](reviews/2026-12-13/README.md) · [离线包](../../dist/3K-Warriors.zip) · [试玩部署](https://github.com/m-of-ead/martial-clash-three-kingdoms/commit/52c0c71c4ca7840b2f22c97a2ea4b860995e7017) · [手机版部署](https://github.com/m-of-ead/martial-clash-three-kingdoms/commit/65fb4d09f73a734bbfa6abcb6e33c03787bcd7c9)
+
+| 阶段 | 变更和实测 | 仍需确认 |
+|---|---|---|
+| 04–06 | 旁白用 kindling 的一次演绎。八声应和。父子向左逃、三骑向右入画时声音跟随。第三阶段只回听一次誓词。落地雷与远雷分开。[录制记录](reviews/2026-12-13/guan-play.json) | 小音量下的吐字和前两句停连 |
+| 05–06 | 第一章六段实速打到战报，先后遇邓茂、程远志、张角。三种选将都听到不同答令，阵亡时乐队留短尾。十七位守将复核眼线位置 | 连续游玩后的重复听感、双人掉帧和真机发热 |
+| 07 | 评审分支 `review/chapter-one-motion-comic`，包 `ab3a709f`。[119 个文件](reviews/2026-12-13/web-check.json)与离线包一致。[四段视频](reviews/2026-12-13/web-films.json)从公网逐个校验并试播。Chrome 断网重载进入双人战，iOS 模拟器观察完整播放和跳过两条路径 | 真人、真机、手柄及权利仍待独立验收。未进入阶段 08 |

@@ -8,13 +8,15 @@
 
 ## 第一章 · 听雷
 
-[网页试玩](https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/ink-2e6f6ed9/) · [高清片头](https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/ink-2e6f6ed9.mp4) · [从片头到实战](https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/ink-2e6f6ed9-entry.mp4) · [第一章完整实录](https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/ink-2e6f6ed9-chapter.mp4) · [观片与复验](docs/narrative/reviews/2026-12-13/README.md)
+[网页试玩](https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/ink-ab3a709f/) · [手机片头](https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/ink-ab3a709f-phone.mp4) · [高清片头](https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/ink-ab3a709f.mp4) · [从片头到实战](https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/ink-ab3a709f-entry.mp4) · [第一章完整实录](https://m-of-ead.github.io/martial-clash-three-kingdoms/preview/ink-ab3a709f-chapter.mp4) · [观片与复验](docs/narrative/reviews/2026-12-13/README.md)
 
 首页「观看序幕」可单独看完片头与三骑出阵，保留当前存档。「开始征战」从点将进入战斗。有进度的玩家可用「第一回点将」入口。
 
 Music: Imperial China Cinematic by Shane Ivers - [Silverman Sound](https://www.silvermansound.com)
 
 [原曲](https://www.silvermansound.com/free-music/imperial-china-cinematic) © 2016 Shane Ivers，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 节选、重新剪辑，与对白和拟音混合。
+
+[马蹄录音合辑](https://opengameart.org/content/horse-gallop-on-different-surfaces)由 congusbongus 整理，选用 D4XX 和 StephenSaldanha 的片段。[雷暴录音](https://opengameart.org/content/thunder-lightning-ambience-field-recording)由 Gregor Quendel 录制。合辑及雷暴录音按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 节选、滤波及混音。衣料和脚步来自 Iochi Glaucus 和 HaelDB。[声音来源与剪辑记录](art/sound/README.md)
 
 ## 出阵
 

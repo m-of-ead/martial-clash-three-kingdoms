@@ -1,5 +1,32 @@
 const test=require('node:test'),assert=require('node:assert/strict'),K=require('../src/engine'),P=require('../src/poses'),S=require('../src/staging');
 const ids=S.cast.filter(([id])=>P.frames[id].length===12).map(x=>x[0]),near=(a,b,t=.02)=>assert.ok(Math.abs(a-b)<=t,JSON.stringify([a,b,t]));
+test('battle portraits stay in their own panels at both densities',()=>{
+ for(const [w,h] of [[500,281],[1000,562]]){
+  for(let i=0;i<8;i++){
+   const [x,y,s,t]=S.panelFace({width:w*2,height:h*4},i);
+   const l=x-i%2*w,top=y-(i>>1)*h;
+   assert.ok(l>0&&top>0&&l+s<w&&top+t<h&&s===t);
+   if(i===6){near((l+s*.5)/w,.825,.002);near((top+t*.421)/h,.273,.002)}
+  }
+ }
+});
+test('rider cache copies complete cells, reuses them, and releases offstage casts',()=>{
+ const copies=[],art={strokes:{}};
+ const prev=global.document;
+ try{
+  global.document={createElement(){return {getContext(){return {drawImage(...args){copies.push(args)}}}}}};
+  S.prepareRiders(art,['guan','guan','yan',null]);
+  assert.equal(art.riders.size,10);assert.equal(copies.length,10);
+  for(const [pose,cell] of art.riders){
+   const [,,w,h]=pose.crop;
+   assert.deepEqual([cell.width,cell.height],[w,h]);
+   assert.ok(copies.some(([image,...args])=>image===art.strokes&&String(args)===String([...pose.crop,0,0,w,h])));
+  }
+  S.prepareRiders(art,['zhang','guan']);
+  assert.equal(copies.length,16);assert.equal(art.riders.size,12);
+  S.prepareRiders(art,[]);assert.equal(art.riders.size,0);
+ }finally{if(prev)global.document=prev;else delete global.document}
+});
 for(let id of ids)test('body scale and floor '+id,()=>{
  let m=P.frames[id];assert.equal(m.length,12);
  for(let [i,v] of m.entries()){

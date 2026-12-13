@@ -46,7 +46,7 @@ async function render(){
     '-t',String(ticks/60),'-vf','scale=in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p',
     '-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',
     '-c:v','libx264','-crf','17','-preset','medium','-g','120','-c:a','aac','-b:a','224k','-ar','48000',
-    '-metadata','title=斗武三国 · 听雷','-metadata','comment=Music: Imperial China Cinematic by Shane Ivers - https://www.silvermansound.com | https://www.silvermansound.com/free-music/imperial-china-cinematic | CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ | Excerpted, re-sequenced and mixed with original sound design and dialogue.',
+    '-metadata','title=斗武三国 · 听雷','-metadata','comment=Music: Imperial China Cinematic by Shane Ivers - https://www.silvermansound.com | https://www.silvermansound.com/free-music/imperial-china-cinematic | CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ | Excerpted, re-sequenced and mixed with original sound design and dialogue. | Steps: HaelDB. Fabric: Iochi Glaucus. Ground and grass: D4XX and StephenSaldanha, selected by congusbongus. CC0 source clips, collection CC BY 4.0. Edited and mixed. https://opengameart.org/content/horse-gallop-on-different-surfaces | Thunder / Lightning Ambience - Field Recording by Gregor Quendel, CC BY 4.0. Cut, filtered and mixed. https://opengameart.org/content/thunder-lightning-ambience-field-recording',
     '-af','afade=t=out:st='+(Director.titleLength-.50)+':d=0.38','-movflags','+faststart',out],
     {stdio:['pipe','ignore','inherit']});
   const exit=once(processVideo,'close');

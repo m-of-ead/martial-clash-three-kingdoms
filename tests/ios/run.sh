@@ -7,7 +7,10 @@ id=org.threekingdoms.warriors.localqa
 t=$(mktemp -d)
 app="$t/QA.app"; mkdir -p "$app/game"
 python3 -m zipfile -e dist/3K-Warriors.zip "$app/game"
-cat tests/pilot.js tests/ios/run.js > "$app/run.js"
+if [[ "${FULL_PROLOGUE:-0}" == 1 ]]; then
+ printf '%s\n' 'window.watchPrologue=true;' > "$app/run.js"
+fi
+cat tests/pilot.js tests/ios/run.js >> "$app/run.js"
 python3 - "$app/Info.plist" "$id" <<'PY'
 import plistlib,sys
 p=dict(CFBundleIdentifier=sys.argv[2],CFBundleExecutable='QA',CFBundleName='QA',CFBundlePackageType='APPL',CFBundleVersion='1',CFBundleShortVersionString='1.0',MinimumOSVersion='17.0',LSRequiresIPhoneOS=True,UIDeviceFamily=[1],UILaunchScreen={},UIStatusBarHidden=True,UISupportedInterfaceOrientations=['UIInterfaceOrientationLandscapeLeft','UIInterfaceOrientationLandscapeRight'],UIApplicationSceneManifest=dict(UIApplicationSupportsMultipleScenes=False,UISceneConfigurations={'UIWindowSceneSessionRoleApplication':[dict(UISceneConfigurationName='QA',UISceneDelegateClassName='Scene')]}))
@@ -21,7 +24,7 @@ xcrun simctl install "$udid" "$app"
 report=$(xcrun simctl get_app_container "$udid" "$id" data)/Documents/report.json
 xcrun simctl launch "$udid" "$id"
 shot=0
-for ((i=0;i<90;i++)); do
+for ((i=0;i<150;i++)); do
  sleep 1
  if test -f "$report"; then
   if grep -q playing "$report" && [ "$shot" = 0 ]; then xcrun simctl io "$udid" screenshot "$t/screen.png"; shot=1; fi

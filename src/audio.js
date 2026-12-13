@@ -43,19 +43,56 @@ if(beat%2||n){let f=[147,165,131][stage]*2**(n/12);tone(f*1.02,f,.36,.13,'triang
 let palette,space,field;
 // Keep effects in the same space as the score. Avoid a pitched beep at
 // every input. Accent only the first contact in a tight cluster.
-let lastContact=-1,lastPeal=-1;
+let lastContact=-1,lastPeal=-1,footage,foleyTask;
+const cuts=[0,.4,.87,1.12,1.37,1.62,1.87,2.46,2.78,5.04,7.56,9.98];
+const feet=new WeakMap();
+const place=x=>Math.max(-.8,Math.min(.8,((x??480)-(field.cam??0)-480)/612));
+function movement(g){
+ if(!footage||!g.p)return;
+ for(const o of K.party(g)){
+  if(!o.hp||!o.walk||o.z||!o.stride)continue;
+  // One recorded gallop covers one loop of six horse poses. Footfalls
+  // alternate on the two weight transfers, never on an idle clock.
+  const beat=Math.floor(o.stride/(o.mount?138:46));
+  if(feet.get(o)===beat)continue;
+  feet.set(o,beat);
+  const pan=place(o.x),v=.91+Math.random()*.16;
+  if(o.mount){
+   foley(beat%2,v,.74,pan);
+   strike('drum',v*1.83,.23,pan);
+  }else foley(2+beat%2,v,.42,pan);
+ }
+}
+function foley(i,rate,gain,pan){
+ if(footage)strike(footage,rate,gain,pan,i);
+}
 function contact(k){
- const now=ctx.currentTime,r=.93+.16*Math.random(),pan=.4*Math.random()-.2;
- if(k==='swing'||k==='jump')strike('rush',r*(k==='jump'?.82:1.21),.48,pan);
+ const now=ctx.currentTime,r=.93+.16*Math.random();
+ const actor=field.p2?.attack?.t<=2?field.p2:field.p;
+ const pan=actor?place(actor.x):0;
+ if(k==='swing'||k==='jump'){
+  const a=actor?.attack,strong=a?.heavy||a?.type==='wave';
+  if(footage)foley(strong?6:7,r*(strong?1.42:1.21),strong?.44:.26,pan);
+  strike('rush',r*(strong?.91:1.32),footage?.205:.42,pan);
+ }
  if(k==='hit'||k==='hurt'){
   if(now-lastContact<.043)return;
   lastContact=now;
-  strike('knock',r*(k==='hurt'?.83:1),.9,pan);
-  strike('drum',r*(k==='hurt'?.74:1.11),.48,-pan);
+  const hard=field.freeze>4,bearing=place(field.fx?.at(-1)?.x??actor?.x??480);
+  foley(k==='hurt'?2:4+(field.combo||0)%2,r*(hard?.84:1.06),hard?.96:.74,bearing);
+  strike('knock',r*(k==='hurt'?.83:1),.72,bearing);
+  strike('drum',r*(hard?.75:1.17),hard?.72:.42,bearing);
  }
  if(k==='loot'||k==='drop')strike('chime',r*(k==='drop'?.57:1),.43,pan);
- if(k==='thunder'&&now-lastPeal>.18){
-  lastPeal=now;strike('peal',r,.79,pan);strike('drum',.62,.64,-pan);
+ if(k==='thunder'){
+  const ground=field.skyfallAt!=null&&field.skyfallAt===field.t;
+  if(!ground&&now-lastPeal<.24)return;
+  lastPeal=now;
+  const arc=field.bolts?.find(b=>b.t===0);
+  const side=arc?place(arc.x):pan;
+  foley(ground?10:arc?.blue?9:8,r*(ground?.94:1.08),ground?1.39:1.06,side*.62);
+  strike('peal',r,footage?.47:.79,side);
+  strike('drum',.62,ground?.94:.62,-side);
  }
  if(k==='challenge'||k==='fallen'||k==='return'){
   strike('drum',r*.86,.68);
@@ -108,39 +145,49 @@ function instruments(){
    .29*sin(t*6120)+.24*sin(t*6177)+.21*sin(t*13673)+.2*cloth()*exp(-80*t)));
  return bank;
 }
-function strike(name,rate,level,pan=0){
+function strike(name,rate,level,pan=0,i){
  if(!ctx||ctx.state!=='running'||!on)return;
  if(!palette)palette=instruments();
  if(!space){space=ctx.createGain();space.connect(bus);}
  const src=ctx.createBufferSource(),amp=ctx.createGain();
- src.buffer=palette[name];src.playbackRate.value=rate;amp.gain.value=level;
+ src.buffer=i==null?palette[name]:name;src.playbackRate.value=rate;amp.gain.value=level;
  src.connect(amp);
  if(pan&&ctx.createStereoPanner){
   const pos=ctx.createStereoPanner();pos.pan.value=pan;amp.connect(pos);pos.connect(space);
  }else amp.connect(space);
- src.start();
+ if(i==null)src.start();
+ else src.start(ctx.currentTime,cuts[i],cuts[i+1]-cuts[i]);
 }
 // Imperial China Cinematic (Shane Ivers, CC BY 4.0). The handoff
 // continues the source at 157.40 s. Each call lasts two 4/4 bars at 100 bpm.
 // The cut carries 160 ms of handles per side. Adjacent calls overlap 160 ms
 // at unity sum, including at a non-contiguous join.
 const barPair=4.8,handle=.08,bookmarks=new WeakMap();
-let fieldBuffer,fieldTask,fieldElement,fieldMix;
-function stopField(save=false){
+let fieldBuffer,fieldTask,fieldElement,fieldMix,tail;
+function clearTail(cross=false){
+ if(!tail)return;
+ for(const node of tail){
+  if(cross)node.gain.setTargetAtTime(0,ctx.currentTime,.012);
+  else node.disconnect();
+ }
+ tail=null;
+}
+function stopField(save=false,fall=false){
  if(!field)return;
  if(fieldMix){
   const {out,live}=fieldMix,now=ctx.currentTime;
   for(const part of live){
    if(save&&part.at<=now&&part.at+barPair>now)
     bookmarks.set(field,{index:part.index,skip:now-part.at});
-   if(!save){
-    try{part.src.stop(now+.12)}catch{}
+   if(!save||fall){
+    try{part.src.stop(now+(fall?.62:.18))}catch{}
    }else part.src.stop();
   }
-  if(save)out.disconnect();
+  if(save&&!fall)out.disconnect();
   // On a change of scene leave a short tail, but never carry a phrase
   // into the next spoken line.
-  else out.gain.setTargetAtTime(0,now,.022);
+  else out.gain.setTargetAtTime(0,now,fall?.133:.035);
+  if(fall)tail.push(out);
   fieldMix=null;
  }
  if(fieldElement){
@@ -158,13 +205,31 @@ function callAfter(i,z,changed){
  // The return to the strings always starts on a downbeat.
  return i===5?(z===6?2:0):i+1;
 }
+// Bring back the camp voices, once, as the sky changes. Keep the score
+// running underneath. Pause and continue can rejoin the same syllable.
+function oath(mix,elapsed){
+ if(!voiceBuffer||mix.heardOath||elapsed<0||elapsed>=3.10)return;
+ const cue=ctx.createBufferSource(),vol=ctx.createGain(),now=ctx.currentTime;
+ const span=3.20-elapsed;
+ cue.buffer=voiceBuffer;cue.connect(vol);vol.connect(bus);
+ vol.gain.setValueAtTime(0,now);
+ vol.gain.linearRampToValueAtTime(2.32,now+Math.min(.063,span*.3));
+ vol.gain.setValueAtTime(2.32,now+span-Math.min(.18,span*.45));
+ vol.gain.linearRampToValueAtTime(0,now+span);
+ cue.onended=()=>vol.disconnect();
+ cue.start(now,Director.titleLength-.229+elapsed,span);
+ voices.push(cue);mix.heardOath=true;
+}
 function skirmish(g,bridgeAt){
  if(ctx.state!=='running')return;
  const z=g.secretSeen?6:g.zone;
- const level=g.locked?1.54:1.17;
+ const memory=g.oathAt==null?Infinity:(g.t-g.oathAt)/60;
+ const storm=g.secretSeen&&g.enemies?.some(o=>o.storm);
+ const level=memory<2.95&&voiceBuffer ? .44 : storm ? .78 : g.locked ? 1.54 : 1.17;
  if(field!==g){
-  stopField();field=g;
+  clearTail(true);stopField();field=g;
  }
+ if(!g.opening)movement(g);
  if(!fieldBuffer){
   if(fieldElement&&fieldElement.paused){
    fieldElement.currentTime=bookmarks.get(g)?.file??1.56;
@@ -181,6 +246,7 @@ function skirmish(g,bridgeAt){
   fieldMix={out,level,live:new Set(),section:z,index:start.index,at:(bridgeAt??now)-start.skip,first:true};
  }
  const mix=fieldMix;
+ if(memory<3.10)oath(mix,memory);
  if(mix.level!==level){
   mix.out.gain.setTargetAtTime(level,now,.13);mix.level=level;
  }
@@ -226,14 +292,25 @@ async function prepare(){
  if(!palette)palette=instruments();
  if(!fieldBuffer&&!fieldTask)fieldTask=decode('zhuo-field')
   .then(b=>{fieldBuffer=b}).catch(fileTrack).finally(()=>fieldTask=null);
+ if(!footage&&!foleyTask)foleyTask=decode('zhuo-foley')
+  .then(b=>{footage=b}).catch(()=>{}).finally(()=>foleyTask=null);
  if(!voiceBuffer&&!voiceTask)voiceTask=decode('ch01-voice')
   .then(b=>{voiceBuffer=b}).finally(()=>voiceTask=null);
  // Never hold the first shot waiting for battle music.
  await voiceTask;
 }
-function silenceVoice(save=false){
- if(space){space.disconnect();space=null;}
- stopField(save&&!lastScene);
+function silenceVoice(save=false,fall=false){
+ clearTail();
+ if(fall)tail=[];
+ if(space){
+  if(fall){
+   space.gain.setTargetAtTime(0,ctx.currentTime,.24);
+   tail.push(space);
+  }
+  else space.disconnect();
+  space=null;
+ }
+ stopField(save&&!lastScene,fall);
  stopReel();
  if(element&&!element.paused)element.pause();
  lastScene=null;plan=null;
@@ -246,7 +323,7 @@ function sceneAudio(g){
    stopReel();lastScene=null;plan=null;
   }
   if(lastScene||(field&&(field!==g||g.state!=='fight'||!g.directed||!on)))
-   silenceVoice(!!g&&field===g&&g.state==='lost');
+   silenceVoice(!!g&&field===g&&g.state==='lost',g?.state==='lost');
   if(g?.directed&&on&&ctx&&g.state==='fight')skirmish(g);
   return;
  }

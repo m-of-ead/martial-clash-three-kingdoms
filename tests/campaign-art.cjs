@@ -68,9 +68,8 @@ const cp = require('node:child_process');
     const x=i%3*416, y=48+Math.floor(i/3)*305;
     await loadKey(s.officer);await loadKey(StageArt.sheet(StageArt.seat(s.officer)));
     if(s.panel!=null){
-     const im=images['annal-battles'],w=im.width/2,h=im.height/4,j=s.panel;
-     const [cx,cy]=[[.665,.205],[.665,.18],[.633,.206],[.596,.23],[.685,.219],[.685,.20],[.616,.185]][j];
-     ctx.drawImage(im,(j%2+cx)*w-h*.17,(Math.floor(j/2)+cy-.17)*h,h*.34,h*.34,x+7,y+6,100,100);
+     const im=images['annal-battles'];
+     ctx.drawImage(im,...StageArt.panelFace(im,s.panel),x+7,y+6,100,100);
     }else ctx.drawImage(images['officer-faces'],s.portrait%4*128,Math.floor(s.portrait/4)*192,128,128,x+7,y+6,100,100);
     ctx.fillStyle='#f8da9e';ctx.font='bold 22px "Songti SC",serif';ctx.fillText(s.chief,x+7,y+133);
     ctx.font='15px "Songti SC",serif';ctx.fillText(s.name,x+7,y+156);

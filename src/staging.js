@@ -247,6 +247,22 @@ function plan(o,win=false){
  }
  return [part(id,i)];
 }
+// Retain only the participating riders' complete exposures. A WebKit paint
+// otherwise repeatedly samples a 3072 × 4023 WebP for a 500px pose.
+function prepareRiders(art,roster){
+ const keep=new Map();
+ for(const id of new Set(roster))for(const i of strokeClips.get(id)||[]){
+  const m=data.frames.strokes[i],old=art.riders?.get(m);
+  if(old){keep.set(m,old);continue}
+  const [,,w,h]=m.crop,cell=document.createElement('canvas');
+  cell.width=w;cell.height=h;
+  const layer=cell.getContext('2d');
+  if(!layer)continue;
+  layer.drawImage(art.strokes,...m.crop,0,0,w,h);
+  keep.set(m,cell);
+ }
+ art.riders=keep;
+}
 // A whole actor keeps its unit colours when crossing animation sheets.
 const regiment={'颜良':'saturate(0.56) contrast(1.12)','严颜':'sepia(.35) saturate(1.33)','张郃':'hue-rotate(-26deg) saturate(.82)','蔡阳':'sepia(.48) saturate(1.68)','孔秀':'sepia(.28)','韩福':'sepia(.66) brightness(.9)','孟坦':'saturate(1.42)','王植':'saturate(.51)','秦琪':'sepia(.55)'};
 function paint(c,art,list,x,y,face=1,portrait=-1,title){
@@ -259,7 +275,9 @@ function paint(c,art,list,x,y,face=1,portrait=-1,title){
  for(const p of list){
   const m=data.frames[p.id][p.i],im=art[p.id]||art[sheet(p.id)];
   const draw=(ctx=c)=>{
-   ctx.drawImage(im,...m.crop,p.x,p.y,p.w,p.h);
+   const cell=p.id==='strokes'&&art.riders?.get(m);
+   if(cell)ctx.drawImage(cell,p.x,p.y,p.w,p.h);
+   else ctx.drawImage(im,...m.crop,p.x,p.y,p.w,p.h);
    if(m.owner||p.id==='ascended'||p.id.startsWith('ritualist')||p.id==='officer-forms'||p.id==='command-cuts'||p.id==='xun'||p.id==='xun-seat'||portrait<0||!Number.isInteger(portrait)||!m.face||!art['officer-faces'])return;
    // The painted face sits within the original coif or helmet. Its local axes
    // follow the pose, including a fallen body.
@@ -279,9 +297,17 @@ function paint(c,art,list,x,y,face=1,portrait=-1,title){
  c.restore();
 }
 function reach(id,thrust=false){let i=id.endsWith('-sig')?2:seated(id)?3:thrust?7:5;return Math.round(data.frames[id][i].front);}
+// The eight battle paintings put each face at a different height. Locate
+// the eyes within the actual panel, independent of the decoded resolution.
+const eyes=[[.657,.229],[.654,.2],[.651,.185],[.614,.207],
+ [.728,.236],[.643,.269],[.825,.273],[.632,.215]];
+function panelFace(image,index){
+ const w=image.width/2,h=image.height/4,edge=h*.39,[u,v]=eyes[index];
+ return [(index%2+u)*w-edge*.5,(index>>1)*h+v*h-edge*.421,edge,edge];
+}
 const rate={far:.15,mid:.49,ground:1,near:1.32};
 function project(x,cam,plane='ground'){return x-cam*rate[plane]}
 const props={cache:[0,51,23],crate:[0,51,23],bun:[1,22,13],coin:[2,19,9],drum:[4,68,22],tally:[5,23,16]};
-return {infantry,poseOrder,hasOfficerForm,body:id=>data.frames[id]?.[0],sheet,officerLook,mountedAim,nock,aiming,bare,foot,seat,seated,cast,name,part,plan,mounted,paint,reach,rate,project,props};
+return {infantry,poseOrder,hasOfficerForm,body:id=>data.frames[id]?.[0],sheet,officerLook,mountedAim,nock,aiming,bare,foot,seat,seated,cast,name,part,plan,mounted,paint,panelFace,prepareRiders,reach,rate,project,props};
 })();
 if(typeof module!=='undefined')module.exports=StageArt;

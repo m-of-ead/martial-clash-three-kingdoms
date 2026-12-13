@@ -1,11 +1,11 @@
 {
-  "sha256": "2e6f6ed9db7e3b83a29023615afac15ddbf7d3719b25ed841935602680e8143e",
-  "compressed": 20655762,
-  "expanded": 20965768,
+  "sha256": "ab3a709fc36e0cc026cc1a219496bb9c545e3c0b18042cbc9668ea092c37893a",
+  "compressed": 20705336,
+  "expanded": 20963280,
   "files": {
     "ASSETS.txt": {
-      "size": 1836,
-      "sha256": "89c57dbc2d63282ccd68769b2c5e5b243d9cdd1d6fe95c8e46c831c4e3072186"
+      "size": 2665,
+      "sha256": "e8edf85d59b76ffeb876850c40e6f805aec145acb871dcbcb63b9ac355285856"
     },
     "assets/admiral.webp": {
       "size": 277174,
@@ -40,8 +40,8 @@
       "sha256": "fb3ca786dd6abffa79415ea8f1488cc3a2b00d9ca428481479ebc924c6d1292f"
     },
     "assets/ch01-voice.m4a": {
-      "size": 583797,
-      "sha256": "1efca9e2d37a38bae50d13b28ff59732177e6a0875fe2a884abedd0d594011de"
+      "size": 582401,
+      "sha256": "4f1b2c0d79364fdbe0f52b476da14fbee1f018fe410a9769adce14dc2892945f"
     },
     "assets/chapter-battles.webp": {
       "size": 490178,
@@ -416,64 +416,68 @@
       "sha256": "fecb4a241abd01e60ec628999af0b529acceb35e52aa32813821951359c03fa3"
     },
     "assets/zhuo-field.m4a": {
-      "size": 144265,
-      "sha256": "a09f785fc3806fbfbe172ee23c177148cea09aa06b9b6481e1c214b3116b18ab"
+      "size": 144679,
+      "sha256": "c56ff17bfc473bb64c85fa7d6b12654c08dc069130bbe73f3de0ad039fb2f61f"
+    },
+    "assets/zhuo-foley.m4a": {
+      "size": 48829,
+      "sha256": "cfb9b17cb7f2f5d750f41df6050ca3e7fd1c75d7f133bb769d2db33a932c22d4"
     },
     "index.html": {
       "size": 4361,
-      "sha256": "d37c4826bb0bc612ac29ea2de80feb8ef2d5a4610d48b3a67db381b05dd6699d"
+      "sha256": "ba2bc0bcc69049ee6b50ac66f9f060864104e986065dc4f9caf7f496e223611c"
     },
     "manifest.webmanifest": {
       "size": 311,
       "sha256": "0c720a18b409a0c0fde0a6ec24a4e71215fe49645878724f9cea5bbe74e7879b"
     },
     "src/app.js": {
-      "size": 68930,
-      "sha256": "fc1d3cd13918aeff3e2099db9a728d318134de3ed0496e92b05f1ea4904c93dc"
+      "size": 67874,
+      "sha256": "bcc3d050aaac8e078a53c26fac0be253ffbd9f2bfaadf16a65870cbd08f52297"
     },
     "src/audio.js": {
-      "size": 13096,
-      "sha256": "006d242b7606c1f100fd715eec88e4a8515f7e52fb214a2658546daa2f283b5a"
+      "size": 16182,
+      "sha256": "682d661247fbdb3d2b758b8693257d5dde7d1e2a02ce67f63de7aa74565e3a8e"
     },
     "src/chronicle.js": {
-      "size": 50820,
-      "sha256": "86a5851a67de3b79f5348677fc4d95a95ae25b25b62d545449711dbc2d3d9ac0"
+      "size": 49674,
+      "sha256": "719e8e084efaeb60ab285c8232276f0e2245a4568c635d2216ca1191c8f6938f"
     },
     "src/duel.js": {
-      "size": 2830,
-      "sha256": "a75fba2e3878d9270534e7b375e51c0c808a945243e92ba1c228d63a9ca9793f"
+      "size": 2637,
+      "sha256": "396d414e51fb526bbea2dd063eb72bdaa4c3a797a451dcd3b1b13ec6f97440d0"
     },
     "src/engine.js": {
-      "size": 43584,
-      "sha256": "e4f85324b490c3d6a7b281da08a35917337bd8b7c968315c4086171329516bec"
+      "size": 41570,
+      "sha256": "6141f65c27727f259242fb1c0a64087e992fe1be8ddb2006bf1804f203d3f9cc"
     },
     "src/poses.js": {
-      "size": 126666,
-      "sha256": "64baa7ee984890061059633a8325272930b9f1e5c66cda835a6959d9a014dc88"
+      "size": 86178,
+      "sha256": "50abe5a890dc7c8e971c2bd36e98481d86bd1c26b12423260cf2d0736d6ecd7d"
     },
     "src/rects.js": {
       "size": 147,
       "sha256": "91a1bcf81192604d64dff07299a134fb9b57af1ed62bda10d4b8c68983310029"
     },
     "src/render.js": {
-      "size": 68645,
-      "sha256": "e5e3f458f67fe75302740a4aa7252f4d81e6e391555b5efd2023a49c3b0b2dca"
+      "size": 60509,
+      "sha256": "77c2aadd557797087e26f9be892db5049acb603d1c8e3d936a16134f33f17355"
     },
     "src/style.css": {
       "size": 41674,
       "sha256": "fac562ad1f9db22fb53bf2807078cbb9ecd62a60a709a8d16b6f29b673a6899d"
     },
     "src/edition.js": {
-      "size": 12666,
-      "sha256": "7f719a4a5d279187d1842068d102c4624303046363b60d71025ebbb8b45720a5"
+      "size": 11424,
+      "sha256": "f02fdfc0602894df5eee0b61fbba3df21a12fb84c3285fb3be965058c9942ca6"
     },
     "LICENSE.txt": {
       "size": 1081,
       "sha256": "4f1d61fe47737884479c9630bd6693828f46ac3072613aab395091bac0845f98"
     },
     "sw.js": {
-      "size": 3520,
-      "sha256": "f7e4fdd306bb80dcbd745f280e352200f51d4eb8dcabbc7d9552552a490383a6"
+      "size": 3545,
+      "sha256": "31adbe7895bf488f9b4b0cc2aa8d073ceb1eecdb9c4b691d964c9cde8c792d4e"
     }
   }
 }

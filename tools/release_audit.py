@@ -20,6 +20,7 @@ def inventory():
     paths.update(Path('art/prologue').glob('*.webp'))
     paths.update(Path('art/sound/booth').glob('*.flac'))
     paths.add(Path('art/sound/performance.json'))
+    paths.add(Path('art/sound/foley.flac'))
     paths.update(f for f in Path('assets').iterdir() if f.suffix in ('.png','.webp','.m4a'))
     paths.add(Path('src/audio.js'))
     return {p.as_posix(): sha(p.read_bytes()) for p in sorted(paths)}
@@ -33,6 +34,8 @@ def recipe(path):
         return 'docs/narrative/prologue/storyboard.md / tools/prologue-plates.cjs'
     if path.startswith('art/prologue/'):
         return 'docs/narrative/prologue/storyboard.md / tools/prologue_art.py'
+    if name in ('foley','zhuo-foley'):
+        return 'HaelDB, Iochi Glaucus, D4XX and StephenSaldanha / CC0 / collection by congusbongus and storm by Gregor Quendel CC BY 4.0 / art/sound/README.md / tools/zhuo_foley.py'
     if name in ('ch01-voice','zhuo-field'):
         return 'Shane Ivers / CC BY 4.0 / art/sound/README.md / tools/ink_score.py'
     if path.startswith('art/sound/'):
@@ -92,6 +95,10 @@ def verify():
     for score in ['assets/ch01-voice.m4a','assets/zhuo-field.m4a']:
         assert score in inv['files'] and score in files,score
         for text in ('Shane Ivers','Imperial China Cinematic','https://creativecommons.org/licenses/by/4.0/'):
+            assert text.encode() in Path(score).read_bytes() and text in Path('ASSETS.txt').read_text(),text
+    for score in ['assets/ch01-voice.m4a','assets/zhuo-foley.m4a']:
+        assert score in inv['files'] and score in files,score
+        for text in ('HaelDB','Iochi Glaucus','D4XX','StephenSaldanha','congusbongus','Gregor Quendel','CC BY 4.0'):
             assert text.encode() in Path(score).read_bytes() and text in Path('ASSETS.txt').read_text(),text
     assert sha(package.read_bytes()) == inv['sha256'],'runtime digest'
     with zipfile.ZipFile(package) as z:

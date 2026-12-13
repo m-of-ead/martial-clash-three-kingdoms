@@ -41,10 +41,12 @@ const proofPath=path.join(working,mode+'-play.json');
  await p.addInitScript(()=>{
   const connect=AudioNode.prototype.connect;
   const start=AudioBufferSourceNode.prototype.start;
-  window.reel=[];window.fieldStarts=[];
+  window.reel=[];window.fieldStarts=[];window.clips={};
   AudioBufferSourceNode.prototype.start=function(at,offset,span){
    if(this.buffer?.duration>20&&this.buffer.duration<40)fieldStarts.push({offset,span,at});
    if(this.buffer?.duration>50)reel.push({offset,span,after:at-this.context.currentTime});
+   if(Math.abs(this.buffer?.duration-9.98)<.12&&typeof offset==='number')
+    clips[offset]=(clips[offset]||0)+1;
    return start.apply(this,arguments);
   };
   AudioNode.prototype.connect=function(dst,...args){
@@ -143,7 +145,7 @@ const proofPath=path.join(working,mode+'-play.json');
  await p.evaluate(()=>stopMovie());
  const record=await p.evaluate(()=>{
   const frames=log.delta.sort((a,b)=>a-b);const p={...log,reel,fieldStarts,party:K.party(game).map(x=>x.id),state:game.state,deaths:game.deaths,encounterTick:game.t,elapsedSeconds:(performance.now()-log.start)/1000,p50FrameMs:frames[Math.floor(frames.length*.5)],p95FrameMs:frames[Math.floor(frames.length*.95)]};
-  delete p.delta;delete p.last;delete p.start;return p;
+  p.clips=clips;delete p.delta;delete p.last;delete p.start;return p;
  });
  record.zip=hash;record.errors=errors;record.browser=browser.version();record.viewport=viewport;record.input='Real time at 60Hz using tests/pilot.js controls, no direct state edits. Touch through lobby, pick, deploy and revive.';
  fs.writeFileSync(proofPath,JSON.stringify(record,null,2)+'\n');
@@ -151,6 +153,11 @@ const proofPath=path.join(working,mode+'-play.json');
  assert.ok(record.fieldStarts.length,'field music was not heard');
  assert.ok(Math.abs(record.fieldStarts[0].offset-1.315)<.01,'missed the crossfade from the final order');
  if(full){
+  if(record.events.some(e=>e.title==='天公显圣'))
+   assert.equal(record.reel.filter(p=>Math.abs(p.offset-18.521)<.02).length,1,'missing or double transformation call');
+  assert.ok(record.clips[0]&&record.clips[.4],'missing gallop');
+  if(record.events.some(e=>e.title==='万雷归地'))
+   assert.ok(record.clips[5.04]&&record.clips[7.56],'missing rolling thunder or landing');
   assert.ok(record.reel.some(p=>Math.abs(p.offset-16.428)<.01&&p.span===2.08),'missing report reprise');
   assert.equal(record.state,'won');assert.equal(record.zones.length,6);assert.ok(record.officers.includes('邓茂')&&record.officers.includes('程远志'));
  }

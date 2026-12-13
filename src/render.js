@@ -26,7 +26,10 @@ async function load(hero,stage,equipment=!!K.stages[stage].scene,partner=null){
  }
  names=[...new Set(names)];
  await Promise.all(names.map(id=>art[id]?Promise.resolve():new Promise((ok,no)=>{let im=new Image();im.onload=()=>{art[id]=id.startsWith("ground")?feather(im):im;ok()};im.onerror=()=>no(Error(id));im.src='assets/'+id.replace('scene-scroll-','chronicle-')+'.webp'})));
- for(let id in art)if(!names.includes(id))delete art[id];
+ const leading=[id,K.heroes[partner]?.id,s.officer];
+ if(stage===Chronicle.first)leading.push('guan','zhang');
+ StageArt.prepareRiders(art,leading);
+ for(let key in art)if(key!=='riders'&&!names.includes(key))delete art[key];
 }
 function rect(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
 function text(str,x,y,size=14,color=cream,align='left'){c.font='bold '+size+'px "Songti SC",Georgia,serif';c.fillStyle=color;c.textAlign=align;c.shadowColor='#160e08';c.shadowBlur=3;c.fillText(str,x,y);c.shadowBlur=0}
@@ -574,9 +577,8 @@ function draw(g){
    const n=boss.gateFace;
    c.drawImage(art['gate-officers'],n%3*160,Math.floor(n/3)*160,160,160,337,y-1,23,23);
   }else if(boss.panel!=null&&art['annal-battles']){
-   const im=art['annal-battles'],w=im.width/2,h=im.height/4,j=boss.panel;
-   const [cx,cy]=[[.665,.205],[.665,.18],[.633,.206],[.596,.23],[.685,.219],[.685,.20],[.616,.185],[.61,.204]][j];
-   c.drawImage(im,(j%2+cx)*w-h*.17,(Math.floor(j/2)+cy-.17)*h,h*.34,h*.34,332,y-1,31,31);
+   const im=art['annal-battles'];
+   c.drawImage(im,...StageArt.panelFace(im,boss.panel),332,y-1,31,31);
   }else if(boss.portrait>=0&&art['officer-faces']){
    const j=boss.thunder&&boss.phase===3?13:boss.portrait;
    rect(331,y-2,33,33,'#d4a330');

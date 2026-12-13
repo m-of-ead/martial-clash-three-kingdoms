@@ -118,39 +118,46 @@ def blank(duration=TAUNT_END):
     return np.zeros((ix(duration),2))
 
 def principal():
-    close,field,chorus=blank(),blank(),blank()
-    # Keep the actor's pitch, sentence contours and pauses. Two breaks
-    # in the same take open out for the first drum and the edict.
-    for l,r,at,level in [(0,4.398,.154,-16.53),(4.444,7.468,5.127,-15.89),
-                         (7.542,None,10.451,-16.25)]:
-        take=line('rumble',l,r)
-        # The first breath comes out of a sparse downbeat and reads louder
-        # than the others on a phone. Ride all three in the original take.
+    close,field,chorus,road=blank(),blank(),blank(),blank()
+    # One unpitched, unsped performance. Re-space only the silences.
+    # Hold on the grain after the father's words, breathe under the edict.
+    for l,r,at,level in [(0,4.185,.21,-16.08),(4.29,5.75,4.763,-17.69),
+                         (5.921,9.48,6.003,-17.48),(9.766,11.993,10.704,-16.03),
+                         (12.103,None,12.607,-17.36)]:
+        take=line('kindling',l,r)
         x=l+np.arange(len(take))/SR
-        take*=gain(curve(x,[(0,0),(4.51,0),(4.601,-10.3),(4.851,-10.3),(4.9,0),
-                            (7.6,0),(7.774,-9.7),(8.014,-9.7),(8.088,0),
-                            (9.617,0),(9.877,-8.5),(10.05,-8.5),(10.122,0)]))
+        take*=gain(curve(x,[(0,0),(.98,0),(1.22,-4.1),(1.51,-4.1),(1.76,0),
+                            (8.65,0),(8.91,-6.5),(9.48,-6.5),(9.8,0),
+                            (13.42,0),(14.44,1.16),(15.34,1.16)]))
         stamp(close,at,take,gain(level))
     for src,l,r,at,level,pan in [
-        ('sage2',0,1.63,18.62,-16.,0),
-        ('sage2',1.851,None,20.035,-15.98,0),
-        ('captain',0,3.2,21.763,-16.34,.165),
-        # A breath and the cart pass between the warning and his reply.
-        # Move the same caller across the road with the leftward procession.
-        ('west4',0,.84,24.869,-16.46,.25),
-        ('west4',1.203,None,25.749,-16.05,-.27),
+        ('sage2',0,1.63,18.606,-16.,0),
+        ('sage2',1.851,None,20.025,-17.45,0),
         ('win',0,1.39,32.82,-17.1,-.225),
         ('win',1.61,None,34.18,-17.5,-.25),
         ('command2',11.56,None,35.854,-16.,-.025),
         ('captain',3.235,None,39.986,-15.5,.12)]:
         stamp(field,at,line(src,l,r),gain(level),pan)
-    # A single valley spans the picture. Stack three independently voiced replies.
-    for n,src in enumerate(['echo','echo2','echo3']):
-        g=line(src,.36 if n==2 else 0,far=1)
-        stamp(chorus,20.205+.054*n,g,gain(-27.6-1.75*n),[-.53,.49,.09][n])
-    dry=close+field+chorus
-    tails=reflections(close,.71,8,.013,.52)*.023+reflections(field,1.39,3,.037,1.27)*.137
-    tails+=reflections(chorus,2.04,6,.022,1.91)*.31
+    # The near kneeling men answer first. No duplicated voices in the rows.
+    for src,l,at,level,pan in [
+        ('callStone',0,20.092,-31.4,-.27),('callHill',0,20.006,-31.5,.55),
+        ('echo',0,20.153,-25.8,-.57),('echo2',0,20.192,-26.6,.61),
+        ('echo3',.36,20.208,-31.3,.13),('callBaritone',0,20.343,-28.1,-.72),
+        ('callEast',0,20.284,-28.7,-.19),('callRoad',0,20.389,-26.9,.38)]:
+        stamp(chorus,at,line(src,l,None,True),gain(level),pan)
+    # Start on the far right. The commander falls behind the camera as the
+    # cart passes and the approaching father crosses from right to left.
+    for src,l,r,at,level,pan,hi in [
+        ('captain',0,1.176,21.933,-17.67,.32,5800),
+        ('captain',1.36,3.06,23.056,-18.12,.49,5200),
+        ('west4',0,.865,24.988,-17.31,.33,6800),
+        ('west4',1.203,2.073,25.772,-16.13,-.12,9150),
+        ('west4',2.09,None,26.578,-17.14,-.52,6600)]:
+        stamp(road,at,butter(line(src,l,r),94,hi),gain(level),pan)
+    dry=close+field+chorus+road
+    tails=reflections(close,.64,8,.014,.61)*.038+reflections(field,1.39,3,.037,1.27)*.143
+    tails+=reflections(chorus,1.88,6,.022,1.91)*.3
+    tails+=reflections(road,1.07,521,.023,1.45)*.244
     return dry+tails
 
 def charge(key):
@@ -272,7 +279,8 @@ def orchestra_fx(seed):
             y=signal.resample(y,round(len(y)*rng.uniform(.79,1.42)))
             y=ramp(butter(y,238,2809),.12,.226)
             stamp(crowd,at+life*rng.random(),y/rms(y),gain(loudness-16.82),rng.uniform(-.92,.92))
-    wall(6.45,1.55,-30.2)
+    wall(6.45,1.55,-28.4)
+    stamp(crowd,7.81,line('rollCall',1.28,None,True),gain(-25.4),-.59)
     swell(6.723,.356,-26.8)
     for at,f,pan in [(6.466,150,-.77),(6.609,290,-.11),(6.73,180,.61)]:
         air(at,.48,.46,f,3675,-30.2,pan,2)
@@ -313,13 +321,15 @@ def orchestra_fx(seed):
     air(17.469,1.37,.56,90,1637,-35.47,.64)
     air(19.236,2.26,.69,71,664,-34.9,-.78)
     wall(21.501,3.51,-28.4)
+    stamp(crowd,22.03,line('rollCall',0,1.31,True),gain(-29.1),-.55)
     skin(21.75,69,-12.35)
     for i in range(5):
         a=22.05+i*.643
         bronze(a,585*(1+i*.07),-24.9-i*.7,.35)
         skin(a,162,-22.6-i*.6,.258,.37,True)
     # The camera runs the opposite way along the road to the three horses.
-    stamp(crowd,24.348,line('children',0,None,True),gain(-29.2),.74)
+    stamp(crowd,24.134,line('children',0,None,True),gain(-26.9),.71)
+    stamp(crowd,25.803,line('oldGate',.65,None,True),gain(-29.3),-.72)
     for i in range(5):
         at=25.124+i*.282
         pan=.63-.307*i
@@ -341,6 +351,55 @@ def orchestra_fx(seed):
     return hit,fx
 
 
+def location():
+    # Cut to the movement in each picture. The street passes right to left,
+    # then the riders enter from the other side. Preserve the musicians'
+    # downbeat by clearing out of the title's last two beats.
+    out=blank()
+    bank=read('foley')
+    cuts=[0,.40,.87,1.12,1.37,1.62,1.87,2.46,2.78,5.04,7.56,9.98]
+    def mark(i,at,db,pan=0,rate=1.):
+        sample=bank[ix(cuts[i]):ix(cuts[i+1])]
+        if rate!=1:
+            sample=signal.resample_poly(sample,100,round(rate*100))
+        stamp(out,at,sample,gain(db),pan)
+    mark(6,1.74,-19,.52,1.24)
+    # A rumble in the hills becomes the drum. The same thunder returns
+    # much closer when the player draws out the third phase.
+    mark(8,1.221,-16.4,-.31,.838)
+    mark(9,4.475,-17.3,.19,.979)
+    mark(6,6.34,-16,-.51,.89)
+    mark(7,8.72,-15.6,-.42,.82)
+    for n,t in enumerate([7.13,7.32,7.51,7.67,7.9,8.08,8.29,8.45]):
+        mark(n%2+2,t,-16+n*.34,-.32+.1*n,.93+.07*(n%3))
+    for n,t in enumerate([10.94,11.21,11.58,11.83,12.14,12.45]):
+        pan=.5-.2*n
+        mark(n%2+2,t,-15.8,pan,.86+.07*(n%3))
+        if n%2:mark(7,t+.06,-16.7,pan,.71-.03*n)
+    mark(4,13.13,-14.4,-.17,.95)
+    mark(5,13.61,-13.8,.26,.7)
+    for n,t in enumerate([14.17,14.59,14.99,15.37]):
+        mark(n%2,t,-12.6+.6*n,-.64+.4*n,.88+n*.074)
+    mark(6,19.96,-21,.21,.74)
+    for n,t in enumerate([21.994,22.474,23.025,23.71,24.04]):
+        mark(n%2+4,t,-10.1-.7*n,.22-.1*n,.85+.16*(n%3))
+    for n,t in enumerate([24.55,24.83,25.10,25.33,25.54,25.84,26.07,26.34,26.65,26.95,27.29]):
+        mark(n%2+2,t,-14+.9*np.cos(n),.69-.14*n,.91+.08*(n%4))
+        if n%2:mark(7,t+.1,-17.2,.42-.084*n,.89+n*.023)
+    for n,t in enumerate([27.34,27.71,28.10,28.51,28.95,29.48,30.37,30.79,31.18,31.54,31.9,32.29]):
+        p=min(.61,-.79+.18*n)
+        mark(n%2,t,-10.8 if n in (1,2,3,7,8) else -13.55,p,[1.11,.95,1.04,.87][n%4])
+        if n<6:mark((n+1)%2,t+.123,-15.7,p-.18,1+n*.024)
+    for n,t in enumerate([32.95,33.29,33.73,34.19]):
+        mark(n%2+2,t,-17.6,-.54+.24*n,.89+.07*n)
+    # Keep branching points dry. The array holds the ending and taunt
+    # immediately after the charge even though they play minutes apart.
+    for a,b in [(0,ENTRY),(ENTRY,SCORE_END),(SCORE_END,TAUNT_END)]:
+        x=out[ix(a):ix(b)]
+        x+=reflections(x,.48,124,.022,.47)*.116
+    return out
+
+
 def print_mix(folder):
     folder.mkdir(exist_ok=True,parents=True)
     def out(name,data):
@@ -348,6 +407,9 @@ def print_mix(folder):
     music=symphony()
     dialogue=principal()
     strikes,stage=orchestra_fx(184)
+    physical=location()
+    out('location',physical)
+    stage+=physical
     gate=np.ones(N)
     for a,b in [(0,ENTRY),(ENTRY,SCORE_END),(SCORE_END,TAUNT_END)]:
         gate[ix(a):ix(b)]=ramp(np.ones(ix(b-a)),.02,.077)
@@ -404,6 +466,9 @@ def field_edit(target):
 MUSIC_SHA='4a8bf29f72af49ad3e031f2c4f6c4bc05af2b2fadc2013dccb4dbaa4e800bc54'
 CREDIT='Music: Imperial China Cinematic by Shane Ivers - https://www.silvermansound.com | https://www.silvermansound.com/free-music/imperial-china-cinematic | CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ | Excerpted, re-sequenced and mixed with original sound design and dialogue.'
 
+FOLEY='Steps: HaelDB. Fabric: Iochi Glaucus. Ground and grass: D4XX and StephenSaldanha, selected by congusbongus. CC0 source clips, collection CC BY 4.0. Edited and mixed. https://opengameart.org/content/horse-gallop-on-different-surfaces | Thunder / Lightning Ambience - Field Recording by Gregor Quendel, CC BY 4.0. Cut, filtered and mixed. https://opengameart.org/content/thunder-lightning-ambience-field-recording'
+CREDIT+=' | '+FOLEY
+
 def ffmpeg(*options):
     subprocess.run([args.ffmpeg,'-nostdin','-v','error','-y',*options],check=True)
 
@@ -424,6 +489,8 @@ if __name__=='__main__':
         print_mix(args.target)
         field_edit(args.target)
     if args.release:
+        ffmpeg('-i',root/'foley.flac','-ar','24000','-ac','1','-c:a','aac','-b:a','37k',
+               '-metadata','comment='+FOLEY,'-movflags','+faststart',args.release.with_name('zhuo-foley.m4a'))
         ffmpeg('-i',args.target/'album.wav','-ar','32000','-ac','2','-c:a','aac','-b:a','78k',
                '-metadata','title=斗武三国 · 听雷','-metadata','comment='+CREDIT,
                '-movflags','+faststart',args.release)

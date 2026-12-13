@@ -5,7 +5,7 @@ const vm=require('node:vm'),fs=require('node:fs');
 const Director=require('../src/director');
 const music=fs.readFileSync('src/audio.js','utf8')+'\nMusic';
 const approx=(n,v)=>assert.ok(Math.abs(n-v)<1e-5,n+' != '+v);
-function create(protocol='https:'){
+function create(protocol='https:',noClips=false){
  const starts=[],files=[],requests=[];
  let ctx;
  class Node{
@@ -14,7 +14,7 @@ function create(protocol='https:'){
   start(at,offset,span){starts.push({at,offset,span,node:this})}
   stop(t){this.stopAt=t??ctx.currentTime}
   constructor(){
-   this.gain={value:0,setValueAtTime(){},linearRampToValueAtTime(){},setTargetAtTime(){}};
+   this.gain={value:0,setValueAtTime(){},linearRampToValueAtTime(){},setTargetAtTime(v,t,d){this.decay=d}};
    this.playbackRate={};this.pan={};
   }
  }
@@ -26,7 +26,7 @@ function create(protocol='https:'){
   createBufferSource(){return new Node()}
   createStereoPanner(){return new Node()}
   createBuffer(_,n,hz){return {getChannelData:()=>new Float32Array(n),duration:n/hz}}
-  async decodeAudioData(url){return {duration:url.endsWith('voice.m4a')?58.25:29.44}}
+  async decodeAudioData(url){return {duration:url.endsWith('voice.m4a')?58.25:url.endsWith('foley.m4a')?9.98:29.44}}
  }
  class Audio{
   constructor(url){this.url=url;this.paused=true;files.push(this)}
@@ -35,7 +35,7 @@ function create(protocol='https:'){
   async play(){this.paused=false}
  }
  const m=vm.runInNewContext(music,{Director,K:{party:g=>g.party},location:{protocol},Audio,
-  window:{AudioContext},fetch:async url=>{requests.push(url);return {ok:true,arrayBuffer:async()=>url}}});
+  window:{AudioContext},fetch:async url=>{requests.push(url);return {ok:!(noClips&&url.endsWith('foley.m4a')),arrayBuffer:async()=>url}}});
  m.wake();
  const game={directed:true,party:[{id:'guan'}],state:'fight',opening:Director.start(),zone:0,locked:true};
  return {m,game,files,ctx,requests,starts,update(s){
@@ -48,7 +48,7 @@ test('a full voiced run enters the same bar without a gap, across both players',
  const {m,game,requests,starts,update}=create();
  game.party.push({id:'zhang'});
  await Promise.all([m.prepare(),m.prepare()]);
- assert.equal(requests.length,2);
+ assert.equal(requests.length,3);
  update(0);update(9);update(26);update(28);update(32.2);
  assert.equal(starts.length,3);
  const [film,duet,bridge]=starts;
@@ -106,4 +106,67 @@ test('direct file playback seeks the party branch, then pauses both transports',
  game.opening=null;update(32.75);
  assert.ok(speech.paused&&score.loop&&!score.paused);m.set(false);
  assert.ok(files.every(f=>f.paused));
+});
+test('foley follows weight transfer, changes with the lane and stops in the air',async()=>{
+ const {m,game,starts,update}=create();await m.prepare();
+ game.opening=null;game.cam=100;game.p=game.party[0];
+ Object.assign(game.p,{x:200,hp:100,walk:5,mount:650,stride:2});
+ const clips=()=>starts.filter(s=>s.node.buffer.duration===9.98);
+ update(0);update(.1);
+ assert.equal(clips().length,1);assert.ok(clips()[0].node.output.output.pan.value<0);
+ game.p.x=880;game.p.stride=138;update(.4);
+ assert.ok(clips()[1].node.output.output.pan.value>0);
+ game.p.mount=0;game.p.z=30;game.p.stride=184;update(.55);
+ game.p.z=0;game.p.walk=0;update(.6);
+ assert.equal(clips().length,2);
+ game.p.walk=2;update(.7);game.p.stride+=46;update(.96);
+ assert.deepEqual(clips().map(c=>c.offset),[0,.4,.87,1.12]);
+ m.event('swing');m.event('hit');m.event('hit');
+ assert.deepEqual(clips().slice(-2).map(c=>c.offset),[2.46,1.37]);
+ for(const c of clips())assert.ok(c.offset+c.span<=2.780001);
+});
+test('a failed optional clip bank never delays the story or silences combat',async()=>{
+ const {m,game,starts,update}=create('https:',true);await m.prepare();
+ update(0);approx(starts[0].span,32.75);game.opening=null;update(32.75);
+ m.event('jump');m.event('hit');
+ assert.ok(starts.find(s=>Math.abs(s.node.buffer.duration-.28)<=1/24000));
+ assert.ok(starts.find(s=>s.node.buffer.duration===29.44));
+ assert.ok(!starts.find(s=>s.node.buffer.duration===9.98));
+});
+test('loss leaves a tail, quick continue crossfades it and sleep clears it',async()=>{
+ const {m,game,starts,update}=create();await m.prepare();
+ game.opening=null;update(0);game.state='lost';update(1);
+ const passage=starts[0].node.output.output;
+ approx(passage.gain.decay,.133);approx(starts[0].node.stopAt,2.62);
+ game.state='fight';update(1.05);
+ approx(passage.gain.decay,.012);approx(starts[1].offset,2.56);
+ game.state='lost';update(1.5);m.sleep();
+ assert.equal(starts[1].node.output.output.output,null);
+});
+test('the hidden transformation recalls exactly the camp voices without rewinding the score',async()=>{
+ const {m,game,starts,update}=create();await m.prepare();
+ const calls=()=>starts.filter(s=>s.node.buffer.duration===58.25);
+ game.opening=null;game.secretSeen=true;game.t=4412;update(0);
+ assert.equal(calls().length,0);
+ game.oathAt=game.t;update(.02);
+ game.t+=36;update(.62);
+ assert.equal(calls().length,1);
+ const first=calls()[0];approx(first.offset,18.521);
+ approx(first.offset+first.span,21.721);
+ assert.equal(starts[0].node.stopAt,undefined);
+ m.sleep();assert.ok(first.node.stopAt);m.wake();update(3.25);
+ assert.equal(calls().length,2);approx(calls()[1].offset,first.offset+.6);
+ approx(calls()[1].span,first.span-.6);
+ game.t+=200;update(6.8);m.sleep();m.wake();update(9);
+ assert.equal(calls().length,2);
+});
+test('a group of flashes rings once, and the final landing gets its own close peal',async()=>{
+ const {m,game,starts,update}=create();await m.prepare();
+ game.opening=null;game.t=28;update(0);
+ m.event('thunder');m.event('thunder');game.t+=19;
+ game.bolts=[{x:114,t:0,blue:true}];update(.31);m.event('thunder');
+ game.t++;game.skyfallAt=game.t;game.bolts=[];update(.325);m.event('thunder');
+ const calls=starts.filter(s=>s.node.buffer.duration===9.98);
+ assert.deepEqual(calls.map(s=>s.offset),[2.78,5.04,7.56]);
+ for(const {offset,span,node} of calls)assert.ok(offset+span<=node.buffer.duration);
 });

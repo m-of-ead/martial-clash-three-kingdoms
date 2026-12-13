@@ -151,5 +151,77 @@
     "model": "Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit",
     "sampleRate": 24000,
     "frames": 34560
+  },
+  "kindling": {
+    "script": "我爹说，打了雷，就有雨了。可那天，我听见的，是战鼓。爹背着我往外跑。只有他们三个，迎了上去。",
+    "instruction": "四十多岁的北方男子，低沉、呼吸轻，中近距离说话。微哑，压着嗓子跟身旁的人说一件他至今念念不忘的事，像在私下交谈。前两句有苦笑，说到爹背着他跑越来越急。想起当年的救命恩人，低低一叹。",
+    "seed": 626,
+    "temperature": 0.79,
+    "model": "Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit",
+    "sampleRate": 24000,
+    "frames": 382080
+  },
+  "callRoad": {
+    "script": "黄天当立！",
+    "instruction": "成年男子，愤怒，嗓子吼得有些破音了。一起喊的号子，发自内心。干净清晰，很快。",
+    "seed": 1347,
+    "temperature": 0.84,
+    "model": "Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit",
+    "sampleRate": 24000,
+    "frames": 30720
+  },
+  "callBaritone": {
+    "script": "黄天当立！",
+    "instruction": "四五十岁男声，低沉沙哑，撕心裂肺地呼喊，发誓一样，一口气喊完。带一点北方乡音。",
+    "seed": 2328,
+    "temperature": 0.79,
+    "model": "Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit",
+    "sampleRate": 24000,
+    "frames": 28800
+  },
+  "callHill": {
+    "script": "黄天当立！",
+    "instruction": "中国男人，三十五岁种田人，嗓子浑厚，十分激动，扯着嗓子朝远处喊出这四个字。一字一顿，粗粝，有气势。",
+    "seed": 1238,
+    "temperature": 0.8,
+    "model": "Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit",
+    "sampleRate": 24000,
+    "frames": 55680
+  },
+  "callEast": {
+    "script": "黄天当立！",
+    "instruction": "一个二十多岁来自中原的年轻男子，在山坡上用尽浑身力气喊，气息很足，声音嘹亮，很自然，短促有力。",
+    "seed": 911,
+    "temperature": 0.8,
+    "model": "Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit",
+    "sampleRate": 24000,
+    "frames": 32640
+  },
+  "callStone": {
+    "script": "黄天当立！",
+    "instruction": "男性，四十岁，喉音很重。向整个山谷怒吼，声音洪亮带沙哑，急促有力。",
+    "seed": 788,
+    "temperature": 0.78,
+    "model": "Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit",
+    "sampleRate": 24000,
+    "frames": 71040
+  },
+  "rollCall": {
+    "script": "弟兄们，跟上！上啊！",
+    "instruction": "三十岁男人，一边急促奔跑一边回头向远处叫喊，沙哑短促。",
+    "seed": 838,
+    "temperature": 0.82,
+    "model": "Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit",
+    "sampleRate": 24000,
+    "frames": 48000
+  },
+  "oldGate": {
+    "script": "来了！他们来了！",
+    "instruction": "男人，四十来岁，北方口音，站在村口声嘶力竭向人们大喊，很急迫。声音哑，急得要命。",
+    "seed": 251,
+    "temperature": 0.78,
+    "model": "Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit",
+    "sampleRate": 24000,
+    "frames": 46080
   }
 }

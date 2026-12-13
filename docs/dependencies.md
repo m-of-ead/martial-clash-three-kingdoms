@@ -1,10 +1,12 @@
 # 来源与分发边界
 
-运行时使用浏览器标准 API 和设备字体。第一章包含有署名的许可音乐、合成的中文人声、自制音效和插画。游戏无第三方运行代码、字库或在线配音依赖。图像参考、原画母版和用途见[制作记录](../art/prompts.json)，分项权利见[资产声明](../ASSETS.txt)和[版本政策](../GOVERNANCE.md)。
+运行时使用浏览器标准 API 和设备字体。第一章包含有署名的许可音乐、实地录音、合成中文人声、自制音效和插画。游戏无第三方运行代码、字库或在线配音依赖。图像参考、原画母版和用途见[制作记录](../art/prompts.json)，分项权利见[资产声明](../ASSETS.txt)和[版本政策](../GOVERNANCE.md)。
 
 Music: Imperial China Cinematic by Shane Ivers - [Silverman Sound](https://www.silvermansound.com)
 
 [原曲](https://www.silvermansound.com/free-music/imperial-china-cinematic) © 2016 Shane Ivers，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 节选、重新剪辑，与对白和拟音混合。
+
+[马蹄录音合辑](https://opengameart.org/content/horse-gallop-on-different-surfaces)由 congusbongus 整理，选用 D4XX 和 StephenSaldanha 的片段。[雷暴录音](https://opengameart.org/content/thunder-lightning-ambience-field-recording)由 Gregor Quendel 录制。合辑及雷暴录音按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 节选、滤波及混音。衣料和脚步来自 Iochi Glaucus 和 HaelDB。
 
 [录音单和剪辑步骤](../art/sound/README.md) 列出工具、母带校验值、导出方式及分支顺序。
 
