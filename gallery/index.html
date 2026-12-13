@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>斗武三国 · 人物名册</title><link rel="stylesheet" href="gallery.css"><link rel="icon" href="data:,">
+<script defer src="records.js"></script><script defer src="reference.js"></script><script defer src="app.js"></script>
+</head><body>
+<header><div class="bar"><a class="brand" href="#people"><b>斗武<br>三国</b>斗武三国</a>
+<nav><a href="#people">人物名册</a><a href="#scale">人体校尺</a><a href="#dress">衣冠考据</a><a href="#horses">车马图鉴</a><a href="#arms">兵器库</a><a href="#gaps">缺图清单</a></nav><small>美术设定集　·　初编</small></div></header>
+<main>
+<section class="tools"><div class="lead"><h1 id="title">人物名册</h1><output id="count"></output></div>
+<div class="search"><label><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><input type="search" id="query" placeholder="输入姓名或表字" aria-label="筛选名册"></label>
+<select id="filter" aria-label="图稿状态"></select><button id="export" hidden>导出表格</button></div></section>
+<div class="groups" id="groups"></div>
+<div id="list"></div>
+<footer>脊令 · 斗武三国　<span>图稿用于美术校阅。身高为项目画尺，未作史实认定。</span><a href="#scale">查看校尺说明 ↑</a></footer>
+</main>
+<dialog id="detail" aria-label="图册详情"><div id="inner"></div></dialog>
+<dialog id="viewer" aria-label="图像放大"><div id="image"></div></dialog>
+</body></html>
