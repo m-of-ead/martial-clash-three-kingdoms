@@ -17,3 +17,8 @@
 ## 资源
 
 运行包完全本地。art/*.webp 是可恢复母版，PNG 初稿只在初始工作区。私有实验图像在系统临时目录，可能被清理，复现方法见 tools/capture.cjs 和 tools/measure.py。REA 版本与隔离安装方法见研究记录。没有常驻自动任务。
+
+
+## Reference Library（唯一资料入口）
+
+任何历史、场景、服饰、道具和角色设计任务先读取 [统一参考库](references/README.md) 及 [历史视觉图册总索引](references/historical-reference/visual-atlas/index.json)。新增资料归入已有分类，按馆藏号、源图 URL、Git blob、角色 CAST ID 去重。历史证据、后世摹本、原创复原与角色候选明确区分；保留原图权利和出处。优先引用已实际归档的图像；待下载仅标记为待下载。分支研究结束后仅将参考资料增量纳入 main，不覆盖已批准资产，也不建立平行长期图录。六将身份基准与候选见 [Casting](docs/roles/casting/README.md)。

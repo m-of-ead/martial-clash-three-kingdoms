@@ -1,0 +1,138 @@
+{
+  "schema": "historical-scene-prop-reference-v1",
+  "updated": "2026-12-07",
+  "project": "Martial Clash: Three Kingdoms",
+  "source_evidence_grade": "A",
+  "reconstruction_evidence_grade": "E",
+  "entries": [
+    {
+      "id": "ENV-HAN-62567",
+      "title": "东汉陶楼明器 · 多层楼阁形制复原",
+      "category": "architecture",
+      "period": "东汉（25–220 CE）",
+      "status": "candidate_reconstruction",
+      "source": {
+        "institution": "The Metropolitan Museum of Art",
+        "object_id": 62567,
+        "accession": "51.127.2a–f",
+        "title": "Model of a House",
+        "medium": "Earthenware with trace of pigments",
+        "credit": "Rogers Fund, 1951",
+        "page": "https://www.metmuseum.org/art/collection/search/62567",
+        "images": [
+          "https://collectionapi.metmuseum.org/api/collection/v1/iiif/62567/82080/main-image",
+          "https://collectionapi.metmuseum.org/api/collection/v1/iiif/62567/82081/main-image"
+        ],
+        "image_rights": "Public Domain / Met Open Access",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "findspot": "馆藏公开页面未注明",
+        "source_status": "两张照片已查看，二进制未下载（网络失败）",
+        "evidence": "A：东汉陶制建筑明器，非实际建筑遗址或工程图"
+      },
+      "reconstruction": {
+        "type": "E：本作 AI 辅助视觉推演，非博物馆官方复原",
+        "file": "images/han-tower-62567-reconstruction.webp",
+        "dimensions": [
+          480,
+          525
+        ],
+        "bytes": 8400,
+        "git_blob_sha": "5b62ea8ebf18f31cf367b23cb35bb41bed0228a5",
+        "sha256": "457c0eeb74724648d25a46b9da48b4cb43029d6946be39a37de34205d1a376c7",
+        "original_generated_dimensions": [
+          1199,
+          1312
+        ],
+        "review": "候选参考图，非正式游戏资产；仓库为压缩预览",
+        "observed": [
+          "高而近矩形的下部楼身，正面四个小方窗",
+          "中层两个宽矩形窗洞及其几何装饰",
+          "上层两个纵向开口、栏板/栏杆及深出檐",
+          "檐下层叠木构外观、瓦顶与菱形/交叉纹带；下部残存动物形纹饰"
+        ],
+        "inferred": [
+          "真实建筑采用何种土、砖、木构组合未证；图中土色墙体、木柱、瓦色为推测",
+          "背面、内部交通、各构件尺度、结构承载、实际高度、完整彩绘题材与配色均未知",
+          "复原图新增动物卷纹、栏杆柱与墙体纹理为艺术推演；不当作原文物纹饰精确拓摹"
+        ]
+      },
+      "use": [
+        "东汉城镇远景",
+        "庄园或坞堡楼阁",
+        "营寨建筑参考",
+        "黄巾初战序幕和场景；后续关隘、市楼设计"
+      ],
+      "limits": "馆方定名为房屋模型，不确认是城门、官署、军事望楼或某一历史地点。不可凭此直接推出城墙构造、精确尺度或堡垒类型。",
+      "related": [
+        "VR-han-watchtower-oblique",
+        "VR-han-watchtower-front",
+        "VR-heling-ningcheng",
+        "VR-heling-headquarters"
+      ],
+      "document": "architecture/han-tower-62567.md"
+    },
+    {
+      "id": "PROP-HAN-61524",
+      "title": "汉代鎏金青铜虎符 · 材质复原",
+      "category": "prop",
+      "period": "汉代（206 BCE–220 CE）",
+      "status": "candidate_reconstruction",
+      "source": {
+        "institution": "The Metropolitan Museum of Art",
+        "object_id": 61524,
+        "accession": "18.43.7",
+        "title": "Tally in the shape of a tiger (Hu fu)",
+        "medium": "Gilt bronze",
+        "dimensions_cm": {
+          "length": 7.6,
+          "height": 2.5,
+          "width": 1.3
+        },
+        "credit": "Rogers Fund, 1918",
+        "page": "https://www.metmuseum.org/art/collection/search/61524",
+        "images": [
+          "https://collectionapi.metmuseum.org/api/collection/v1/iiif/61524/186451/main-image"
+        ],
+        "image_rights": "Public Domain / Met Open Access",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "findspot": "馆藏公开页面未注明",
+        "source_status": "原图已查看，原图文件未入库",
+        "evidence": "A：汉代实物；馆方介绍虎符两半用于核验调兵命令"
+      },
+      "reconstruction": {
+        "type": "E：本作 AI 辅助视觉推演，非博物馆官方复原",
+        "file": "images/han-tiger-tally-61524-reconstruction.webp",
+        "dimensions": [
+          480,
+          160
+        ],
+        "bytes": 2618,
+        "git_blob_sha": "091226827da7d46f9821f521eb22e513e0d19d9f",
+        "sha256": "5fb6605e72764273eb432158a1a019034b8afb21d78f6981ab099ac780e2a7fe",
+        "original_generated_dimensions": [
+          2172,
+          724
+        ],
+        "review": "候选侧视参考，非正式游戏资产；仓库为压缩预览",
+        "observed": [
+          "伏卧虎形、头部、前后肢、上卷尾",
+          "青铜基体及现存金色鎏金残留",
+          "侧面纹样磨蚀及历史尺度"
+        ],
+        "inferred": [
+          "较完整的金色表面及刻纹复原是推测",
+          "图中耳、面部和尾部细节经过艺术重建，不能当精密文物扫描",
+          "未复原背面拼合结构、配对另一半或铭文"
+        ]
+      },
+      "use": [
+        "军令与授权叙事",
+        "剧情插画中的小型手持信物",
+        "军营道具特写"
+      ],
+      "limits": "不是某名将专属虎符；不是普通奖杯、武器或大体积印章。尺寸依馆藏标尺；不把复原形体或铭文当史实。",
+      "related": [],
+      "document": "props/han-tiger-tally-61524.md"
+    }
+  ]
+}

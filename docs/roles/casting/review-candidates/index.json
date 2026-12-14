@@ -1,0 +1,434 @@
+{
+  "gamePixelsPerMetre": 86.5,
+  "turnaroundPixelsPerCm": 4,
+  "turnaroundFloorY": 905,
+  "scaleSource": "docs/chronicle.md",
+  "reviewOrder": [
+    [
+      "guan",
+      "zhang"
+    ],
+    [
+      "zhao",
+      "huang",
+      "ma",
+      "wei"
+    ]
+  ],
+  "characters": [
+    {
+      "id": "guan",
+      "name": "关羽",
+      "heightCm": 187,
+      "faceAboveFloor": 152,
+      "head": 19.76,
+      "skullY": 0.082,
+      "headwearY": 0.054,
+      "soleY": 0.932,
+      "sourceAtlas": "assets/guan.webp",
+      "files": {
+        "reference": {
+          "path": "guan/game-reference.jpg",
+          "sha256": "193e908dd6e7f9e1ea72e411c2fb36b25a6e1d4123f9e1f8b60258a50788ce69",
+          "size": [
+            1090,
+            660
+          ]
+        },
+        "turnaround": {
+          "path": "guan/turnaround.webp",
+          "sha256": "b71f7b9d01dfded22359b72ac693eeeb186fee00bc6764e6c41578873a0c5555",
+          "size": [
+            2070,
+            1000
+          ]
+        },
+        "cleanTurnaround": {
+          "path": "guan/turnaround-art.webp",
+          "sha256": "2525f4f98620f38abbabd9f3a500bb8c3e07f8a6b62a4e5a6e03cce063bc85db",
+          "size": [
+            1774,
+            887
+          ]
+        },
+        "head": {
+          "path": "guan/head.webp",
+          "sha256": "56df02420819615bb16c19b1fc009bcfb1d145c5bd665ea5260dbd1cc499fe1b",
+          "size": [
+            1254,
+            1254
+          ]
+        },
+        "expressions": {
+          "path": "guan/expressions.webp",
+          "sha256": "57876912ff834f34b6533391bf233fb73e37613f99d2c57adfe28a313cd3141e",
+          "size": [
+            2170,
+            725
+          ]
+        },
+        "equipment": {
+          "path": "guan/equipment.webp",
+          "sha256": "d8abb1092d8100c8615908b2928dd361f82d95bd39ca5cdf7343cdacfd692bb7",
+          "size": [
+            1536,
+            1024
+          ]
+        },
+        "mounted": {
+          "path": "guan/mounted.webp",
+          "sha256": "07d5db2cb9b67939a590ddd0ba0bf7d7796e00b24d60c5155eedcc5c45ee01a7",
+          "size": [
+            1612,
+            976
+          ]
+        }
+      }
+    },
+    {
+      "id": "zhang",
+      "name": "张飞",
+      "heightCm": 168,
+      "faceAboveFloor": 136,
+      "head": 19.38158708734042,
+      "skullY": 0.132,
+      "headwearY": 0.09,
+      "soleY": 0.919,
+      "sourceAtlas": "assets/zhang.webp",
+      "files": {
+        "reference": {
+          "path": "zhang/game-reference.jpg",
+          "sha256": "688abd1383e58badc4fc4f108fa25e3e31641cbc31e6c6a901e0e26de6a6ae0d",
+          "size": [
+            1090,
+            660
+          ]
+        },
+        "turnaround": {
+          "path": "zhang/turnaround.webp",
+          "sha256": "fb380d576f53bb3cdd9ce7ee02256c51417bd7cc00617cc0ed55188c44860c14",
+          "size": [
+            2070,
+            1000
+          ]
+        },
+        "cleanTurnaround": {
+          "path": "zhang/turnaround-art.webp",
+          "sha256": "554a05fa33add0a0c61d3f854791e46de1202e7e08541bdb2e11aec5fe73bf02",
+          "size": [
+            1774,
+            887
+          ]
+        },
+        "head": {
+          "path": "zhang/head.webp",
+          "sha256": "d21ea3899e18fca77e91a53840126f6edbedb40dd538f3b8d8446bb8f3194838",
+          "size": [
+            1254,
+            1254
+          ]
+        },
+        "expressions": {
+          "path": "zhang/expressions.webp",
+          "sha256": "aaf8e6cd2f8928d447c82d0c29aa17be47a6880b88c52be0cf2fc7920b5eb606",
+          "size": [
+            2172,
+            724
+          ]
+        },
+        "equipment": {
+          "path": "zhang/equipment.webp",
+          "sha256": "b9e84a1b2332f865ced8b83725b5d332cb7e30b6db648c06b3519b85baf48ae0",
+          "size": [
+            1569,
+            1002
+          ]
+        },
+        "mounted": {
+          "path": "zhang/mounted.webp",
+          "sha256": "ee4160f457e55cb273f28a3973bf5491b73014685e8c8de5359242d33a9c3210",
+          "size": [
+            1612,
+            976
+          ]
+        }
+      }
+    },
+    {
+      "id": "zhao",
+      "name": "赵云",
+      "heightCm": 180,
+      "faceAboveFloor": 146,
+      "head": 19.47,
+      "skullY": 0.084,
+      "headwearY": 0.04,
+      "soleY": 0.928,
+      "sourceAtlas": "assets/zhao.webp",
+      "files": {
+        "reference": {
+          "path": "zhao/game-reference.jpg",
+          "sha256": "9c84c16c4f8d7ceafae8fbae4a09b48edda2de877b0457b1058b408101b50110",
+          "size": [
+            1090,
+            660
+          ]
+        },
+        "turnaround": {
+          "path": "zhao/turnaround.webp",
+          "sha256": "1e4450cbddf852d8bfd0a59506c175f981072e0c140f3dad3cb64757f19c91c8",
+          "size": [
+            2070,
+            1000
+          ]
+        },
+        "cleanTurnaround": {
+          "path": "zhao/turnaround-art.webp",
+          "sha256": "6eb9b75d3dc97196e9bfd8967f475ae20946347e0290a8132a7b447b4adbf1c7",
+          "size": [
+            1774,
+            887
+          ]
+        },
+        "head": {
+          "path": "zhao/head.webp",
+          "sha256": "ef4537b9a9ba2844bf9bc53381bbacb44ea34de12144ade7b4474732e565eb8e",
+          "size": [
+            1254,
+            1254
+          ]
+        },
+        "expressions": {
+          "path": "zhao/expressions.webp",
+          "sha256": "d78e23008e3899d65148c4a849ee55af9ab139c7cdfc4bd96e02f947665a01cf",
+          "size": [
+            2172,
+            724
+          ]
+        },
+        "equipment": {
+          "path": "zhao/equipment.webp",
+          "sha256": "d053baece4e70681f33548ccb592c3db690b692c18847012a82aa78a4e04422e",
+          "size": [
+            1536,
+            1024
+          ]
+        },
+        "mounted": {
+          "path": "zhao/mounted.webp",
+          "sha256": "8f74df4461e1f2d3229e1abeb60c4a212819d352c96af74a0c99ae5b82e3d142",
+          "size": [
+            1612,
+            976
+          ]
+        }
+      }
+    },
+    {
+      "id": "huang",
+      "name": "黄忠",
+      "heightCm": 172,
+      "faceAboveFloor": 139,
+      "head": 19.86,
+      "skullY": 0.114,
+      "headwearY": 0.06,
+      "soleY": 0.925,
+      "sourceAtlas": "assets/huang.webp",
+      "files": {
+        "reference": {
+          "path": "huang/game-reference.jpg",
+          "sha256": "d22d4a404fac4a6727406174eb26976f75dbe17dfeebc38b9f29781b92d2199d",
+          "size": [
+            1090,
+            660
+          ]
+        },
+        "turnaround": {
+          "path": "huang/turnaround.webp",
+          "sha256": "b872a3050debfbe4f9184381a8ecac37347694048a7e345061423512f987860e",
+          "size": [
+            2070,
+            1000
+          ]
+        },
+        "cleanTurnaround": {
+          "path": "huang/turnaround-art.webp",
+          "sha256": "077e45b0956c20182f146930ec9634cf008e70dec5d73b2c37960c47dbe66b68",
+          "size": [
+            1774,
+            887
+          ]
+        },
+        "head": {
+          "path": "huang/head.webp",
+          "sha256": "a2de4a7c7047df2193fb80ae2cf05511eeef31bbc958246d0fed477eb5bc9c94",
+          "size": [
+            1254,
+            1254
+          ]
+        },
+        "expressions": {
+          "path": "huang/expressions.webp",
+          "sha256": "407c519cdcee6312fcd18cef6eeed3e1944d409a01e340bebd2d950ab9ce8e54",
+          "size": [
+            2172,
+            724
+          ]
+        },
+        "equipment": {
+          "path": "huang/equipment.webp",
+          "sha256": "778321f68d76556ab85a968c918c4f526e8495ac656332e0b553c803d748bfd4",
+          "size": [
+            1536,
+            1024
+          ]
+        },
+        "mounted": {
+          "path": "huang/mounted.webp",
+          "sha256": "4a2521b9875941a8a92eb19fb3821e6d69bd079ca60e74237a0b6c9b5e7bb073",
+          "size": [
+            1536,
+            1024
+          ]
+        }
+      }
+    },
+    {
+      "id": "ma",
+      "name": "马超",
+      "heightCm": 169,
+      "faceAboveFloor": 137,
+      "head": 18.9,
+      "skullY": 0.098,
+      "headwearY": 0.031,
+      "soleY": 0.954,
+      "sourceAtlas": "assets/ma.webp",
+      "files": {
+        "reference": {
+          "path": "ma/game-reference.jpg",
+          "sha256": "17a37d3e2ddec07b2f45ae0be7a981c9d0917fd0aa129e848c2a55104f63f964",
+          "size": [
+            1090,
+            660
+          ]
+        },
+        "turnaround": {
+          "path": "ma/turnaround.webp",
+          "sha256": "b0b482b4686e245e6709f53d3ae38732bfc68484d3d6bb109d81346cef84e73c",
+          "size": [
+            2070,
+            1000
+          ]
+        },
+        "cleanTurnaround": {
+          "path": "ma/turnaround-art.webp",
+          "sha256": "a18e612775be2196b79fe26327843c17b0cfd51e6058df3a7f3ef764a2f3d150",
+          "size": [
+            1774,
+            887
+          ]
+        },
+        "head": {
+          "path": "ma/head.webp",
+          "sha256": "99ab43ce073d24801239687356fe6ee674bce3ed27bc7b0cc6edb0cfcea947c6",
+          "size": [
+            1254,
+            1254
+          ]
+        },
+        "expressions": {
+          "path": "ma/expressions.webp",
+          "sha256": "f8d89274c4dfbbb9aed680441784b371fef2e147fd2d8c2910e4a212c60f985e",
+          "size": [
+            2172,
+            724
+          ]
+        },
+        "equipment": {
+          "path": "ma/equipment.webp",
+          "sha256": "ba6148469f98f33a609de6a7bfefd7165fb4bf9edf002269fbf90a46032b8bc0",
+          "size": [
+            1536,
+            1024
+          ]
+        },
+        "mounted": {
+          "path": "ma/mounted.webp",
+          "sha256": "ee07ddfdf732668b462a9f1577c98a9fe32f9510d02db52dd7dd96375a95028c",
+          "size": [
+            1612,
+            976
+          ]
+        }
+      }
+    },
+    {
+      "id": "wei",
+      "name": "魏延",
+      "heightCm": 167,
+      "faceAboveFloor": 135,
+      "head": 19.29,
+      "skullY": 0.091,
+      "headwearY": 0.051,
+      "soleY": 0.93,
+      "sourceAtlas": "assets/wei.webp",
+      "files": {
+        "reference": {
+          "path": "wei/game-reference.jpg",
+          "sha256": "3554b4b5502006684c690168c53f94d6b5934cc71f1ab832711108095163a894",
+          "size": [
+            1090,
+            660
+          ]
+        },
+        "turnaround": {
+          "path": "wei/turnaround.webp",
+          "sha256": "08b25dfa7d1128f3709c06e4a36b560cd695d9a68b2473670be62b528010d946",
+          "size": [
+            2070,
+            1000
+          ]
+        },
+        "cleanTurnaround": {
+          "path": "wei/turnaround-art.webp",
+          "sha256": "5debff7649c7f6f3bcede21948e4b30c816e9d04bae0447d187e15eac4627890",
+          "size": [
+            1774,
+            887
+          ]
+        },
+        "head": {
+          "path": "wei/head.webp",
+          "sha256": "a1e2b314d7a590b34575638a6637b2c886e94e4404fd27874dd5abbd59274a08",
+          "size": [
+            1254,
+            1254
+          ]
+        },
+        "expressions": {
+          "path": "wei/expressions.webp",
+          "sha256": "f76862d222d329208f7bf4df3d4a99a69c37d7b71eab13e7528e17ea42e49aea",
+          "size": [
+            2172,
+            724
+          ]
+        },
+        "equipment": {
+          "path": "wei/equipment.webp",
+          "sha256": "b3ef4a796c758c99e637e81ea3beeaa901b31f0f382008621030506fcf76591c",
+          "size": [
+            1536,
+            1024
+          ]
+        },
+        "mounted": {
+          "path": "wei/mounted.webp",
+          "sha256": "b9c2e6253c377d495f19d41315b1de8f478b29b17fd8040ad2e24858e902c98b",
+          "size": [
+            1612,
+            976
+          ]
+        }
+      }
+    }
+  ]
+}

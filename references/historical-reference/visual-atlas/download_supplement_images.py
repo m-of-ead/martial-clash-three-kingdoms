@@ -24,12 +24,15 @@ def image_ext(raw):
     raise ValueError("Not a supported raster image")
 
 def main():
-    data = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
+    data = json.loads((ROOT / "index.json").read_text(encoding="utf-8"))["supplement_2026_12_14"]
     OUT.mkdir(exist_ok=True)
     report = []
     for entry in data["entries"]:
         for index, item in enumerate(entry["images"], 1):
             if not item["download"]: continue
+            if item.get("canonical_photo_id"):
+                print(entry["id"], "canonical", item["canonical_photo_id"])
+                continue  # same photograph is managed by materialize.py
             row = {"id":entry["id"], "url":item["url"], "source":entry["source"],
                    "extra":entry["extra"], "rights":entry["rights"], "view":item["view"]}
             try:

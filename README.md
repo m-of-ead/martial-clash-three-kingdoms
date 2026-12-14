@@ -20,3 +20,8 @@ Node 20+ 执行 `node --test tests/*.test.js`。Python 3 运行 `python3 tools/b
 ## 研究与原创资产
 
 保留了原街机人物核对表、实玩证据、汉代参考和独立美术记录。新战役沿用自制战场与原创人物，采用独立编队、剧情和数值。正式发行仍待真机、玩家与独立知识产权审查。代码与文档采用 MIT，项目自制美术和合成音频的声明见 ASSETS.txt。[原街机人物对照](docs/roles/original-cast.md) · [实玩研究](docs/research/README.md) · [美术来源](art/prompts.json) · [资产声明](ASSETS.txt)
+
+
+## 统一参考资料库
+
+[历史视觉、文物原图、角色 Casting、场景道具、服装甲胄及历史地图](references/README.md)。资料统一以 main 分支为入口，与游戏运行资源分离。

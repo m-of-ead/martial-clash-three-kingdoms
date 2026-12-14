@@ -1,0 +1,773 @@
+{
+  "schema": "character-casting-bible-v1",
+  "updated": "2026-12-07",
+  "scope": "six playable core warriors",
+  "status": "six self-contained visual reference boards and real image master snapshots; independent orthographic turnarounds not yet available",
+  "source_main_commit": "2fa75eaf7b845d80364f46c6e0afb811c13091be",
+  "master_snapshot_base": "b0c95e145b5783ed31b37a0f8de22d475e4069cb",
+  "master_files": [
+    {
+      "path": "masters/portraits/face-atlas-0.webp",
+      "source": "art/select-bust-0.webp",
+      "git_blob_sha": "827dcb76e919d8de6491874171b1f024b7073090",
+      "bytes": 754840,
+      "role": "canonical face atlas, upper row calm/lower row rally: Guan, Zhang, Zhao"
+    },
+    {
+      "path": "masters/portraits/face-atlas-1.webp",
+      "source": "art/select-bust-1.webp",
+      "git_blob_sha": "910f953483c67fd94ce9f490b37a326fde7c0d1c",
+      "bytes": 790052,
+      "role": "canonical face atlas, upper row calm/lower row rally: Huang, Ma, Wei"
+    },
+    {
+      "path": "masters/portraits/runtime-expressions.webp",
+      "source": "assets/select-expressions.webp",
+      "git_blob_sha": "d64579487b043cdcd0a3dfc9984d552988f0f727",
+      "bytes": 361378,
+      "role": "actual runtime expressions; column order Guan, Zhao, Zhang, Huang, Wei, Ma"
+    },
+    {
+      "path": "masters/lineup.jpg",
+      "source": "docs/qa/lineup.jpg",
+      "git_blob_sha": "1dfb158ff4c3ab378acd51386ae258628f481405",
+      "bytes": 109426,
+      "role": "existing six-player same-scale game view"
+    },
+    {
+      "path": "masters/ensemble.jpg",
+      "source": "docs/qa/six-generals.jpg",
+      "git_blob_sha": "6292b1c3937d94848ee16a8cff4e666c70129b68",
+      "bytes": 261331,
+      "role": "existing campaign ensemble reference, not orthographic"
+    },
+    {
+      "path": "masters/mounted-lineup.jpg",
+      "source": "docs/qa/saddles-heroes.jpg",
+      "git_blob_sha": "f9af4f314c6f6ab9c6ff1f7f9246b375f23bc542",
+      "bytes": 340178,
+      "role": "existing mounted action reference, not a body turnaround"
+    },
+    {
+      "path": "masters/equipment-states.jpg",
+      "source": "docs/qa/equipment-states.jpg",
+      "git_blob_sha": "592b82f9e51cb07c6c0f3c606110ffac461b15eb",
+      "bytes": 567945,
+      "role": "existing equipped, disarmed, mounted state comparison"
+    },
+    {
+      "path": "masters/weapon-scale.jpg",
+      "source": "docs/qa/polearm-scale.jpg",
+      "git_blob_sha": "d33b26a91224f46d1ccafe89230c4d418c0ccc77",
+      "bytes": 92096,
+      "role": "existing weapon scale check"
+    },
+    {
+      "path": "masters/armaments.webp",
+      "source": "assets/armaments.webp",
+      "git_blob_sha": "e666330b6e50f3c856d5348005c7287970976775",
+      "bytes": 38396,
+      "role": "runtime weapons atlas, visual reference only"
+    },
+    {
+      "path": "masters/horse.webp",
+      "source": "assets/horse.webp",
+      "git_blob_sha": "84c92059fdf121e9fa4f6ebe9041bca0b968609c",
+      "bytes": 312316,
+      "role": "current shared game horse atlas, not unique historical mounts"
+    },
+    {
+      "path": "masters/rear-strikes.webp",
+      "source": "art/hero-rear-strikes.webp",
+      "git_blob_sha": "e032a9dbe72175a29c831fc7e2b6b550aae021f2",
+      "bytes": 537996,
+      "role": "action references for Zhao, Wei, Huang, seated turn; not rear view of neutral standing anatomy"
+    },
+    {
+      "path": "masters/guan/standing.webp",
+      "source": "assets/guan-stand.webp",
+      "git_blob_sha": "2a58b67964acc58e50cd53ecf6c04aa2fc2e9283",
+      "bytes": 30332,
+      "role": "actual packaged right-facing stance, not strict orthographic"
+    },
+    {
+      "path": "masters/guan/combat-poses.jpg",
+      "source": "docs/roles/guan.jpg",
+      "git_blob_sha": "1cfea03f6d2e1981b3ace5f2f3c6df82bf521105",
+      "bytes": 80488,
+      "role": "actual current game action contact sheet, not neutral turnaround"
+    },
+    {
+      "path": "masters/guan/art-lineage.webp",
+      "source": "art/guan-tall.webp",
+      "git_blob_sha": "440fef4c6d513b2e7c423ef544767cf85a84cd24",
+      "bytes": 529028,
+      "role": "existing high-resolution source art/pose atlas, supplement; verify against runtime before use"
+    },
+    {
+      "path": "masters/guan/mounted-poses.jpg",
+      "source": "docs/roles/rider.jpg",
+      "git_blob_sha": "3547e9e26664485c90283f65f5e5fbca9fa7c6dd",
+      "bytes": 77712,
+      "role": "existing mounted review poses; game shares horse"
+    },
+    {
+      "path": "masters/zhang/standing.webp",
+      "source": "assets/zhang-stand.webp",
+      "git_blob_sha": "efe5d02f4136866dbb3e426d72cc4ddbd41ae3ca",
+      "bytes": 28470,
+      "role": "actual packaged right-facing stance, not strict orthographic"
+    },
+    {
+      "path": "masters/zhang/combat-poses.jpg",
+      "source": "docs/roles/zhang.jpg",
+      "git_blob_sha": "42e7c1daa0d5970d7de8ee007a41a02db6978028",
+      "bytes": 73401,
+      "role": "actual current game action contact sheet, not neutral turnaround"
+    },
+    {
+      "path": "masters/zhang/art-lineage.webp",
+      "source": "art/zhang-standing-body.webp",
+      "git_blob_sha": "9c5bbd3cc5c984ada146114cc4f78055fa29e116",
+      "bytes": 830330,
+      "role": "existing high-resolution source art/pose atlas, supplement; verify against runtime before use"
+    },
+    {
+      "path": "masters/zhang/mounted-poses.jpg",
+      "source": "docs/roles/zhang-seat.jpg",
+      "git_blob_sha": "1eb4a86fbbc41932cf83754bc6bff4dfc768f8d2",
+      "bytes": 73656,
+      "role": "existing mounted review poses; game shares horse"
+    },
+    {
+      "path": "masters/zhao/standing.webp",
+      "source": "assets/zhao-stand.webp",
+      "git_blob_sha": "d706ef2916aacec050ea1ca7d96d556dc64d10e0",
+      "bytes": 27198,
+      "role": "actual packaged right-facing stance, not strict orthographic"
+    },
+    {
+      "path": "masters/zhao/combat-poses.jpg",
+      "source": "docs/roles/zhao.jpg",
+      "git_blob_sha": "bb62269f7fbec8ebb84dc9eed09d90be3a6e1547",
+      "bytes": 70211,
+      "role": "actual current game action contact sheet, not neutral turnaround"
+    },
+    {
+      "path": "masters/zhao/art-lineage.webp",
+      "source": "art/zhao-lance-body.webp",
+      "git_blob_sha": "92df5ca0eacb7790b30afd138c5bf57df25f2118",
+      "bytes": 546700,
+      "role": "existing high-resolution source art/pose atlas, supplement; verify against runtime before use"
+    },
+    {
+      "path": "masters/zhao/mounted-poses.jpg",
+      "source": "docs/roles/zhao-seat.jpg",
+      "git_blob_sha": "c27249f9937d0da6c3ca098d5348016ee1a1f3b6",
+      "bytes": 75104,
+      "role": "existing mounted review poses; game shares horse"
+    },
+    {
+      "path": "masters/huang/standing.webp",
+      "source": "assets/huang-stand.webp",
+      "git_blob_sha": "3d0d2be2670033c814f27d7ae34347b8d8be401c",
+      "bytes": 21582,
+      "role": "actual packaged right-facing stance, not strict orthographic"
+    },
+    {
+      "path": "masters/huang/combat-poses.jpg",
+      "source": "docs/roles/huang.jpg",
+      "git_blob_sha": "00c9c4891392745251adc50ec2f41f3cb283eae5",
+      "bytes": 58275,
+      "role": "actual current game action contact sheet, not neutral turnaround"
+    },
+    {
+      "path": "masters/huang/art-lineage.webp",
+      "source": "art/huang-final-body.webp",
+      "git_blob_sha": "ca47dfcf208df6a22dd17a9ecdf2be4cb3c0fbe6",
+      "bytes": 483128,
+      "role": "existing high-resolution source art/pose atlas, supplement; verify against runtime before use"
+    },
+    {
+      "path": "masters/huang/mounted-poses.jpg",
+      "source": "docs/roles/huang-seat.jpg",
+      "git_blob_sha": "a5063a19fa5c23a39855723c0a9c11b247754789",
+      "bytes": 69717,
+      "role": "existing mounted review poses; game shares horse"
+    },
+    {
+      "path": "masters/ma/standing.webp",
+      "source": "assets/ma-stand.webp",
+      "git_blob_sha": "1074c8bb251ba5218eab90172858b2a0c35b37d3",
+      "bytes": 22262,
+      "role": "actual packaged right-facing stance, not strict orthographic"
+    },
+    {
+      "path": "masters/ma/combat-poses.jpg",
+      "source": "docs/roles/ma.jpg",
+      "git_blob_sha": "1b51a52fe524ff6ef3be5c9a6eef06e33e9cf79b",
+      "bytes": 60419,
+      "role": "actual current game action contact sheet, not neutral turnaround"
+    },
+    {
+      "path": "masters/ma/art-lineage.webp",
+      "source": "art/ma-chronicle.webp",
+      "git_blob_sha": "43b21c16e5864ce9795905473df1b24dc16c40b1",
+      "bytes": 646540,
+      "role": "existing high-resolution source art/pose atlas, supplement; verify against runtime before use"
+    },
+    {
+      "path": "masters/ma/mounted-poses.jpg",
+      "source": "docs/roles/ma-seat.jpg",
+      "git_blob_sha": "44f12963926e54c3439b8757bdbf9ddb400d7ae2",
+      "bytes": 72421,
+      "role": "existing mounted review poses; game shares horse"
+    },
+    {
+      "path": "masters/wei/standing.webp",
+      "source": "assets/wei-stand.webp",
+      "git_blob_sha": "e215e82696f90d97596482a841c1272b64752f77",
+      "bytes": 19430,
+      "role": "actual packaged right-facing stance, not strict orthographic"
+    },
+    {
+      "path": "masters/wei/combat-poses.jpg",
+      "source": "docs/roles/wei.jpg",
+      "git_blob_sha": "55386ce74a0ed0501d1ba7047b735d66dbf21d40",
+      "bytes": 58878,
+      "role": "actual current game action contact sheet, not neutral turnaround"
+    },
+    {
+      "path": "masters/wei/art-lineage.webp",
+      "source": "art/wei-body.webp",
+      "git_blob_sha": "0463dcd8ce139cacce73e0ab63dbe94211ee4818",
+      "bytes": 1012074,
+      "role": "existing high-resolution source art/pose atlas, supplement; verify against runtime before use"
+    },
+    {
+      "path": "masters/wei/mounted-poses.jpg",
+      "source": "docs/roles/wei-seat.jpg",
+      "git_blob_sha": "ac99169f5cddc9b1cad176066a99d888250f9650",
+      "bytes": 69316,
+      "role": "existing mounted review poses; game shares horse"
+    }
+  ],
+  "characters": [
+    {
+      "id": "CAST-GUAN",
+      "character_id": "CHR-guan-yu",
+      "name": "关羽",
+      "en": "Guan Yu",
+      "revision": "identity-baseline-v1",
+      "approval": "runtime-reference baseline; new turnaround and costume reconciliation not separately approved",
+      "source_commit": "2fa75eaf7b845d80364f46c6e0afb811c13091be",
+      "reference_commit": "b0c95e145b5783ed31b37a0f8de22d475e4069cb",
+      "source_priority": {
+        "face": "masters/portraits/face-atlas-0.webp",
+        "face_calm_crop": [
+          0,
+          0,
+          512,
+          512
+        ],
+        "face_rally_crop": [
+          0,
+          512,
+          512,
+          512
+        ],
+        "body": "masters/guan/standing.webp",
+        "action": "masters/guan/combat-poses.jpg",
+        "mounted": "masters/guan/mounted-poses.jpg",
+        "source_art": "masters/guan/art-lineage.webp",
+        "face_atlas_dimensions": [
+          1536,
+          1024
+        ],
+        "body_dimensions": [
+          510,
+          405
+        ]
+      },
+      "sheet": {
+        "path": "sheets/guan-identity-reference.svg",
+        "git_blob_sha": "cd7b1cf2bcdfb30713f3a258fed7287a386f2c62",
+        "contains": [
+          "actual full-body right-facing stance",
+          "actual high-resolution calm bust crop",
+          "actual high-resolution rally bust crop"
+        ],
+        "status": "existing identity reference, not a completed orthographic turnaround"
+      },
+      "scale_game_units": {
+        "face_center_above_ground_px": 152,
+        "waist_px": 91.3,
+        "head_height_px": 19.8,
+        "weapon_length_game_m": 2.82,
+        "weapon_span_px": 244,
+        "source": "docs/roles/census.md; docs/chronicle.md; game measurements, not historical height",
+        "weapon_span_note": null
+      },
+      "weapon": "青龙偃月刀",
+      "identity_anchors": [
+        "绿巾束发及金色额饰",
+        "长直黑髯垂胸、浓眉、细长眼与坚毅面部",
+        "高腰长腿、六将中面部离地最高",
+        "绿色袍衣、金色分层肩甲、红腰带与衣摆、金棕护胫"
+      ],
+      "consistency_issue": "头像与立姿的肩甲细节可有简化；禁止改变髯长、头巾、体格或刀头。",
+      "views": {
+        "body_existing_right_facing": "present (angled/action stance)",
+        "body_front_orthographic": "missing",
+        "body_back_orthographic": "missing",
+        "body_character_left_orthographic": "missing",
+        "body_character_right_orthographic": "missing",
+        "head_calm_angled": "present",
+        "head_rally_same_angle": "present",
+        "head_front_orthographic": "missing",
+        "head_back_orthographic": "missing",
+        "head_left_orthographic": "missing",
+        "head_right_orthographic": "missing",
+        "head_three_quarter_opposite": "missing",
+        "unarmored_costume_layers": "not verified",
+        "weapon_and_mount_reference": "existing comparison images; no new asset"
+      },
+      "next_required": [
+        "neutral full body front, back, character-left, character-right, optional 3/4",
+        "neutral head front, back, character-left, character-right, both 3/4",
+        "clothing/armor layers and asymmetry notes",
+        "approved master review before cross-scene generation"
+      ]
+    },
+    {
+      "id": "CAST-ZHANG",
+      "character_id": "CHR-zhang-fei",
+      "name": "张飞",
+      "en": "Zhang Fei",
+      "revision": "identity-baseline-v1",
+      "approval": "runtime-reference baseline; new turnaround and costume reconciliation not separately approved",
+      "source_commit": "2fa75eaf7b845d80364f46c6e0afb811c13091be",
+      "reference_commit": "b0c95e145b5783ed31b37a0f8de22d475e4069cb",
+      "source_priority": {
+        "face": "masters/portraits/face-atlas-0.webp",
+        "face_calm_crop": [
+          512,
+          0,
+          512,
+          512
+        ],
+        "face_rally_crop": [
+          512,
+          512,
+          512,
+          512
+        ],
+        "body": "masters/zhang/standing.webp",
+        "action": "masters/zhang/combat-poses.jpg",
+        "mounted": "masters/zhang/mounted-poses.jpg",
+        "source_art": "masters/zhang/art-lineage.webp",
+        "face_atlas_dimensions": [
+          1536,
+          1024
+        ],
+        "body_dimensions": [
+          510,
+          405
+        ]
+      },
+      "sheet": {
+        "path": "sheets/zhang-identity-reference.svg",
+        "git_blob_sha": "a7a1e56c166d44331bee4d8d6465768cc104ec84",
+        "contains": [
+          "actual full-body right-facing stance",
+          "actual high-resolution calm bust crop",
+          "actual high-resolution rally bust crop"
+        ],
+        "status": "existing identity reference, not a completed orthographic turnaround"
+      },
+      "scale_game_units": {
+        "face_center_above_ground_px": 136,
+        "waist_px": 81.2,
+        "head_height_px": 19.4,
+        "weapon_length_game_m": 3.01,
+        "weapon_span_px": 260,
+        "source": "docs/roles/census.md; docs/chronicle.md; game measurements, not historical height",
+        "weapon_span_note": null
+      },
+      "weapon": "丈八蛇矛",
+      "identity_anchors": [
+        "黑发高髻、红额巾",
+        "圆眼浓眉、宽厚脸型、浓密卷曲黑髯",
+        "宽肩厚臂、重心较低，不缩短四肢",
+        "暗色编缀甲、金棕缘饰、红披及腰束、深色裤与护胫"
+      ],
+      "consistency_issue": "近正面头像并非严格正交；红披系结和肩甲层次按立姿建立真正背面。",
+      "views": {
+        "body_existing_right_facing": "present (angled/action stance)",
+        "body_front_orthographic": "missing",
+        "body_back_orthographic": "missing",
+        "body_character_left_orthographic": "missing",
+        "body_character_right_orthographic": "missing",
+        "head_calm_angled": "present",
+        "head_rally_same_angle": "present",
+        "head_front_orthographic": "missing",
+        "head_back_orthographic": "missing",
+        "head_left_orthographic": "missing",
+        "head_right_orthographic": "missing",
+        "head_three_quarter_opposite": "missing",
+        "unarmored_costume_layers": "not verified",
+        "weapon_and_mount_reference": "existing comparison images; no new asset"
+      },
+      "next_required": [
+        "neutral full body front, back, character-left, character-right, optional 3/4",
+        "neutral head front, back, character-left, character-right, both 3/4",
+        "clothing/armor layers and asymmetry notes",
+        "approved master review before cross-scene generation"
+      ]
+    },
+    {
+      "id": "CAST-ZHAO",
+      "character_id": "CHR-zhao-yun",
+      "name": "赵云",
+      "en": "Zhao Yun",
+      "revision": "identity-baseline-v1",
+      "approval": "runtime-reference baseline; new turnaround and costume reconciliation not separately approved",
+      "source_commit": "2fa75eaf7b845d80364f46c6e0afb811c13091be",
+      "reference_commit": "b0c95e145b5783ed31b37a0f8de22d475e4069cb",
+      "source_priority": {
+        "face": "masters/portraits/face-atlas-0.webp",
+        "face_calm_crop": [
+          1024,
+          0,
+          512,
+          512
+        ],
+        "face_rally_crop": [
+          1024,
+          512,
+          512,
+          512
+        ],
+        "body": "masters/zhao/standing.webp",
+        "action": "masters/zhao/combat-poses.jpg",
+        "mounted": "masters/zhao/mounted-poses.jpg",
+        "source_art": "masters/zhao/art-lineage.webp",
+        "face_atlas_dimensions": [
+          1536,
+          1024
+        ],
+        "body_dimensions": [
+          510,
+          405
+        ]
+      },
+      "sheet": {
+        "path": "sheets/zhao-identity-reference.svg",
+        "git_blob_sha": "25ce66890515e7596102ae4a7c44d2e00bf63ab5",
+        "contains": [
+          "actual full-body right-facing stance",
+          "actual high-resolution calm bust crop",
+          "actual high-resolution rally bust crop"
+        ],
+        "status": "existing identity reference, not a completed orthographic turnaround"
+      },
+      "scale_game_units": {
+        "face_center_above_ground_px": 146,
+        "waist_px": 93.3,
+        "head_height_px": 19.5,
+        "weapon_length_game_m": 2.36,
+        "weapon_span_px": 204,
+        "source": "docs/roles/census.md; docs/chronicle.md; game measurements, not historical height",
+        "weapon_span_note": null
+      },
+      "weapon": "龙胆长枪",
+      "identity_anchors": [
+        "年轻成年男性，清晰下颌、无须",
+        "深色高马尾、银色发束，固定额前散发轮廓",
+        "修长灵活、肩相对窄；不能幼化或换成白发",
+        "白巾与浅色披衣、银灰甲与蓝色内衣、短甲裙、浅裤"
+      ],
+      "consistency_issue": "长枪与马超同游戏全长但形制、缨色及服装不同；配剑/失械为已知状态，不自动替换主造型。",
+      "views": {
+        "body_existing_right_facing": "present (angled/action stance)",
+        "body_front_orthographic": "missing",
+        "body_back_orthographic": "missing",
+        "body_character_left_orthographic": "missing",
+        "body_character_right_orthographic": "missing",
+        "head_calm_angled": "present",
+        "head_rally_same_angle": "present",
+        "head_front_orthographic": "missing",
+        "head_back_orthographic": "missing",
+        "head_left_orthographic": "missing",
+        "head_right_orthographic": "missing",
+        "head_three_quarter_opposite": "missing",
+        "unarmored_costume_layers": "not verified",
+        "weapon_and_mount_reference": "existing comparison images; no new asset"
+      },
+      "next_required": [
+        "neutral full body front, back, character-left, character-right, optional 3/4",
+        "neutral head front, back, character-left, character-right, both 3/4",
+        "clothing/armor layers and asymmetry notes",
+        "approved master review before cross-scene generation"
+      ]
+    },
+    {
+      "id": "CAST-HUANG",
+      "character_id": "CHR-huang-zhong",
+      "name": "黄忠",
+      "en": "Huang Zhong",
+      "revision": "identity-baseline-v1",
+      "approval": "runtime-reference baseline; new turnaround and costume reconciliation not separately approved",
+      "source_commit": "2fa75eaf7b845d80364f46c6e0afb811c13091be",
+      "reference_commit": "b0c95e145b5783ed31b37a0f8de22d475e4069cb",
+      "source_priority": {
+        "face": "masters/portraits/face-atlas-1.webp",
+        "face_calm_crop": [
+          0,
+          0,
+          512,
+          512
+        ],
+        "face_rally_crop": [
+          0,
+          512,
+          512,
+          512
+        ],
+        "body": "masters/huang/standing.webp",
+        "action": "masters/huang/combat-poses.jpg",
+        "mounted": "masters/huang/mounted-poses.jpg",
+        "source_art": "masters/huang/art-lineage.webp",
+        "face_atlas_dimensions": [
+          1536,
+          1024
+        ],
+        "body_dimensions": [
+          510,
+          405
+        ]
+      },
+      "sheet": {
+        "path": "sheets/huang-identity-reference.svg",
+        "git_blob_sha": "761a9bc27d91e7a5395219e060cd8affbb5297ed",
+        "contains": [
+          "actual full-body right-facing stance",
+          "actual high-resolution calm bust crop",
+          "actual high-resolution rally bust crop"
+        ],
+        "status": "existing identity reference, not a completed orthographic turnaround"
+      },
+      "scale_game_units": {
+        "face_center_above_ground_px": 139,
+        "waist_px": 83.8,
+        "head_height_px": 19.9,
+        "weapon_length_game_m": 1.53,
+        "weapon_span_px": 132,
+        "source": "docs/roles/census.md; docs/chronicle.md; game measurements, not historical height",
+        "weapon_span_note": "132px is approximate design length based on 1.53m×86.5; existing census reports 141px projected span for the standing pose. Do not change either measurement automatically."
+      },
+      "weapon": "铁胎弓",
+      "identity_anchors": [
+        "银白发髻、黄赭色束巾",
+        "白眉长白须、深刻皱纹、强健老将",
+        "肩背展开、紧凑而结实，不因老年弱化体格",
+        "灰铁甲、赭色袖、棕腰束、浅裤及箭囊"
+      ],
+      "consistency_issue": "高分辨率头像赭色披衣和绿青袖与现行立姿简化有差异。脸部以头像为锚，衣甲以实际立姿为锚；真四视图先统一肩部、披衣和袖色，不能任选其一改所有场景。",
+      "views": {
+        "body_existing_right_facing": "present (angled/action stance)",
+        "body_front_orthographic": "missing",
+        "body_back_orthographic": "missing",
+        "body_character_left_orthographic": "missing",
+        "body_character_right_orthographic": "missing",
+        "head_calm_angled": "present",
+        "head_rally_same_angle": "present",
+        "head_front_orthographic": "missing",
+        "head_back_orthographic": "missing",
+        "head_left_orthographic": "missing",
+        "head_right_orthographic": "missing",
+        "head_three_quarter_opposite": "missing",
+        "unarmored_costume_layers": "not verified",
+        "weapon_and_mount_reference": "existing comparison images; no new asset"
+      },
+      "next_required": [
+        "neutral full body front, back, character-left, character-right, optional 3/4",
+        "neutral head front, back, character-left, character-right, both 3/4",
+        "clothing/armor layers and asymmetry notes",
+        "approved master review before cross-scene generation"
+      ]
+    },
+    {
+      "id": "CAST-MA",
+      "character_id": "CHR-ma-chao",
+      "name": "马超",
+      "en": "Ma Chao",
+      "revision": "identity-baseline-v1",
+      "approval": "runtime-reference baseline; new turnaround and costume reconciliation not separately approved",
+      "source_commit": "2fa75eaf7b845d80364f46c6e0afb811c13091be",
+      "reference_commit": "b0c95e145b5783ed31b37a0f8de22d475e4069cb",
+      "source_priority": {
+        "face": "masters/portraits/face-atlas-1.webp",
+        "face_calm_crop": [
+          512,
+          0,
+          512,
+          512
+        ],
+        "face_rally_crop": [
+          512,
+          512,
+          512,
+          512
+        ],
+        "body": "masters/ma/standing.webp",
+        "action": "masters/ma/combat-poses.jpg",
+        "mounted": "masters/ma/mounted-poses.jpg",
+        "source_art": "masters/ma/art-lineage.webp",
+        "face_atlas_dimensions": [
+          1536,
+          1024
+        ],
+        "body_dimensions": [
+          510,
+          405
+        ]
+      },
+      "sheet": {
+        "path": "sheets/ma-identity-reference.svg",
+        "git_blob_sha": "d8fc5c72c8736d212d00ec325744d627c085bec6",
+        "contains": [
+          "actual full-body right-facing stance",
+          "actual high-resolution calm bust crop",
+          "actual high-resolution rally bust crop"
+        ],
+        "status": "existing identity reference, not a completed orthographic turnaround"
+      },
+      "scale_game_units": {
+        "face_center_above_ground_px": 137,
+        "waist_px": 79.4,
+        "head_height_px": 18.9,
+        "weapon_length_game_m": 2.36,
+        "weapon_span_px": 204,
+        "source": "docs/roles/census.md; docs/chronicle.md; game measurements, not historical height",
+        "weapon_span_note": null
+      },
+      "weapon": "西凉骑枪",
+      "identity_anchors": [
+        "青绿色盔缨、铜色有护颊头盔",
+        "英武成年面部、短髭与短颏须",
+        "骑兵紧凑轮廓；区别于赵云的修长白巾",
+        "白色有深色斑纹的毛披、赭红围巾、青绿衣袖、铜棕甲与浅色裤"
+      ],
+      "consistency_issue": "毛披不能改成赵云白布；头盔和盔缨不能在不同镜头消失。",
+      "views": {
+        "body_existing_right_facing": "present (angled/action stance)",
+        "body_front_orthographic": "missing",
+        "body_back_orthographic": "missing",
+        "body_character_left_orthographic": "missing",
+        "body_character_right_orthographic": "missing",
+        "head_calm_angled": "present",
+        "head_rally_same_angle": "present",
+        "head_front_orthographic": "missing",
+        "head_back_orthographic": "missing",
+        "head_left_orthographic": "missing",
+        "head_right_orthographic": "missing",
+        "head_three_quarter_opposite": "missing",
+        "unarmored_costume_layers": "not verified",
+        "weapon_and_mount_reference": "existing comparison images; no new asset"
+      },
+      "next_required": [
+        "neutral full body front, back, character-left, character-right, optional 3/4",
+        "neutral head front, back, character-left, character-right, both 3/4",
+        "clothing/armor layers and asymmetry notes",
+        "approved master review before cross-scene generation"
+      ]
+    },
+    {
+      "id": "CAST-WEI",
+      "character_id": "CHR-wei-yan",
+      "name": "魏延",
+      "en": "Wei Yan",
+      "revision": "identity-baseline-v1",
+      "approval": "runtime-reference baseline; new turnaround and costume reconciliation not separately approved",
+      "source_commit": "2fa75eaf7b845d80364f46c6e0afb811c13091be",
+      "reference_commit": "b0c95e145b5783ed31b37a0f8de22d475e4069cb",
+      "source_priority": {
+        "face": "masters/portraits/face-atlas-1.webp",
+        "face_calm_crop": [
+          1024,
+          0,
+          512,
+          512
+        ],
+        "face_rally_crop": [
+          1024,
+          512,
+          512,
+          512
+        ],
+        "body": "masters/wei/standing.webp",
+        "action": "masters/wei/combat-poses.jpg",
+        "mounted": "masters/wei/mounted-poses.jpg",
+        "source_art": "masters/wei/art-lineage.webp",
+        "face_atlas_dimensions": [
+          1536,
+          1024
+        ],
+        "body_dimensions": [
+          510,
+          405
+        ]
+      },
+      "sheet": {
+        "path": "sheets/wei-identity-reference.svg",
+        "git_blob_sha": "cfaeda8843e52098338d3f91aec95cd0ac029911",
+        "contains": [
+          "actual full-body right-facing stance",
+          "actual high-resolution calm bust crop",
+          "actual high-resolution rally bust crop"
+        ],
+        "status": "existing identity reference, not a completed orthographic turnaround"
+      },
+      "scale_game_units": {
+        "face_center_above_ground_px": 135,
+        "waist_px": 76.5,
+        "head_height_px": 19.3,
+        "weapon_length_game_m": 0.9,
+        "weapon_span_px": 78,
+        "source": "docs/roles/census.md; docs/chronicle.md; game measurements, not historical height",
+        "weapon_span_note": null
+      },
+      "weapon": "环首长刀",
+      "identity_anchors": [
+        "蓝色头巾、深发高髻",
+        "窄髭、短颏须、头像可见颊部伤纹",
+        "低重心、紧凑体格、偏肩护具",
+        "暗青铁甲、锈红斜束与腰束、赭色下摆、深裤"
+      ],
+      "consistency_issue": "头像出现红披及扣饰、立姿以红斜束与腰束为主；伤纹真实左右归属尚未确认。锁定现行身体结构，背面和左右非对称关系必须单独评审。",
+      "views": {
+        "body_existing_right_facing": "present (angled/action stance)",
+        "body_front_orthographic": "missing",
+        "body_back_orthographic": "missing",
+        "body_character_left_orthographic": "missing",
+        "body_character_right_orthographic": "missing",
+        "head_calm_angled": "present",
+        "head_rally_same_angle": "present",
+        "head_front_orthographic": "missing",
+        "head_back_orthographic": "missing",
+        "head_left_orthographic": "missing",
+        "head_right_orthographic": "missing",
+        "head_three_quarter_opposite": "missing",
+        "unarmored_costume_layers": "not verified",
+        "weapon_and_mount_reference": "existing comparison images; no new asset"
+      },
+      "next_required": [
+        "neutral full body front, back, character-left, character-right, optional 3/4",
+        "neutral head front, back, character-left, character-right, both 3/4",
+        "clothing/armor layers and asymmetry notes",
+        "approved master review before cross-scene generation"
+      ]
+    }
+  ]
+}

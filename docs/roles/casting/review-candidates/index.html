@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>六将角色母版 · 斗武：三国</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#1c1a17;color:#f3e7d2;font-family:system-ui,sans-serif}main{max-width:1400px;margin:auto;padding:clamp(15px,3vw,44px)}header{border-bottom:1px solid #756447;display:flex;align-items:baseline;gap:20px;margin-bottom:18px}h1{font:600 clamp(23px,4vw,43px) "Songti SC",serif;margin:0 0 .35em}header span{font:15px serif;color:#d5bc8e}nav{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}button,a{font:inherit}button{border:1px solid #79705f;background:transparent;color:inherit;padding:7px 13px;cursor:pointer}button[aria-pressed=true]{color:#fff6db;border-color:#f0bf67;background:#653c27}button:focus-visible,a:focus-visible{outline:3px solid #efbe68;outline-offset:2px}#views button{font-size:14px}figure{margin:17px 0;width:100%}figure img{width:100%;max-height:80vh;object-fit:contain;background:#27231d;display:block}figcaption{margin-top:10px;display:flex;gap:15px;justify-content:space-between;color:#e2d0af}a{color:#f5c980}footer{margin-top:24px;padding-top:15px;border-top:1px solid #60513e;display:flex;gap:20px;flex-wrap:wrap}p{color:#e7c59c}
+</style>
+<main><header><h1>六将角色母版</h1><span>斗武：三国</span></header>
+<nav id="heroes" aria-label="角色"></nav><nav id="views" aria-label="设定图"></nav><p id="error" role="status"></p>
+<figure><img id="plate" alt=""><figcaption><span id="caption"></span><a id="original" target="_blank" rel="noopener">查看原图</a></figcaption></figure>
+<footer><a href="standing.jpg">六将同尺对照</a><a href="runtime-comparison.jpg">游戏待机与迈步</a></footer></main>
+<script>
+(async()=>{
+ const items=[['turnaround','五视图与身高尺'],['head','高清头像'],['expressions','表情'],['equipment','衣甲与兵器'],['mounted','骑乘'],['reference','游戏原画']];
+ const get=id=>document.getElementById(id);
+ try{
+  const response=await fetch('index.json');if(!response.ok)throw Error();
+  const {characters}=await response.json(),params=new URLSearchParams(location.search);
+  let hero=characters.find(r=>r.id===params.get('hero'))||characters[0];
+  let view=items.some(i=>i[0]===params.get('view'))?params.get('view'):'turnaround';
+  function buttons(id, entries, choose){
+   entries.forEach(([key,name])=>{const btn=document.createElement('button');btn.textContent=name;btn.dataset.key=key;
+    btn.addEventListener('click',()=>{choose(key);paint()});get(id).append(btn)});
+  }
+  function paint(){
+   for(const [id,key] of [['heroes',hero.id],['views',view]])for(const b of get(id).children)b.setAttribute('aria-pressed',String(b.dataset.key===key));
+   const file=hero.files[view],title=hero.name+' · '+items.find(i=>i[0]===view)[1];
+   get('plate').alt=title;get('plate').src=file.path;get('caption').textContent=title+'　'+hero.heightCm+' cm';get('original').href=file.path;
+   const url=new URL(location.href);url.searchParams.set('hero',hero.id);url.searchParams.set('view',view);history.replaceState(null,'',url);
+  }
+  buttons('heroes',characters.map(r=>[r.id,r.name]),key=>hero=characters.find(r=>r.id===key));
+  buttons('views',items,key=>view=key);paint();
+ }catch{get('error').textContent='角色目录加载失败，请重新载入。'}
+})()
+</script></html>

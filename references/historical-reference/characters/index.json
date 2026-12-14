@@ -1,0 +1,2628 @@
+{
+  "schema": "historical-character-card-v1",
+  "updated": "2026-12-07",
+  "records": [
+    {
+      "id": "CHR-zhao-yun",
+      "name": "赵云",
+      "courtesy_name": "子龙",
+      "faction": "蜀",
+      "lifespan": "?–229",
+      "origin": "常山真定",
+      "priority": "P0",
+      "status": "历史人物",
+      "source_volume": 36,
+      "source_chapter": "赵云传及裴注《云别传》",
+      "novel_chapter": 41,
+      "weapons": [
+        "W02",
+        "W04",
+        "W19"
+      ],
+      "clothing_armor": [
+        "CA02",
+        "CA03",
+        "CA04",
+        "A01",
+        "A02"
+      ],
+      "horses": [
+        "H01",
+        "H03",
+        "H09"
+      ],
+      "biography": "先属公孙瓒，后主刘备骑兵；208长坂护后主与甘夫人，入蜀，汉中，北伐箕谷退军。",
+      "appearance_evidence": "裴注《云别传》身长八尺、姿颜雄伟；慎虑，拒樊氏，荐夏侯兰；面孔、年龄和白衣无证。",
+      "weapon_evidence": "正文主骑；专用兵器不详。",
+      "legend": "长枪、青釭剑；长坂救阿斗（小说扩写），《演义》41回。龙胆枪名非史证。",
+      "design_requirements": "敏捷精准、长腿与收束窄袖；高大而非纤弱，白巾/浅灰衣、铁甲，区别马超。",
+      "move_design": "快速连刺→转身收枪；飞翔剑为现行游戏动作；护主突围名技，骑枪突阵；枪剑切换有清晰拔收动作。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-191-pingyuan",
+        "EV-200-ye",
+        "EV-201-xinye",
+        "EV-208-retreat",
+        "EV-208-changban",
+        "EV-211-jiejiang",
+        "EV-213-bajun",
+        "EV-214-chengdu",
+        "EV-217-hanzhong",
+        "EV-219-hanshui",
+        "EV-228-jieting"
+      ],
+      "campaign_candidate_ids": [
+        "M02A",
+        "M09",
+        "M12",
+        "M13",
+        "M18A",
+        "M19",
+        "M21",
+        "M22",
+        "M23"
+      ]
+    },
+    {
+      "id": "CHR-guan-yu",
+      "name": "关羽",
+      "courtesy_name": "云长（初字长生）",
+      "faction": "蜀",
+      "lifespan": "?–219/220",
+      "origin": "河东解",
+      "priority": "P0",
+      "status": "历史人物",
+      "source_volume": 36,
+      "source_chapter": "关羽传",
+      "novel_chapter": 1,
+      "weapons": [
+        "W11",
+        "W02",
+        "W01",
+        "W19"
+      ],
+      "clothing_armor": [
+        "CA01",
+        "CA02",
+        "CA03",
+        "A03"
+      ],
+      "horses": [
+        "H03",
+        "H05"
+      ],
+      "biography": "随刘备，白马斩颜良，镇荆州，樊城围曹仁，败于吴军。",
+      "appearance_evidence": "正文美须髯，身高未载；威重自矜；九尺、红脸属小说。",
+      "weapon_evidence": "白马骑马刺颜良，兵器未指明。",
+      "legend": "青龙偃月刀；温酒斩华雄、过五关斩六将、华容放曹属于演义，不作史实。",
+      "design_requirements": "长髯垂胸、高挑而稳，深绿局部、铁甲与有限金饰；偃月刀为明确文学例外，另备汉式武器方案。",
+      "move_design": "大范围横扫→断铠连击；骑乘回旋；擒投与无械拳掌；所有动作保持髯、握点与柄长。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-184-zhuo",
+        "EV-184-oath",
+        "EV-190-hulao",
+        "EV-191-pingyuan",
+        "EV-193-xuzhou",
+        "EV-198-lubu",
+        "EV-199-chezhou",
+        "EV-200-baima",
+        "EV-200-wenchou",
+        "EV-200-fivepasses",
+        "EV-200-gucheng",
+        "EV-201-xinye",
+        "EV-208-retreat",
+        "EV-208-huarong",
+        "EV-209-jingnan",
+        "EV-209-changsha",
+        "EV-215-yiyang",
+        "EV-219-fancheng",
+        "EV-219-guanyu-heal",
+        "EV-219-jingzhou"
+      ],
+      "campaign_candidate_ids": [
+        "M01",
+        "M02",
+        "M02A",
+        "M03",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M12",
+        "M15",
+        "M16",
+        "M21A",
+        "M25",
+        "M25A",
+        "M26"
+      ]
+    },
+    {
+      "id": "CHR-zhang-fei",
+      "name": "张飞",
+      "courtesy_name": "益德（演义翼德）",
+      "faction": "蜀",
+      "lifespan": "?–221",
+      "origin": "涿郡",
+      "priority": "P0",
+      "status": "历史人物",
+      "source_volume": 36,
+      "source_chapter": "张飞传",
+      "novel_chapter": 1,
+      "weapons": [
+        "W02",
+        "W12",
+        "W19"
+      ],
+      "clothing_armor": [
+        "CA02",
+        "CA03",
+        "A03",
+        "A06"
+      ],
+      "horses": [
+        "H01",
+        "H03"
+      ],
+      "biography": "随刘备；208当阳拒追兵；入蜀释严颜；宕渠破张郃；221遇部下杀害。",
+      "appearance_evidence": "史传勇猛，待部下严酷；无确证豹头环眼、八尺等体貌。",
+      "weapon_evidence": "当阳横矛拒敌，确证使用矛；不能证明蛇形刃。",
+      "legend": "丈八点钢矛、蛇矛；当阳喝退追骑为史事的小说夸张，桃园结义属文学。",
+      "design_requirements": "宽肩厚实而不畸形、虬髯与深甲为 E/D，红巾识别；重矛与赵云轻枪区分。",
+      "move_design": "重矛扫击、破势重拳、擒拿投摔、骑矛重击；当阳拒骑化为短时区域压制，不冒称古武术。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-184-zhuo",
+        "EV-184-oath",
+        "EV-190-hulao",
+        "EV-191-pingyuan",
+        "EV-193-xuzhou",
+        "EV-196-xiapi",
+        "EV-199-chezhou",
+        "EV-200-gucheng",
+        "EV-201-xinye",
+        "EV-208-retreat",
+        "EV-208-changban",
+        "EV-211-jiejiang",
+        "EV-213-bajun",
+        "EV-214-chengdu",
+        "EV-214-jiameng-duel",
+        "EV-215-dangqu",
+        "EV-217-hanzhong",
+        "EV-221-zhangfei"
+      ],
+      "campaign_candidate_ids": [
+        "M01",
+        "M02",
+        "M02A",
+        "M03",
+        "M04",
+        "M06",
+        "M09",
+        "M12",
+        "M13",
+        "M18A",
+        "M19",
+        "M20A",
+        "M21",
+        "M21B",
+        "M22",
+        "M27"
+      ]
+    },
+    {
+      "id": "CHR-ma-chao",
+      "name": "马超",
+      "courtesy_name": "孟起",
+      "faction": "蜀/西凉",
+      "lifespan": "176–222",
+      "origin": "扶风茂陵",
+      "priority": "P0",
+      "status": "历史人物",
+      "source_volume": 36,
+      "source_chapter": "马超传",
+      "novel_chapter": 65,
+      "weapons": [
+        "W02",
+        "W01"
+      ],
+      "clothing_armor": [
+        "CA02",
+        "CA04",
+        "CA05",
+        "A01",
+        "A02"
+      ],
+      "horses": [
+        "H02",
+        "H03"
+      ],
+      "biography": "马腾之子；211潼关与韩遂抗曹；转依张鲁，214归刘备；蜀汉骠骑将军。",
+      "appearance_evidence": "史籍强调勇力、边疆声望；银甲白袍美少年无正史面貌依据。",
+      "weapon_evidence": "个人惯用兵器不详；骑战背景明确。",
+      "legend": "枪、锦马超；狮盔兽带银甲白袍与战许褚/张飞为小说。",
+      "design_requirements": "西凉窄袖、赭红或织锦局部、深铁；不同于赵云素色，边疆文化不得刻板化。",
+      "move_design": "马势蓄积、骑枪爆发与转身卸势；步战横向拨击和突进；与赵云用速度和节奏而非换色区分。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-211-tongguan",
+        "EV-214-chengdu",
+        "EV-214-jiameng-duel",
+        "EV-217-hanzhong"
+      ],
+      "campaign_candidate_ids": [
+        "M17",
+        "M20A",
+        "M21",
+        "M22"
+      ]
+    },
+    {
+      "id": "CHR-huang-zhong",
+      "name": "黄忠",
+      "courtesy_name": "汉升",
+      "faction": "蜀",
+      "lifespan": "?–220",
+      "origin": "南阳",
+      "priority": "P0",
+      "status": "历史人物",
+      "source_volume": 36,
+      "source_chapter": "黄忠传",
+      "novel_chapter": 53,
+      "weapons": [
+        "W05",
+        "W01",
+        "W19"
+      ],
+      "clothing_armor": [
+        "CA02",
+        "CA04",
+        "A01",
+        "A02"
+      ],
+      "horses": [
+        "H01",
+        "H03"
+      ],
+      "biography": "先从刘表，长沙后归刘备，入蜀屡先登，219定军山有功，后将军。",
+      "appearance_evidence": "史传勇毅；无确证白须、确切生年与神射能力，老将印象有时人资历比较的背景。",
+      "weapon_evidence": "惯用兵器不详；定军山是战功非武器证据。",
+      "legend": "刀、弓；长沙与关羽交锋及射箭为《演义》53回。",
+      "design_requirements": "白须老将为 D/E，赭衣、稳固腰背、弓弧剪影；保留强健发力姿态。",
+      "move_design": "平射、蓄射释放、骑射、近身斩断弓（现行名技）；原创刀辅战建议须先审玩法；失械不得空手射箭。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-209-jingnan",
+        "EV-209-changsha",
+        "EV-211-yizhou",
+        "EV-212-luo",
+        "EV-217-hanzhong",
+        "EV-219-dingjun",
+        "EV-219-hanshui"
+      ],
+      "campaign_candidate_ids": [
+        "M16",
+        "M18",
+        "M20",
+        "M22",
+        "M23"
+      ]
+    },
+    {
+      "id": "CHR-wei-yan",
+      "name": "魏延",
+      "courtesy_name": "文长",
+      "faction": "蜀",
+      "lifespan": "?–234",
+      "origin": "义阳",
+      "priority": "P0",
+      "status": "历史人物",
+      "source_volume": 40,
+      "source_chapter": "魏延传",
+      "novel_chapter": 53,
+      "weapons": [
+        "W01",
+        "W10",
+        "W19"
+      ],
+      "clothing_armor": [
+        "CA02",
+        "CA03",
+        "A01",
+        "A02"
+      ],
+      "horses": [
+        "H01",
+        "H03"
+      ],
+      "biography": "随刘备入蜀，219任汉中太守；北伐任前锋，234诸葛亮卒后内争而死。",
+      "appearance_evidence": "史载善养士卒、勇猛、性矜高；无确证反骨或丑貌。",
+      "weapon_evidence": "惯用兵器不详。",
+      "legend": "小说常持刀，救黄忠、反骨等文学处理；不能以其为历史叛徒定论。",
+      "design_requirements": "深甲、蓝巾与锈红腰带沿用现行美术；偏肩与低重心、紧凑刀系。轻盾仅备选。",
+      "move_design": "滑步翻踢、连续强攻、骑战横刀；失械徒手保持低轮廓；原作相关名技须做原创动作审查。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-209-changsha",
+        "EV-211-yizhou",
+        "EV-214-jiameng-duel",
+        "EV-219-king",
+        "EV-227-chushi",
+        "EV-228-chencang",
+        "EV-234-wuzhang"
+      ],
+      "campaign_candidate_ids": [
+        "M16",
+        "M18",
+        "M20A",
+        "M24"
+      ]
+    },
+    {
+      "id": "CHR-lu-bu",
+      "name": "吕布",
+      "courtesy_name": "奉先",
+      "faction": "群雄",
+      "lifespan": "?–198/199",
+      "origin": "五原九原",
+      "priority": "P1",
+      "status": "历史人物",
+      "source_volume": 7,
+      "source_chapter": "吕布传及裴注",
+      "novel_chapter": 5,
+      "weapons": [
+        "W03",
+        "W05",
+        "W13"
+      ],
+      "clothing_armor": [
+        "CA02",
+        "A03",
+        "A06"
+      ],
+      "horses": [
+        "H05",
+        "H03"
+      ],
+      "biography": "从丁原转董卓，杀董卓，辗转袁绍、张邈、刘备，夺徐州，败于下邳。",
+      "appearance_evidence": "骁武、弓马娴熟；具体身高无证。",
+      "weapon_evidence": "史载弓马、辕门射戟；注中有持矛线索，具体戟形非双月牙。",
+      "legend": "方天画戟、赤兔、三英战吕布；三英之战小说8回附近，按版本校读。",
+      "design_requirements": "高耸剪影、双翎为 D/E 而非实物，玄铁甲；不要重叠关羽刀形。",
+      "move_design": "蓄力突阵、斜向戟扫、远射预警；竞技回合清晰可反制。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-190-hulao",
+        "EV-192-dongzhuo",
+        "EV-194-yanzhou",
+        "EV-196-xiapi",
+        "EV-198-lubu"
+      ],
+      "campaign_candidate_ids": [
+        "M02",
+        "M04",
+        "M05"
+      ]
+    },
+    {
+      "id": "CHR-cao-cao",
+      "name": "曹操",
+      "courtesy_name": "孟德",
+      "faction": "魏",
+      "lifespan": "155–220",
+      "origin": "沛国谯",
+      "priority": "P1",
+      "status": "历史人物",
+      "source_volume": 1,
+      "source_chapter": "武帝纪及裴注",
+      "novel_chapter": 50,
+      "weapons": [
+        "W04",
+        "W01"
+      ],
+      "clothing_armor": [
+        "CA01",
+        "CA03",
+        "A03"
+      ],
+      "horses": [
+        "H03",
+        "H07",
+        "H08"
+      ],
+      "biography": "起兵讨董卓，官渡胜袁绍，统一北方，赤壁南征受挫，封魏王。",
+      "appearance_evidence": "后世《世说新语》注有短小、神采描述，非同期肖像；性格以军事判断表现。",
+      "weapon_evidence": "个人惯用兵器不详；高陵刀剑铁甲为墓中实物，不可证明实战惯用。",
+      "legend": "倚天剑、青釭剑与华容故事（小说41/50回）。",
+      "design_requirements": "黑冠、短须、审视神态，深色精细铁甲；高陵工艺参考，白披为 E。",
+      "move_design": "号令召援、短突刺、阶段撤阵；保留统帅而非蛮力型。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-184-pacification",
+        "EV-190-coalition",
+        "EV-190-hulao",
+        "EV-193-xuzhou",
+        "EV-194-yanzhou",
+        "EV-196-xu",
+        "EV-197-wan",
+        "EV-198-lubu",
+        "EV-199-chezhou",
+        "EV-200-baima",
+        "EV-200-wenchou",
+        "EV-200-guandu",
+        "EV-208-retreat",
+        "EV-208-changban",
+        "EV-208-redcliffs",
+        "EV-208-huarong",
+        "EV-211-tongguan",
+        "EV-215-hanzhong",
+        "EV-219-hanshui",
+        "EV-220-wei"
+      ],
+      "campaign_candidate_ids": [
+        "M02",
+        "M03",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M12",
+        "M13",
+        "M14",
+        "M15",
+        "M17",
+        "M23",
+        "M27"
+      ]
+    },
+    {
+      "id": "CHR-zhang-liao",
+      "name": "张辽",
+      "courtesy_name": "文远",
+      "faction": "魏",
+      "lifespan": "169–222",
+      "origin": "雁门马邑",
+      "priority": "P1",
+      "status": "历史人物",
+      "source_volume": 17,
+      "source_chapter": "张辽传",
+      "novel_chapter": 50,
+      "weapons": [
+        "W03",
+        "W01"
+      ],
+      "clothing_armor": [
+        "CA02",
+        "A03",
+        "A06"
+      ],
+      "horses": [
+        "H01",
+        "H03"
+      ],
+      "biography": "先从吕布，后降曹操，白狼山、215合肥有功。",
+      "appearance_evidence": "勇决，确切体貌不详。",
+      "weapon_evidence": "合肥有披甲持戟记载；现行双刀非历史专兵。",
+      "legend": "合肥威名与断后为文学强化，华容道殿后取小说50回。",
+      "design_requirements": "紧凑北方武将、短披与紫带为 E；戟作为史实备选。",
+      "move_design": "双刃断后为现行 E；持戟突阵为史事启发的 E 备选，二段攻击间有反击窗口。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-198-lubu",
+        "EV-200-baima",
+        "EV-208-huarong",
+        "EV-215-hefei"
+      ],
+      "campaign_candidate_ids": [
+        "M05",
+        "M07",
+        "M15"
+      ]
+    },
+    {
+      "id": "CHR-dian-wei",
+      "name": "典韦",
+      "courtesy_name": "字不详",
+      "faction": "魏",
+      "lifespan": "?–197",
+      "origin": "陈留己吾",
+      "priority": "P2",
+      "status": "历史人物",
+      "source_volume": 18,
+      "source_chapter": "典韦传",
+      "novel_chapter": 16,
+      "weapons": [
+        "W20",
+        "W01",
+        "W08"
+      ],
+      "clothing_armor": [
+        "CA02",
+        "A03"
+      ],
+      "horses": [
+        "H03"
+      ],
+      "biography": "曹操亲卫，宛城护主战死。",
+      "appearance_evidence": "形貌魁梧、膂力过人。",
+      "weapon_evidence": "本传大双戟、长刀；亦有斧相关叙事，个人双戟有强依据。",
+      "legend": "宛城护主小说16回扩写。",
+      "design_requirements": "粗壮前臂、紧凑贴身护卫甲；不画成魔兽。",
+      "move_design": "双戟短距离交替、护卫反击、破阵重击，回收有重量感。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-197-wan"
+      ],
+      "campaign_candidate_ids": []
+    },
+    {
+      "id": "CHR-xu-chu",
+      "name": "许褚",
+      "courtesy_name": "仲康",
+      "faction": "魏",
+      "lifespan": "?–?",
+      "origin": "谯",
+      "priority": "P1",
+      "status": "历史人物",
+      "source_volume": 18,
+      "source_chapter": "许褚传",
+      "novel_chapter": 59,
+      "weapons": [
+        "W15",
+        "W01",
+        "W19"
+      ],
+      "clothing_armor": [
+        "CA02",
+        "A03"
+      ],
+      "horses": [
+        "H03"
+      ],
+      "biography": "乡里聚众自保，归曹操，掌亲卫，潼关护曹。",
+      "appearance_evidence": "身长八尺余、腰大，勇力；具确切体格线索。",
+      "weapon_evidence": "本传投石、护卫事；无惯用重锤证据。",
+      "legend": "裸衣斗马超、虎痴，小说59回。",
+      "design_requirements": "宽腰厚颈、保留长腿，重锤是现行 E 例外；勿误称古锤。",
+      "move_design": "重锤砸击/跃扑为现行 E；近身抱摔与防护；蓄势明显。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-211-tongguan"
+      ],
+      "campaign_candidate_ids": [
+        "M17"
+      ]
+    },
+    {
+      "id": "CHR-xiahou-dun",
+      "name": "夏侯惇",
+      "courtesy_name": "元让",
+      "faction": "魏",
+      "lifespan": "?–220",
+      "origin": "沛国谯",
+      "priority": "P1",
+      "status": "历史人物",
+      "source_volume": 9,
+      "source_chapter": "夏侯惇传",
+      "novel_chapter": 18,
+      "weapons": [
+        "W02",
+        "W01"
+      ],
+      "clothing_armor": [
+        "CA02",
+        "A03",
+        "A06"
+      ],
+      "horses": [
+        "H03"
+      ],
+      "biography": "曹操早期亲将，参与征战、屯田，官大将军。",
+      "appearance_evidence": "左目受箭所伤；眼罩样式未证。",
+      "weapon_evidence": "惯用兵器不详。",
+      "legend": "拔矢啖睛为小说18回。",
+      "design_requirements": "左眼伤为身份线索；需左右独立脸谱，镜像不得换眼。",
+      "move_design": "骑战压近→步战压迫、短突刺；眼伤不作为夸张能力。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-202-bowang"
+      ],
+      "campaign_candidate_ids": [
+        "M10"
+      ]
+    },
+    {
+      "id": "CHR-xiahou-yuan",
+      "name": "夏侯渊",
+      "courtesy_name": "妙才",
+      "faction": "魏",
+      "lifespan": "?–219",
+      "origin": "沛国谯",
+      "priority": "P1",
+      "status": "历史人物",
+      "source_volume": 9,
+      "source_chapter": "夏侯渊传",
+      "novel_chapter": 71,
+      "weapons": [
+        "W01",
+        "W02",
+        "W05"
+      ],
+      "clothing_armor": [
+        "CA02",
+        "A03",
+        "A06"
+      ],
+      "horses": [
+        "H03"
+      ],
+      "biography": "从曹操征讨，速行善用兵，守汉中，定军山败于黄忠。",
+      "appearance_evidence": "用兵迅疾，体貌未详。",
+      "weapon_evidence": "专用武器未证。",
+      "legend": "小说定军山段落及武将枪刀传统；具体回目71回。",
+      "design_requirements": "铁青盔、霜鬓为 E，紧实骑将。",
+      "move_design": "现行下坡斩；短时急行、斜线压迫；马刀与握缰连续。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-215-hanzhong",
+        "EV-215-dangqu",
+        "EV-217-hanzhong",
+        "EV-219-dingjun"
+      ],
+      "campaign_candidate_ids": [
+        "M21B",
+        "M22"
+      ]
+    },
+    {
+      "id": "CHR-xu-huang",
+      "name": "徐晃",
+      "courtesy_name": "公明",
+      "faction": "魏",
+      "lifespan": "?–227",
+      "origin": "河东杨",
+      "priority": "P1",
+      "status": "历史人物",
+      "source_volume": 17,
+      "source_chapter": "徐晃传",
+      "novel_chapter": null,
+      "weapons": [
+        "W08",
+        "W01"
+      ],
+      "clothing_armor": [
+        "CA02",
+        "A03"
+      ],
+      "horses": [
+        "H03"
+      ],
+      "biography": "从杨奉归曹操，征战，219解樊城围。",
+      "appearance_evidence": "治军严整，体貌不详。",
+      "weapon_evidence": "惯用兵器不详。",
+      "legend": "大斧是演义/传统形象，具体回目待核。",
+      "design_requirements": "浅巾、宽灰甲；斧形须区分礼仪钺。",
+      "move_design": "重斧缓起、强终段、长收招；骑步切换。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-219-fancheng"
+      ],
+      "campaign_candidate_ids": [
+        "M25"
+      ]
+    },
+    {
+      "id": "CHR-zhang-he",
+      "name": "张郃",
+      "courtesy_name": "儁乂",
+      "faction": "魏",
+      "lifespan": "?–231",
+      "origin": "河间鄚",
+      "priority": "P2",
+      "status": "历史人物",
+      "source_volume": 17,
+      "source_chapter": "张郃传",
+      "novel_chapter": null,
+      "weapons": [
+        "W02",
+        "W01"
+      ],
+      "clothing_armor": [
+        "CA02",
+        "A01",
+        "A03"
+      ],
+      "horses": [
+        "H03"
+      ],
+      "biography": "从韩馥、袁绍后降曹操；宕渠、街亭，231木门道身亡。",
+      "appearance_evidence": "识变、善处营阵；体貌不详。",
+      "weapon_evidence": "惯用兵器不详。",
+      "legend": "枪为小说/传统常见形象，回目待核。",
+      "design_requirements": "善变阵的中等体型、收窄轮廓，不用后世妖异面谱。",
+      "move_design": "侧闪变阵、长矛换向、诱敌后反击。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-215-dangqu",
+        "EV-228-jieting"
+      ],
+      "campaign_candidate_ids": [
+        "M21B"
+      ]
+    },
+    {
+      "id": "CHR-pang-de",
+      "name": "庞德",
+      "courtesy_name": "令明",
+      "faction": "魏/西凉",
+      "lifespan": "?–219",
+      "origin": "南安狟道",
+      "priority": "P2",
+      "status": "历史人物",
+      "source_volume": 18,
+      "source_chapter": "庞德传",
+      "novel_chapter": 74,
+      "weapons": [
+        "W05",
+        "W01",
+        "W02"
+      ],
+      "clothing_armor": [
+        "CA02",
+        "A03"
+      ],
+      "horses": [
+        "H02",
+        "H10"
+      ],
+      "biography": "从马腾、马超，归曹操，樊城水患后拒降而死。",
+      "appearance_evidence": "勇毅；白马将军称谓有史传依据，体貌未知。",
+      "weapon_evidence": "有射关羽额的记载；惯用兵器不详。",
+      "legend": "抬榇战关羽、刀系形象为小说74回等。",
+      "design_requirements": "西北骑装，白马联系有史据但外貌未证；铁灰战甲。",
+      "move_design": "骑射反击、长刀压阵、守势反扑。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-219-fancheng"
+      ],
+      "campaign_candidate_ids": [
+        "M25"
+      ]
+    },
+    {
+      "id": "CHR-cao-ren",
+      "name": "曹仁",
+      "courtesy_name": "子孝",
+      "faction": "魏",
+      "lifespan": "168–223",
+      "origin": "沛国谯",
+      "priority": "P1",
+      "status": "历史人物",
+      "source_volume": 9,
+      "source_chapter": "曹仁传",
+      "novel_chapter": 40,
+      "weapons": [
+        "W01",
+        "W10"
+      ],
+      "clothing_armor": [
+        "CA02",
+        "A03",
+        "A06"
+      ],
+      "horses": [
+        "H03"
+      ],
+      "biography": "曹操宗族将，守江陵、樊城；曾突围救牛金。",
+      "appearance_evidence": "勇决，善骑战；体貌不详。",
+      "weapon_evidence": "个人专武不详。",
+      "legend": "新野前军见演义40回。",
+      "design_requirements": "厚颈方腮，盾形剪影；色、脸 E。",
+      "move_design": "现行封街、据盾推进；破防后可反击。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-209-jingnan",
+        "EV-219-fancheng"
+      ],
+      "campaign_candidate_ids": [
+        "M16",
+        "M25"
+      ]
+    },
+    {
+      "id": "CHR-yue-jin",
+      "name": "乐进",
+      "courtesy_name": "文谦",
+      "faction": "魏",
+      "lifespan": "?–218",
+      "origin": "阳平卫国",
+      "priority": "P2",
+      "status": "历史人物",
+      "source_volume": 17,
+      "source_chapter": "乐进传",
+      "novel_chapter": null,
+      "weapons": [
+        "W01",
+        "W10"
+      ],
+      "clothing_armor": [
+        "CA02",
+        "A02",
+        "A06"
+      ],
+      "horses": [
+        "H01"
+      ],
+      "biography": "曹操早期部将，多次先登，镇合肥。",
+      "appearance_evidence": "本传容貌短小、胆烈。",
+      "weapon_evidence": "惯用兵器不详。",
+      "legend": "刀为常见文学形象，回目待核。",
+      "design_requirements": "身材紧凑而非儿童；轻甲、短兵。",
+      "move_design": "迅速进身、盾挡反击、连续短斩。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-215-hefei"
+      ],
+      "campaign_candidate_ids": []
+    },
+    {
+      "id": "CHR-yu-jin",
+      "name": "于禁",
+      "courtesy_name": "文则",
+      "faction": "魏",
+      "lifespan": "?–221",
+      "origin": "泰山钜平",
+      "priority": "P2",
+      "status": "历史人物",
+      "source_volume": 17,
+      "source_chapter": "于禁传",
+      "novel_chapter": 74,
+      "weapons": [
+        "W02",
+        "W01"
+      ],
+      "clothing_armor": [
+        "CA02",
+        "A01",
+        "A03"
+      ],
+      "horses": [
+        "H03"
+      ],
+      "biography": "以治军严整著称，樊城水患投降，后归魏。",
+      "appearance_evidence": "严整、克制；体貌不详。",
+      "weapon_evidence": "惯用兵器不详。",
+      "legend": "刀为通俗造型，樊城见小说74回。",
+      "design_requirements": "直立军阵姿态、规整甲片，不以失败丑化。",
+      "move_design": "列阵守击、长兵牵制与队列召援。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-219-fancheng"
+      ],
+      "campaign_candidate_ids": [
+        "M25"
+      ]
+    },
+    {
+      "id": "CHR-dong-zhuo",
+      "name": "董卓",
+      "courtesy_name": "仲颖",
+      "faction": "群雄",
+      "lifespan": "?–192",
+      "origin": "陇西临洮",
+      "priority": "P2",
+      "status": "历史人物",
+      "source_volume": 6,
+      "source_chapter": "董卓传；后汉书卷72",
+      "novel_chapter": null,
+      "weapons": [
+        "W09",
+        "W05",
+        "W01"
+      ],
+      "clothing_armor": [
+        "CA02",
+        "CA05",
+        "A03"
+      ],
+      "horses": [
+        "H02",
+        "H03"
+      ],
+      "biography": "西北军人，入洛阳擅权，迁长安，192被杀。",
+      "appearance_evidence": "史籍有强力、善射等描述；具体游戏胖体型需标 E，另有后汉书记载。",
+      "weapon_evidence": "手戟、骑射为文本线索；惯用兵器不详。",
+      "legend": "掷戟、凤仪亭等文学叙事，回目待核。",
+      "design_requirements": "重厚权势感，西北军装，避免单纯肥丑反派。",
+      "move_design": "近距戟击、护卫号令、重压蓄力。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-189-court",
+        "EV-190-coalition",
+        "EV-190-move-capital",
+        "EV-191-yangren",
+        "EV-192-dongzhuo"
+      ],
+      "campaign_candidate_ids": []
+    },
+    {
+      "id": "CHR-hua-xiong",
+      "name": "华雄",
+      "courtesy_name": "字不详",
+      "faction": "群雄",
+      "lifespan": "?–191",
+      "origin": "籍贯不详",
+      "priority": "P2",
+      "status": "历史人物",
+      "source_volume": 46,
+      "source_chapter": "孙破虏讨逆传（孙坚事）",
+      "novel_chapter": 5,
+      "weapons": [
+        "W01",
+        "W08"
+      ],
+      "clothing_armor": [
+        "CA02",
+        "A03"
+      ],
+      "horses": [
+        "H03"
+      ],
+      "biography": "董卓部将，阳人之战为孙坚军所破。",
+      "appearance_evidence": "具体体貌不详；不推定身份和官衔细节。",
+      "weapon_evidence": "个人武器不详。",
+      "legend": "温酒斩华雄为演义5回关羽故事。",
+      "design_requirements": "粗重边军剪影，面孔 E。",
+      "move_design": "重刀劈扫，宽蓄势与收招。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-190-hulao",
+        "EV-191-yangren"
+      ],
+      "campaign_candidate_ids": [
+        "M02"
+      ]
+    },
+    {
+      "id": "CHR-yan-liang",
+      "name": "颜良",
+      "courtesy_name": "字不详",
+      "faction": "群雄",
+      "lifespan": "?–200",
+      "origin": "籍贯不详",
+      "priority": "P2",
+      "status": "历史人物",
+      "source_volume": 1,
+      "source_chapter": "武帝纪；卷6袁绍传；卷36关羽传",
+      "novel_chapter": 25,
+      "weapons": [
+        "W01",
+        "W02"
+      ],
+      "clothing_armor": [
+        "CA02",
+        "A03"
+      ],
+      "horses": [
+        "H03"
+      ],
+      "biography": "袁绍名将，白马被关羽击杀。",
+      "appearance_evidence": "史载勇名；面貌身高未知。",
+      "weapon_evidence": "个人武器不详。",
+      "legend": "演义白马刀系形象，第25回。",
+      "design_requirements": "河北重装、高宽肩为 E。",
+      "move_design": "强攻连斩与转身空隙。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-200-baima"
+      ],
+      "campaign_candidate_ids": [
+        "M07"
+      ]
+    },
+    {
+      "id": "CHR-wen-chou",
+      "name": "文丑",
+      "courtesy_name": "字不详",
+      "faction": "群雄",
+      "lifespan": "?–200",
+      "origin": "籍贯不详",
+      "priority": "P2",
+      "status": "历史人物",
+      "source_volume": 1,
+      "source_chapter": "武帝纪；卷6袁绍传",
+      "novel_chapter": 26,
+      "weapons": [
+        "W02",
+        "W05"
+      ],
+      "clothing_armor": [
+        "CA02",
+        "A01",
+        "A03"
+      ],
+      "horses": [
+        "H03"
+      ],
+      "biography": "袁绍骑将，延津战败身亡；正史不指明关羽亲斩。",
+      "appearance_evidence": "体貌未知，名字不能作丑貌证据。",
+      "weapon_evidence": "惯用兵器不详。",
+      "legend": "枪、骑战为小说26回等。",
+      "design_requirements": "长线骑兵剪影，不按名字丑化。",
+      "move_design": "直线冲阵、转向前摇和后撤。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-200-wenchou"
+      ],
+      "campaign_candidate_ids": [
+        "M08"
+      ]
+    },
+    {
+      "id": "CHR-liu-bei",
+      "name": "刘备",
+      "courtesy_name": "玄德",
+      "faction": "蜀",
+      "lifespan": "161–223",
+      "origin": "涿郡涿",
+      "priority": "P2",
+      "status": "历史人物",
+      "source_volume": 32,
+      "source_chapter": "先主传及裴注",
+      "novel_chapter": 1,
+      "weapons": [
+        "W14",
+        "W04",
+        "W01"
+      ],
+      "clothing_armor": [
+        "CA01",
+        "CA03",
+        "A01",
+        "A09"
+      ],
+      "horses": [
+        "H06",
+        "H03"
+      ],
+      "biography": "起兵，辗转诸州，入蜀，称帝，夷陵后卒白帝城。",
+      "appearance_evidence": "正文身长七尺五寸，垂手下膝，顾自见耳；夸张比例不按现代测量直译。",
+      "weapon_evidence": "无固定双剑史证；裴注引刀、手戟事件。",
+      "legend": "双股剑、桃园结义；的卢跃檀溪注中有异说且被孙盛质疑。",
+      "design_requirements": "长臂、大耳的适度化处理，统帅袍服；不做夸张漫画。",
+      "move_design": "双剑交替、护友支援，若作为战斗角色需新审批。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-184-zhuo",
+        "EV-184-oath",
+        "EV-190-hulao",
+        "EV-191-pingyuan",
+        "EV-193-xuzhou",
+        "EV-196-xiapi",
+        "EV-198-lubu",
+        "EV-199-chezhou",
+        "EV-200-gucheng",
+        "EV-200-ye",
+        "EV-200-guandu",
+        "EV-201-xinye",
+        "EV-202-bowang",
+        "EV-207-longzhong",
+        "EV-208-retreat",
+        "EV-208-changban",
+        "EV-208-alliance",
+        "EV-208-redcliffs",
+        "EV-209-jingnan",
+        "EV-210-zhouyu",
+        "EV-211-yizhou",
+        "EV-212-luo",
+        "EV-214-chengdu",
+        "EV-214-jiameng-duel",
+        "EV-215-yiyang",
+        "EV-215-dangqu",
+        "EV-217-hanzhong",
+        "EV-219-dingjun",
+        "EV-219-hanshui",
+        "EV-219-king",
+        "EV-221-han",
+        "EV-221-zhangfei",
+        "EV-221-yiling",
+        "EV-223-baidi"
+      ],
+      "campaign_candidate_ids": [
+        "M01",
+        "M02",
+        "M02A",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M09",
+        "M10",
+        "M11",
+        "M12",
+        "M13",
+        "M14",
+        "M16",
+        "M18",
+        "M20",
+        "M20A",
+        "M21",
+        "M21A",
+        "M21B",
+        "M22",
+        "M23",
+        "M24",
+        "M27",
+        "M28",
+        "M29"
+      ]
+    },
+    {
+      "id": "CHR-zhuge-liang",
+      "name": "诸葛亮",
+      "courtesy_name": "孔明",
+      "faction": "蜀",
+      "lifespan": "181–234",
+      "origin": "琅邪阳都",
+      "priority": "P2",
+      "status": "历史人物",
+      "source_volume": 35,
+      "source_chapter": "诸葛亮传",
+      "novel_chapter": null,
+      "weapons": [
+        "W17",
+        "W04"
+      ],
+      "clothing_armor": [
+        "CA01",
+        "CA03",
+        "A09"
+      ],
+      "horses": [
+        "H01"
+      ],
+      "biography": "隆中辅刘备，治蜀，北伐，五丈原病卒。",
+      "appearance_evidence": "身长八尺；自比管仲乐毅；面貌未证。",
+      "weapon_evidence": "木牛流马、连弩改良属史籍军事技术；无本人羽扇为战斗兵器的证据。",
+      "legend": "羽扇纶巾、借东风、空城计为文化/小说形象。",
+      "design_requirements": "高挑文臣，羽扇作 D/E 道具，勿套后世戏服。",
+      "move_design": "支援、谋略、旗令；避免把法术当史实。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-207-longzhong",
+        "EV-208-alliance",
+        "EV-208-redcliffs",
+        "EV-213-bajun",
+        "EV-214-chengdu",
+        "EV-219-king",
+        "EV-221-han",
+        "EV-223-baidi",
+        "EV-225-nanzhong",
+        "EV-227-chushi",
+        "EV-228-jieting",
+        "EV-228-chencang",
+        "EV-234-wuzhang"
+      ],
+      "campaign_candidate_ids": [
+        "M11",
+        "M14",
+        "M19",
+        "M21",
+        "M24",
+        "M27",
+        "M29"
+      ]
+    },
+    {
+      "id": "CHR-jiang-wei",
+      "name": "姜维",
+      "courtesy_name": "伯约",
+      "faction": "蜀",
+      "lifespan": "202–264",
+      "origin": "天水冀",
+      "priority": "P2",
+      "status": "历史人物",
+      "source_volume": 44,
+      "source_chapter": "姜维传",
+      "novel_chapter": null,
+      "weapons": [
+        "W02",
+        "W04"
+      ],
+      "clothing_armor": [
+        "CA02",
+        "A01",
+        "A03"
+      ],
+      "horses": [
+        "H02"
+      ],
+      "biography": "228归蜀，继承北伐，蜀亡后谋复国身死。",
+      "appearance_evidence": "勤学、才兼文武，体貌未详；主线184–219不应作为成年蜀将出场。",
+      "weapon_evidence": "惯用兵器不详。",
+      "legend": "枪为后世形象；回目待核。",
+      "design_requirements": "后期西北出身，清练轮廓。",
+      "move_design": "反击突刺、变阵，限扩展年代。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-228-jieting",
+        "EV-234-wuzhang",
+        "EV-255-didao",
+        "EV-263-shu",
+        "EV-264-chengdu"
+      ],
+      "campaign_candidate_ids": []
+    },
+    {
+      "id": "CHR-guan-ping",
+      "name": "关平",
+      "courtesy_name": "字不详",
+      "faction": "蜀",
+      "lifespan": "?–219/220",
+      "origin": "籍贯不详",
+      "priority": "P2",
+      "status": "历史人物",
+      "source_volume": 36,
+      "source_chapter": "关羽传",
+      "novel_chapter": 28,
+      "weapons": [
+        "W01",
+        "W02"
+      ],
+      "clothing_armor": [
+        "CA02",
+        "A01"
+      ],
+      "horses": [
+        "H01"
+      ],
+      "biography": "关羽子，随父镇荆州，兵败后同亡。",
+      "appearance_evidence": "年龄、体貌不详。",
+      "weapon_evidence": "惯用兵器不详。",
+      "legend": "演义收为义子、持刀；与正文父子记载区分。",
+      "design_requirements": "年轻化 E，刀身小于关羽文学长刀，非必然绿袍。",
+      "move_design": "中速刀连、援护，预留独立动作。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-219-jingzhou"
+      ],
+      "campaign_candidate_ids": [
+        "M26"
+      ]
+    },
+    {
+      "id": "CHR-zhang-bao",
+      "name": "张苞",
+      "courtesy_name": "字不详",
+      "faction": "蜀",
+      "lifespan": "?–?",
+      "origin": "涿郡家族",
+      "priority": "P2",
+      "status": "历史人物",
+      "source_volume": 36,
+      "source_chapter": "张飞传",
+      "novel_chapter": null,
+      "weapons": [
+        "W02"
+      ],
+      "clothing_armor": [
+        "CA02",
+        "A01"
+      ],
+      "horses": [
+        "H01"
+      ],
+      "biography": "张飞长子，史载早夭；出征事迹不能从小说当史实。",
+      "appearance_evidence": "体貌年龄不详。",
+      "weapon_evidence": "无专兵史证。",
+      "legend": "小说后期征战、矛系形象。",
+      "design_requirements": "扩展文学角色，体型不复制张飞。",
+      "move_design": "轻重矛切换，原创 E；史实模式谨慎。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [],
+      "campaign_candidate_ids": []
+    },
+    {
+      "id": "CHR-guan-xing",
+      "name": "关兴",
+      "courtesy_name": "安国",
+      "faction": "蜀",
+      "lifespan": "?–?",
+      "origin": "河东家族",
+      "priority": "P2",
+      "status": "历史人物",
+      "source_volume": 36,
+      "source_chapter": "关羽传",
+      "novel_chapter": null,
+      "weapons": [
+        "W01",
+        "W04"
+      ],
+      "clothing_armor": [
+        "CA02",
+        "A01"
+      ],
+      "horses": [
+        "H01"
+      ],
+      "biography": "关羽子，弱冠任侍中、中监军，数岁卒。",
+      "appearance_evidence": "史载少有令问，面貌未知。",
+      "weapon_evidence": "无专兵史证。",
+      "legend": "演义后期战将，常持刀。",
+      "design_requirements": "青年文武气质，不复刻关羽髯。",
+      "move_design": "刀剑连段，文学扩展标注。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [],
+      "campaign_candidate_ids": []
+    },
+    {
+      "id": "CHR-ma-dai",
+      "name": "马岱",
+      "courtesy_name": "字不详",
+      "faction": "蜀",
+      "lifespan": "?–?",
+      "origin": "马超家族",
+      "priority": "P2",
+      "status": "历史人物",
+      "source_volume": 36,
+      "source_chapter": "马超传；卷40魏延传",
+      "novel_chapter": 105,
+      "weapons": [
+        "W02",
+        "W01"
+      ],
+      "clothing_armor": [
+        "CA02",
+        "CA05",
+        "A01"
+      ],
+      "horses": [
+        "H02"
+      ],
+      "biography": "马超从弟，蜀将；234奉命追魏延。",
+      "appearance_evidence": "面貌与生卒未详。",
+      "weapon_evidence": "惯用武器不详。",
+      "legend": "小说西凉枪将、斩魏延。",
+      "design_requirements": "西北轻甲与马超呼应但较朴素。",
+      "move_design": "斜向追击、短连枪。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [],
+      "campaign_candidate_ids": []
+    },
+    {
+      "id": "CHR-yan-yan",
+      "name": "严颜",
+      "courtesy_name": "字不详",
+      "faction": "蜀",
+      "lifespan": "?–?",
+      "origin": "巴郡",
+      "priority": "P2",
+      "status": "历史人物",
+      "source_volume": 36,
+      "source_chapter": "张飞传",
+      "novel_chapter": 63,
+      "weapons": [
+        "W01",
+        "W10"
+      ],
+      "clothing_armor": [
+        "CA02",
+        "A01",
+        "A06"
+      ],
+      "horses": [
+        "H01"
+      ],
+      "biography": "刘璋部将，守巴郡，被张飞擒而不屈，张飞释放并礼遇。",
+      "appearance_evidence": "年龄、白须与面貌不详。",
+      "weapon_evidence": "个人武器不详。",
+      "legend": "释严颜及老将形象小说63回。",
+      "design_requirements": "蜀地守将、沉稳面孔，年长造型 E/D。",
+      "move_design": "守势、盾挡反斩。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-213-bajun"
+      ],
+      "campaign_candidate_ids": [
+        "M19"
+      ]
+    },
+    {
+      "id": "CHR-meng-huo",
+      "name": "孟获",
+      "courtesy_name": "字不详",
+      "faction": "南中",
+      "lifespan": "?–?",
+      "origin": "南中具体籍贯待考",
+      "priority": "P2",
+      "status": "历史人物",
+      "source_volume": 35,
+      "source_chapter": "诸葛亮传裴注引《汉晋春秋》；卷43李恢传等背景",
+      "novel_chapter": 87,
+      "weapons": [
+        "W01",
+        "W02",
+        "W10"
+      ],
+      "clothing_armor": [
+        "CA02",
+        "A02"
+      ],
+      "horses": [
+        "H01"
+      ],
+      "biography": "225南征相关人物；注中七擒七纵叙事属后出材料，需对读《华阳国志》。",
+      "appearance_evidence": "没有可靠本人面貌；不得用泛化异族刻板形象。",
+      "weapon_evidence": "惯用兵器不详。",
+      "legend": "七擒孟获为小说强化，87–90回附近。",
+      "design_requirements": "南中应独立做滇、蜀考古与地区研究；无兽皮野人套式。",
+      "move_design": "重型守阵、战术撤退为 E；仅后期扩展。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-225-nanzhong"
+      ],
+      "campaign_candidate_ids": []
+    },
+    {
+      "id": "CHR-zhu-rong",
+      "name": "祝融夫人",
+      "courtesy_name": "不适用",
+      "faction": "文学·南中",
+      "lifespan": "虚构",
+      "origin": "小说南中",
+      "priority": "P2",
+      "status": "文学人物/独立史实未证",
+      "source_volume": null,
+      "source_chapter": "《演义》第90回",
+      "novel_chapter": 90,
+      "weapons": [
+        "W18",
+        "W02"
+      ],
+      "clothing_armor": [
+        "CA02",
+        "A02"
+      ],
+      "horses": [
+        "H01"
+      ],
+      "biography": "文学人物，孟获之妻，参与南征故事。",
+      "appearance_evidence": "无正史本人传记。",
+      "weapon_evidence": "无历史专兵。",
+      "legend": "飞刀等小说设定，具体武器回目校核。",
+      "design_requirements": "原创女将，南中考古为背景，不套后世族群服饰或性化装甲。",
+      "move_design": "远程投掷与机动躲闪，E；不宣称史实。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [],
+      "campaign_candidate_ids": []
+    },
+    {
+      "id": "CHR-sun-jian",
+      "name": "孙坚",
+      "courtesy_name": "文台",
+      "faction": "吴/汉末",
+      "lifespan": "155–191/192",
+      "origin": "吴郡富春",
+      "priority": "P2",
+      "status": "历史人物",
+      "source_volume": 46,
+      "source_chapter": "孙破虏讨逆传",
+      "novel_chapter": null,
+      "weapons": [
+        "W01",
+        "W04"
+      ],
+      "clothing_armor": [
+        "CA02",
+        "A03",
+        "A06"
+      ],
+      "horses": [
+        "H03",
+        "H04"
+      ],
+      "biography": "起兵讨黄巾，讨董卓，阳人胜敌，攻刘表时身亡。",
+      "appearance_evidence": "勇武；体貌不详。",
+      "weapon_evidence": "本传有持刀事件，非确定专兵。",
+      "legend": "古锭刀等后世文学形象待核。",
+      "design_requirements": "江东创业军人、铁甲朴素。",
+      "move_design": "短刀强攻、冲阵与护军。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-190-coalition",
+        "EV-191-yangren"
+      ],
+      "campaign_candidate_ids": []
+    },
+    {
+      "id": "CHR-sun-ce",
+      "name": "孙策",
+      "courtesy_name": "伯符",
+      "faction": "吴",
+      "lifespan": "175–200",
+      "origin": "吴郡富春",
+      "priority": "P2",
+      "status": "历史人物",
+      "source_volume": 46,
+      "source_chapter": "孙破虏讨逆传",
+      "novel_chapter": null,
+      "weapons": [
+        "W02",
+        "W01"
+      ],
+      "clothing_armor": [
+        "CA02",
+        "A01",
+        "A03"
+      ],
+      "horses": [
+        "H03",
+        "H04"
+      ],
+      "biography": "渡江平定江东，遭刺客袭击后卒。",
+      "appearance_evidence": "本传美姿颜、好笑语、性阔达听受。",
+      "weapon_evidence": "骑战有据；个人惯用兵器不详。",
+      "legend": "小霸王、枪系形象为演义，回目待核。",
+      "design_requirements": "年轻英气、开阔表情，非凭现代偶像脸。",
+      "move_design": "短冲刺、连续枪击、快速收招。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-195-jiangdong"
+      ],
+      "campaign_candidate_ids": []
+    },
+    {
+      "id": "CHR-sun-quan",
+      "name": "孙权",
+      "courtesy_name": "仲谋",
+      "faction": "吴",
+      "lifespan": "182–252",
+      "origin": "吴郡富春家族",
+      "priority": "P2",
+      "status": "历史人物",
+      "source_volume": 47,
+      "source_chapter": "吴主传",
+      "novel_chapter": null,
+      "weapons": [
+        "W04",
+        "W09",
+        "W05"
+      ],
+      "clothing_armor": [
+        "CA01",
+        "CA03",
+        "A03",
+        "A09"
+      ],
+      "horses": [
+        "H03",
+        "H04"
+      ],
+      "biography": "200继孙策掌江东，赤壁，建吴，称帝。",
+      "appearance_evidence": "演义紫髯碧眼等不作可靠肤色/眼色证据。",
+      "weapon_evidence": "射虎、双戟刺虎见吴主传；非惯用专兵。",
+      "legend": "剑及帝王配饰属传统形象。",
+      "design_requirements": "青年/中年/帝王分期；正史身份优先。",
+      "move_design": "短剑守势与号令支援。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-195-jiangdong",
+        "EV-208-alliance",
+        "EV-208-redcliffs",
+        "EV-210-zhouyu",
+        "EV-211-jiejiang",
+        "EV-215-hefei",
+        "EV-215-yiyang",
+        "EV-219-jingzhou",
+        "EV-221-yiling",
+        "EV-229-wu"
+      ],
+      "campaign_candidate_ids": [
+        "M14",
+        "M18A",
+        "M21A",
+        "M26",
+        "M28"
+      ]
+    },
+    {
+      "id": "CHR-zhou-yu",
+      "name": "周瑜",
+      "courtesy_name": "公瑾",
+      "faction": "吴",
+      "lifespan": "175–210",
+      "origin": "庐江舒",
+      "priority": "P2",
+      "status": "历史人物",
+      "source_volume": 54,
+      "source_chapter": "周瑜传",
+      "novel_chapter": null,
+      "weapons": [
+        "W04",
+        "W17"
+      ],
+      "clothing_armor": [
+        "CA01",
+        "CA03",
+        "A01",
+        "A09"
+      ],
+      "horses": [
+        "H04",
+        "H03"
+      ],
+      "biography": "助孙策，辅孙权，208赤壁，后取江陵。",
+      "appearance_evidence": "本传长壮有姿貌、精音乐。",
+      "weapon_evidence": "惯用兵器不详。",
+      "legend": "曲有误周郎顾的史籍线索；三气周瑜是文学。",
+      "design_requirements": "高大优雅，统帅窄袖/袍甲两套，不以羽扇模仿诸葛。",
+      "move_design": "指挥、控场、佩剑反击；火船演出属 E。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-195-jiangdong",
+        "EV-208-alliance",
+        "EV-208-redcliffs",
+        "EV-209-jingnan",
+        "EV-210-zhouyu"
+      ],
+      "campaign_candidate_ids": [
+        "M14",
+        "M16"
+      ]
+    },
+    {
+      "id": "CHR-taishi-ci",
+      "name": "太史慈",
+      "courtesy_name": "子义",
+      "faction": "吴",
+      "lifespan": "166–206",
+      "origin": "东莱黄",
+      "priority": "P2",
+      "status": "历史人物",
+      "source_volume": 49,
+      "source_chapter": "太史慈传",
+      "novel_chapter": 15,
+      "weapons": [
+        "W05",
+        "W09",
+        "W02"
+      ],
+      "clothing_armor": [
+        "CA02",
+        "A01",
+        "A02"
+      ],
+      "horses": [
+        "H01",
+        "H04"
+      ],
+      "biography": "北海解围，助刘繇，后归孙策，守海昏。",
+      "appearance_evidence": "本传长七尺七寸、美须髯、猿臂善射。",
+      "weapon_evidence": "射术、手戟有明确记载；神射非超自然。",
+      "legend": "与孙策交战、手戟传奇，小说15回。",
+      "design_requirements": "长臂、清晰须髯，弓与手戟双套轮廓。",
+      "move_design": "远射→短戟反击、救援突围；不得与黄忠仅换色。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-195-jiangdong"
+      ],
+      "campaign_candidate_ids": []
+    },
+    {
+      "id": "CHR-gan-ning",
+      "name": "甘宁",
+      "courtesy_name": "兴霸",
+      "faction": "吴",
+      "lifespan": "?–?",
+      "origin": "巴郡临江",
+      "priority": "P2",
+      "status": "历史人物",
+      "source_volume": 55,
+      "source_chapter": "甘宁传及裴注《吴书》",
+      "novel_chapter": null,
+      "weapons": [
+        "W05",
+        "W01",
+        "W20"
+      ],
+      "clothing_armor": [
+        "CA02",
+        "CA04",
+        "CA05",
+        "A02"
+      ],
+      "horses": [
+        "H04"
+      ],
+      "biography": "早年游侠，先刘表、黄祖后归吴；建安间攻黄祖、合肥与濡须。",
+      "appearance_evidence": "负毦带铃，侍从文绣（注）；善射（注）；勇猛，生卒细节待考。",
+      "weapon_evidence": "弓弩群从、善射有史证；本人惯用双戟未确认，不沿用上轮未证说法。",
+      "legend": "百骑劫营有史籍叙事，锦帆贼通俗形象需分层。",
+      "design_requirements": "铜铃与织锦局部，水陆轻装；铃声可作为原创音频标识。",
+      "move_design": "快速突入、弓射后撤；双戟仅 E 备选，不标史实。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [],
+      "campaign_candidate_ids": []
+    },
+    {
+      "id": "CHR-zhou-tai",
+      "name": "周泰",
+      "courtesy_name": "幼平",
+      "faction": "吴",
+      "lifespan": "?–?",
+      "origin": "九江下蔡",
+      "priority": "P2",
+      "status": "历史人物",
+      "source_volume": 55,
+      "source_chapter": "周泰传",
+      "novel_chapter": null,
+      "weapons": [
+        "W01",
+        "W10"
+      ],
+      "clothing_armor": [
+        "CA02",
+        "A03"
+      ],
+      "horses": [
+        "H04",
+        "H03"
+      ],
+      "biography": "从孙策、护孙权；累迁，伤痕见史书记载。",
+      "appearance_evidence": "身有多处旧伤；具体分布、数量外观不作精确还原。",
+      "weapon_evidence": "惯用兵器不详。",
+      "legend": "救孙权与伤痕故事史籍有据，演义扩写。",
+      "design_requirements": "护卫型，旧伤克制表达，非裸露全部盔甲。",
+      "move_design": "格挡、护友反击、刀盾推进。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [],
+      "campaign_candidate_ids": []
+    },
+    {
+      "id": "CHR-lu-meng",
+      "name": "吕蒙",
+      "courtesy_name": "子明",
+      "faction": "吴",
+      "lifespan": "178–219/220",
+      "origin": "汝南富陂",
+      "priority": "P2",
+      "status": "历史人物",
+      "source_volume": 54,
+      "source_chapter": "吕蒙传",
+      "novel_chapter": null,
+      "weapons": [
+        "W01",
+        "W10"
+      ],
+      "clothing_armor": [
+        "CA02",
+        "A01",
+        "A03"
+      ],
+      "horses": [
+        "H04"
+      ],
+      "biography": "少年从军，后勤学，攻荆州，取关羽。",
+      "appearance_evidence": "成长与谋略有据，体貌不详。",
+      "weapon_evidence": "个人惯用兵器不详；个别刀盾线索待核，不列专武。",
+      "legend": "士别三日、白衣渡江的文学表现须对读史籍。",
+      "design_requirements": "早晚两期造型，朴素军装到成熟统帅。",
+      "move_design": "守势变阵、短刀反击，战术支援。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-215-yiyang",
+        "EV-219-jingzhou"
+      ],
+      "campaign_candidate_ids": [
+        "M21A",
+        "M26"
+      ]
+    },
+    {
+      "id": "CHR-ling-tong",
+      "name": "凌统",
+      "courtesy_name": "公绩",
+      "faction": "吴",
+      "lifespan": "189–?",
+      "origin": "吴郡余杭",
+      "priority": "P2",
+      "status": "历史人物",
+      "source_volume": 55,
+      "source_chapter": "凌统传",
+      "novel_chapter": null,
+      "weapons": [
+        "W01",
+        "W10"
+      ],
+      "clothing_armor": [
+        "CA02",
+        "A01"
+      ],
+      "horses": [
+        "H04"
+      ],
+      "biography": "凌操子，随孙权征战，合肥护主。",
+      "appearance_evidence": "亲贤接士、勇烈；面貌未知，卒年有异说。",
+      "weapon_evidence": "舞刀事件见本传相关记述待逐字校；非固定专武。",
+      "legend": "甘宁凌统恩怨为文学强化。",
+      "design_requirements": "青年将领、灵活刀姿。",
+      "move_design": "转刀连斩、回护突围。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-215-hefei"
+      ],
+      "campaign_candidate_ids": []
+    },
+    {
+      "id": "CHR-huang-gai",
+      "name": "黄盖",
+      "courtesy_name": "公覆",
+      "faction": "吴",
+      "lifespan": "?–?",
+      "origin": "零陵泉陵",
+      "priority": "P2",
+      "status": "历史人物",
+      "source_volume": 55,
+      "source_chapter": "黄盖传",
+      "novel_chapter": 46,
+      "weapons": [
+        "W16",
+        "W01"
+      ],
+      "clothing_armor": [
+        "CA02",
+        "A01",
+        "A03"
+      ],
+      "horses": [
+        "H04"
+      ],
+      "biography": "从孙坚、孙策、孙权；赤壁提出火攻。",
+      "appearance_evidence": "资历深，面貌不详。",
+      "weapon_evidence": "惯用兵器不详。",
+      "legend": "苦肉计与铁鞭为演义/传统造型；火攻本身有正史依据。",
+      "design_requirements": "老练水军将，赭黑材质；铁鞭若用须文学标签。",
+      "move_design": "短兵反击、火攻召援表现，避免不实史称。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-208-redcliffs"
+      ],
+      "campaign_candidate_ids": [
+        "M14"
+      ]
+    },
+    {
+      "id": "CHR-cheng-pu",
+      "name": "程普",
+      "courtesy_name": "德谋",
+      "faction": "吴",
+      "lifespan": "?–?",
+      "origin": "右北平土垠",
+      "priority": "P2",
+      "status": "历史人物",
+      "source_volume": 55,
+      "source_chapter": "程普传",
+      "novel_chapter": null,
+      "weapons": [
+        "W02",
+        "W12"
+      ],
+      "clothing_armor": [
+        "CA02",
+        "A03"
+      ],
+      "horses": [
+        "H01",
+        "H04"
+      ],
+      "biography": "从孙坚起兵，辅孙策孙权，赤壁与周瑜协同。",
+      "appearance_evidence": "资历长、勇战，年龄和脸貌未详。",
+      "weapon_evidence": "惯用兵器不详。",
+      "legend": "铁脊蛇矛为文学/传统形象，回目待核。",
+      "design_requirements": "北方出身的江东老将，深甲与短须。",
+      "move_design": "长矛守线、稳步推进。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-208-redcliffs"
+      ],
+      "campaign_candidate_ids": [
+        "M14"
+      ]
+    },
+    {
+      "id": "CHR-lu-xun",
+      "name": "陆逊",
+      "courtesy_name": "伯言",
+      "faction": "吴",
+      "lifespan": "183–245",
+      "origin": "吴郡吴",
+      "priority": "P2",
+      "status": "历史人物",
+      "source_volume": 58,
+      "source_chapter": "陆逊传",
+      "novel_chapter": 84,
+      "weapons": [
+        "W04",
+        "W17"
+      ],
+      "clothing_armor": [
+        "CA01",
+        "CA03",
+        "A09",
+        "A01"
+      ],
+      "horses": [
+        "H04"
+      ],
+      "biography": "辅孙权，参与取荆州，222夷陵，后任丞相。",
+      "appearance_evidence": "谋略与身份有据；体貌不详。",
+      "weapon_evidence": "惯用兵器不详。",
+      "legend": "儒将佩剑、火烧连营形象；主要战绩在主线后。",
+      "design_requirements": "儒将、柔和袍甲轮廓，随年代变化。",
+      "move_design": "指挥与控场，非虚构法术史实。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-219-jingzhou",
+        "EV-221-yiling"
+      ],
+      "campaign_candidate_ids": [
+        "M26",
+        "M28"
+      ]
+    },
+    {
+      "id": "CHR-ding-feng",
+      "name": "丁奉",
+      "courtesy_name": "承渊",
+      "faction": "吴",
+      "lifespan": "?–271",
+      "origin": "庐江安丰",
+      "priority": "P2",
+      "status": "历史人物",
+      "source_volume": 55,
+      "source_chapter": "丁奉传",
+      "novel_chapter": null,
+      "weapons": [
+        "W01",
+        "W10"
+      ],
+      "clothing_armor": [
+        "CA02",
+        "A02"
+      ],
+      "horses": [
+        "H04"
+      ],
+      "biography": "吴将，252东兴雪中短兵战，后任大司马；271卒。",
+      "appearance_evidence": "勇猛；面貌未知。",
+      "weapon_evidence": "东兴有短兵轻装作战，具体专兵不详。",
+      "legend": "小说雪中奋短兵等，回目待核。",
+      "design_requirements": "后期吴将；丁奉家族墓单镫只用于271附近比较，不能认为本人所有战马有镫。",
+      "move_design": "轻装快斩、雪地突进；后期扩展。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-252-dongxing"
+      ],
+      "campaign_candidate_ids": []
+    },
+    {
+      "id": "CHR-li-dian",
+      "name": "李典",
+      "courtesy_name": "曼成",
+      "faction": "魏",
+      "lifespan": "?–?",
+      "origin": "山阳钜野",
+      "priority": "P1",
+      "status": "历史人物",
+      "source_volume": 18,
+      "source_chapter": "李典传",
+      "novel_chapter": 39,
+      "weapons": [
+        "W02",
+        "W04"
+      ],
+      "clothing_armor": [
+        "CA02",
+        "A01",
+        "A06"
+      ],
+      "horses": [
+        "H01"
+      ],
+      "biography": "从曹操，博望察伏，合肥协张辽。",
+      "appearance_evidence": "好学尚儒雅、识大体；三十六岁卒，绝对生年待考。",
+      "weapon_evidence": "专武不详。",
+      "legend": "博望坡文学火计与史传伏兵区分。",
+      "design_requirements": "窄脸、沉着观察，深帽与苔灰袍，E。",
+      "move_design": "现行察伏回锋，受正面攻击触发反击。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-202-bowang",
+        "EV-215-hefei"
+      ],
+      "campaign_candidate_ids": [
+        "M10"
+      ]
+    },
+    {
+      "id": "CHR-cao-chun",
+      "name": "曹纯",
+      "courtesy_name": "子和",
+      "faction": "魏",
+      "lifespan": "170–210",
+      "origin": "沛国谯",
+      "priority": "P1",
+      "status": "历史人物",
+      "source_volume": 9,
+      "source_chapter": "曹仁传附曹纯",
+      "novel_chapter": null,
+      "weapons": [
+        "W02",
+        "W01"
+      ],
+      "clothing_armor": [
+        "CA02",
+        "A03",
+        "A06"
+      ],
+      "horses": [
+        "H03"
+      ],
+      "biography": "督虎豹骑，南征荆州，追刘备至长坂。",
+      "appearance_evidence": "治众有序线索见注；面貌未证。",
+      "weapon_evidence": "专武不详。",
+      "legend": "长坂追骑史实，具体单挑为 E。",
+      "design_requirements": "锐颧、束发、骑甲；虎纹为 E，避免明清虎头肩甲。",
+      "move_design": "虎豹驰袭；落马步战掠阵。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-208-changban"
+      ],
+      "campaign_candidate_ids": [
+        "M13"
+      ]
+    },
+    {
+      "id": "CHR-wen-pin",
+      "name": "文聘",
+      "courtesy_name": "仲业",
+      "faction": "魏",
+      "lifespan": "?–?",
+      "origin": "南阳宛",
+      "priority": "P1",
+      "status": "历史人物",
+      "source_volume": 18,
+      "source_chapter": "文聘传",
+      "novel_chapter": 50,
+      "weapons": [
+        "W10",
+        "W04",
+        "W01"
+      ],
+      "clothing_armor": [
+        "CA02",
+        "A01",
+        "A03"
+      ],
+      "horses": [
+        "H04"
+      ],
+      "biography": "原刘表将，归曹操，长期镇江夏。",
+      "appearance_evidence": "忠于旧主、善守，体貌不详。",
+      "weapon_evidence": "专武不详。",
+      "legend": "赤壁救文聘见演义50回；乌林栈桥断后是项目原创。",
+      "design_requirements": "江青披巾与圆盾现行 E，盾面保持朝向。",
+      "move_design": "扼桥、据盾侧进，收招反击。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-208-huarong"
+      ],
+      "campaign_candidate_ids": [
+        "M15"
+      ]
+    },
+    {
+      "id": "CHR-zhang-ren",
+      "name": "张任",
+      "courtesy_name": "字不详",
+      "faction": "益州",
+      "lifespan": "?–213/214",
+      "origin": "籍贯待考",
+      "priority": "P1",
+      "status": "历史人物",
+      "source_volume": 32,
+      "source_chapter": "先主传及裴注",
+      "novel_chapter": 63,
+      "weapons": [
+        "W02",
+        "W01"
+      ],
+      "clothing_armor": [
+        "CA02",
+        "A01"
+      ],
+      "horses": [
+        "H01"
+      ],
+      "biography": "刘璋部将，拒刘备于涪，兵败被俘不降。",
+      "appearance_evidence": "忠勇，体貌未详。",
+      "weapon_evidence": "专武不详。",
+      "legend": "落凤坡射庞统等文学，不能视为正史确切杀手。",
+      "design_requirements": "山道守将、赤缨短髯为 E。",
+      "move_design": "现行栈上跃击、地形截断。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-212-luo"
+      ],
+      "campaign_candidate_ids": [
+        "M20"
+      ]
+    },
+    {
+      "id": "CHR-liu-xun",
+      "name": "刘循",
+      "courtesy_name": "字不详",
+      "faction": "益州",
+      "lifespan": "?–?",
+      "origin": "益州刘璋家族",
+      "priority": "P1",
+      "status": "历史人物",
+      "source_volume": 32,
+      "source_chapter": "先主传",
+      "novel_chapter": null,
+      "weapons": [
+        "W02",
+        "W10"
+      ],
+      "clothing_armor": [
+        "CA02",
+        "A03"
+      ],
+      "horses": [
+        "H03"
+      ],
+      "biography": "刘璋之子，守雒城，城破后刘备围成都，刘璋降。",
+      "appearance_evidence": "体貌未详。",
+      "weapon_evidence": "专武不详。",
+      "legend": "雒城对阵细节为 E。",
+      "design_requirements": "宽圆脸、金扣束发 E，成年守将。",
+      "move_design": "横枪闭关、蓄势据守。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-212-luo"
+      ],
+      "campaign_candidate_ids": [
+        "M20"
+      ]
+    },
+    {
+      "id": "CHR-che-zhou",
+      "name": "车胄",
+      "courtesy_name": "字不详",
+      "faction": "魏",
+      "lifespan": "?–199/200",
+      "origin": "不详",
+      "priority": "P1",
+      "status": "历史人物",
+      "source_volume": 32,
+      "source_chapter": "先主传；卷1武帝纪",
+      "novel_chapter": null,
+      "weapons": [
+        "W02",
+        "W01"
+      ],
+      "clothing_armor": [
+        "CA02",
+        "A01",
+        "A06"
+      ],
+      "horses": [
+        "H01"
+      ],
+      "biography": "曹操置徐州刺史，刘备袭杀。",
+      "appearance_evidence": "面貌与生年不详。",
+      "weapon_evidence": "专武不详。",
+      "legend": "截渡单挑为 E。",
+      "design_requirements": "赤褐盔、削颊 E。",
+      "move_design": "截渡线性突刺，落马守线。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-199-chezhou"
+      ],
+      "campaign_candidate_ids": [
+        "M06"
+      ]
+    },
+    {
+      "id": "CHR-zhang-jiao",
+      "name": "张角",
+      "courtesy_name": "字不详",
+      "faction": "黄巾",
+      "lifespan": "?–184",
+      "origin": "巨鹿",
+      "priority": "P1",
+      "status": "历史人物",
+      "source_volume": null,
+      "source_chapter": "《后汉书》卷71皇甫嵩朱儁列传",
+      "novel_chapter": 1,
+      "weapons": [
+        "W17"
+      ],
+      "clothing_armor": [
+        "CA08",
+        "CA01",
+        "A09"
+      ],
+      "horses": [
+        "H01"
+      ],
+      "biography": "太平道领袖，184起事，同年卒；本作隐藏战为虚构。",
+      "appearance_evidence": "宗教领袖身份有据；容貌、神通无证。",
+      "weapon_evidence": "法杖、雷法无个人实战史证。",
+      "legend": "天公将军称号史载；三国演义1回含神异叙事。",
+      "design_requirements": "巾、长髯、符袍为 E；显圣版与史实模式区分。",
+      "move_design": "现行雷印、掌心雷、天外三雷、万雷归地，明确 E 幻想。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-184-uprising",
+        "EV-184-pacification"
+      ],
+      "campaign_candidate_ids": []
+    },
+    {
+      "id": "CHR-cheng-yuanzhi",
+      "name": "程远志",
+      "courtesy_name": "不详",
+      "faction": "文学·黄巾",
+      "lifespan": "虚构/史实未证",
+      "origin": "不详",
+      "priority": "P1",
+      "status": "文学人物/独立史实未证",
+      "source_volume": null,
+      "source_chapter": "《演义》第1回",
+      "novel_chapter": 1,
+      "weapons": [
+        "W01"
+      ],
+      "clothing_armor": [
+        "CA08",
+        "A02"
+      ],
+      "horses": [
+        "H01"
+      ],
+      "biography": "小说率黄巾军攻涿郡，遭关羽击败。",
+      "appearance_evidence": "无可靠正史个人传记。",
+      "weapon_evidence": "无史证。",
+      "legend": "演义1回，首章单挑为 E。",
+      "design_requirements": "黄巾、宽鼻短须为 E，民兵级轻甲。",
+      "move_design": "现行当头劈、明显长收招。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-184-oath"
+      ],
+      "campaign_candidate_ids": [
+        "M01"
+      ]
+    },
+    {
+      "id": "CHR-yang-ling",
+      "name": "杨龄",
+      "courtesy_name": "不详",
+      "faction": "文学·荆南",
+      "lifespan": "虚构/史实未证",
+      "origin": "不详",
+      "priority": "P1",
+      "status": "文学人物/独立史实未证",
+      "source_volume": null,
+      "source_chapter": "《演义》第53回",
+      "novel_chapter": 53,
+      "weapons": [
+        "W02"
+      ],
+      "clothing_armor": [
+        "CA02",
+        "A01",
+        "A06"
+      ],
+      "horses": [
+        "H01"
+      ],
+      "biography": "长沙韩玄部下校尉，小说迎关羽。",
+      "appearance_evidence": "无可靠正史个人传记。",
+      "weapon_evidence": "无史证。",
+      "legend": "小说挺枪。",
+      "design_requirements": "绿巾、长脸薄髭为 E。",
+      "move_design": "现行回身挑，前后手连贯。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-209-changsha"
+      ],
+      "campaign_candidate_ids": [
+        "M16"
+      ]
+    },
+    {
+      "id": "CHR-chunyu-dao",
+      "name": "淳于导",
+      "courtesy_name": "不详",
+      "faction": "文学·曹营",
+      "lifespan": "史实未证",
+      "origin": "不详",
+      "priority": "P1",
+      "status": "文学人物/独立史实未证",
+      "source_volume": null,
+      "source_chapter": "《演义》第41回",
+      "novel_chapter": 41,
+      "weapons": [
+        "W02",
+        "W01"
+      ],
+      "clothing_armor": [
+        "CA02",
+        "A02"
+      ],
+      "horses": [
+        "H01"
+      ],
+      "biography": "长坂小说将领。",
+      "appearance_evidence": "无可靠正史个人体貌。",
+      "weapon_evidence": "无史证。",
+      "legend": "长坂追敌文学。",
+      "design_requirements": "纤长、红缨浅衣 E。",
+      "move_design": "快速追击、短突刺。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [],
+      "campaign_candidate_ids": []
+    },
+    {
+      "id": "CHR-xiahou-jie",
+      "name": "夏侯杰",
+      "courtesy_name": "不详",
+      "faction": "文学·曹营",
+      "lifespan": "史实未证",
+      "origin": "不详",
+      "priority": "P1",
+      "status": "文学人物/独立史实未证",
+      "source_volume": null,
+      "source_chapter": "《演义》第42回",
+      "novel_chapter": 42,
+      "weapons": [
+        "W02"
+      ],
+      "clothing_armor": [
+        "CA02",
+        "A02"
+      ],
+      "horses": [
+        "H01"
+      ],
+      "biography": "长坂桥头小说人物。",
+      "appearance_evidence": "无可靠正史个人体貌。",
+      "weapon_evidence": "无史证。",
+      "legend": "桥头喝退惊惧文学。",
+      "design_requirements": "细长浅青衣 E，和晏明区别。",
+      "move_design": "桥头疾进、避让空档。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [],
+      "campaign_candidate_ids": []
+    },
+    {
+      "id": "CHR-yan-ming",
+      "name": "晏明",
+      "courtesy_name": "不详",
+      "faction": "文学·曹营",
+      "lifespan": "史实未证",
+      "origin": "不详",
+      "priority": "P1",
+      "status": "文学人物/独立史实未证",
+      "source_volume": null,
+      "source_chapter": "《演义》第41回",
+      "novel_chapter": 41,
+      "weapons": [
+        "W03",
+        "W01"
+      ],
+      "clothing_armor": [
+        "CA02",
+        "A03"
+      ],
+      "horses": [
+        "H01"
+      ],
+      "biography": "长坂小说将领。",
+      "appearance_evidence": "无可靠个人传记。",
+      "weapon_evidence": "无史证。",
+      "legend": "长坂交锋文学。",
+      "design_requirements": "宽腹沙黄衣厚甲 E。",
+      "move_design": "宽范围压迫、缓收势。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [],
+      "campaign_candidate_ids": []
+    },
+    {
+      "id": "CHR-xiahou-en",
+      "name": "夏侯恩",
+      "courtesy_name": "不详",
+      "faction": "文学·曹营",
+      "lifespan": "史实未证",
+      "origin": "不详",
+      "priority": "P1",
+      "status": "文学人物/独立史实未证",
+      "source_volume": null,
+      "source_chapter": "《演义》第41回",
+      "novel_chapter": 41,
+      "weapons": [
+        "W04"
+      ],
+      "clothing_armor": [
+        "CA02",
+        "A02"
+      ],
+      "horses": [
+        "H01"
+      ],
+      "biography": "小说中曹操背剑将，赵云夺青釭剑。",
+      "appearance_evidence": "无可靠个人传记。",
+      "weapon_evidence": "无史证。",
+      "legend": "青釭剑为小说。",
+      "design_requirements": "褐衣、明显佩剑 E。",
+      "move_design": "逃跑、剑击与掉落叙事；现行虎符掉落不擅改。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [],
+      "campaign_candidate_ids": []
+    },
+    {
+      "id": "CHR-liu-zhang",
+      "name": "刘璋",
+      "courtesy_name": "季玉",
+      "faction": "益州",
+      "lifespan": "?–220",
+      "origin": "江夏竟陵家族",
+      "priority": "P2",
+      "status": "历史人物",
+      "source_volume": 31,
+      "source_chapter": "刘二牧传",
+      "novel_chapter": 65,
+      "weapons": [
+        "W04"
+      ],
+      "clothing_armor": [
+        "CA01",
+        "CA03",
+        "A09"
+      ],
+      "horses": [
+        "H03"
+      ],
+      "biography": "继刘焉领益州，迎刘备，214降。",
+      "appearance_evidence": "性情、治理见传，体貌不详。",
+      "weapon_evidence": "无专武证据。",
+      "legend": "成都受降有史据；具体演出 E。",
+      "design_requirements": "官袍、沉重表情，不强制武将肌肉。",
+      "move_design": "非主战角色；剧情动作及防卫为 E。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-211-yizhou",
+        "EV-212-luo",
+        "EV-214-chengdu"
+      ],
+      "campaign_candidate_ids": [
+        "M18",
+        "M20",
+        "M21"
+      ]
+    },
+    {
+      "id": "CHR-deng-mao",
+      "name": "邓茂",
+      "courtesy_name": "不详",
+      "faction": "文学·黄巾",
+      "lifespan": "史实未证",
+      "origin": "不详",
+      "priority": "P2",
+      "status": "文学人物/独立史实未证",
+      "source_volume": null,
+      "source_chapter": "《演义》第1回",
+      "novel_chapter": 1,
+      "weapons": [
+        "W02",
+        "W01"
+      ],
+      "clothing_armor": [
+        "CA08",
+        "A02"
+      ],
+      "horses": [
+        "H01"
+      ],
+      "biography": "小说程远志副将。",
+      "appearance_evidence": "无可靠个人传记。",
+      "weapon_evidence": "无史证。",
+      "legend": "小说与张飞交锋。",
+      "design_requirements": "轻装副将、黄巾 E。",
+      "move_design": "短矛冲进、迅速撤势。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-184-oath"
+      ],
+      "campaign_candidate_ids": [
+        "M01"
+      ]
+    },
+    {
+      "id": "CHR-han-xuan",
+      "name": "韩玄",
+      "courtesy_name": "字不详",
+      "faction": "荆南",
+      "lifespan": "?–?",
+      "origin": "籍贯待考",
+      "priority": "P2",
+      "status": "历史人物",
+      "source_volume": 32,
+      "source_chapter": "先主传；卷36黄忠传相关背景",
+      "novel_chapter": 53,
+      "weapons": [
+        "W04",
+        "W10"
+      ],
+      "clothing_armor": [
+        "CA01",
+        "CA03",
+        "A09"
+      ],
+      "horses": [
+        "H01"
+      ],
+      "biography": "长沙太守，刘备南征四郡时归附。",
+      "appearance_evidence": "体貌不详。",
+      "weapon_evidence": "无专武证据。",
+      "legend": "魏延斩韩玄、长沙故事属演义53回。",
+      "design_requirements": "郡守服、短甲可选，非必然反派。",
+      "move_design": "剧情号令、守城指挥 E。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [
+        "EV-209-jingnan",
+        "EV-209-changsha"
+      ],
+      "campaign_candidate_ids": [
+        "M16"
+      ]
+    },
+    {
+      "id": "CHR-huang-xu",
+      "name": "黄叙",
+      "courtesy_name": "字不详",
+      "faction": "蜀",
+      "lifespan": "?–?",
+      "origin": "南阳家族",
+      "priority": "P2",
+      "status": "历史人物",
+      "source_volume": 36,
+      "source_chapter": "黄忠传",
+      "novel_chapter": null,
+      "weapons": [
+        "W01",
+        "W05"
+      ],
+      "clothing_armor": [
+        "CA02",
+        "A02"
+      ],
+      "horses": [
+        "H01"
+      ],
+      "biography": "黄忠之子，本传记早没无后；不推定成年战将。",
+      "appearance_evidence": "年龄体貌不详。",
+      "weapon_evidence": "无专武证据。",
+      "legend": "作为可战斗人物属于项目再创作；具体文本待查。",
+      "design_requirements": "若用成年战将须另标虚构；不复制黄忠。",
+      "move_design": "预留，不默认可玩；原创新招须评审。",
+      "verification": "v1 research; cited chapter locator, exact passages and editions pending unless expressly marked",
+      "world_event_ids": [],
+      "campaign_candidate_ids": []
+    }
+  ]
+}
