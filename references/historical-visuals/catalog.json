@@ -1,0 +1,679 @@
+{
+  "schema_version": 1,
+  "updated": "2026-12-14",
+  "scope": "Eastern Han (25–220), Three Kingdoms (220–280), Western Jin (265–316), Eastern Jin (317–420); separately marked later visual traditions",
+  "note": "A is original period artifact/image or archaeological corpus (not necessarily contemporary depiction of each story); B transmitted later copy; C later narrative. A does not imply a verified original photograph, exact dating or image license. Link-only records are not offline assets. Direct image URLs are web previews, not verified high-resolution masters.",
+  "counts": {
+    "records": 34,
+    "by_grade": {
+      "A": 29,
+      "B": 3,
+      "C": 2
+    },
+    "embedded_images": 14,
+    "downloadable_candidates": 11,
+    "local_images_committed": 0
+  },
+  "entries": [
+    {
+      "id": "EH-001",
+      "title": "打虎亭汉墓宴饮百戏图",
+      "period": "东汉晚期",
+      "region": "河南新密",
+      "grade": "A",
+      "category": "mural",
+      "source": "https://wwj.zhengzhou.gov.cn/country/3176929.jhtml",
+      "institution": "郑州市文物局；Wikimedia Commons",
+      "object": "2号墓壁画",
+      "design": "席地宴饮、冠帽、长袖、食案、帷幔和群像构图",
+      "limit": "墓葬图像不等同于生活摄影；原图仅740×492，不宜用于纹样细节。",
+      "rights": "PD-Art / Public Domain Mark 1.0（Commons 标记；各法域可能不同）",
+      "images": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/1/13/Dahuting_tomb_banquet_scene_with_jugglers%2C_Eastern_Han_Dynasty%2C_mural.jpg",
+          "view": "宴饮局部，740×492",
+          "download": true
+        }
+      ],
+      "extra": [
+        "https://commons.wikimedia.org/wiki/File:Dahuting_tomb_banquet_scene_with_jugglers,_Eastern_Han_Dynasty,_mural.jpg",
+        "https://www.eeo.com.cn/2025/0515/726717.shtml"
+      ]
+    },
+    {
+      "id": "EH-002",
+      "title": "望都汉墓职官群像",
+      "period": "东汉中晚期",
+      "region": "河北保定望都",
+      "grade": "A",
+      "category": "character",
+      "source": "https://www.hbswwkg.com/2021-05/26/content_8508236.html",
+      "institution": "河北省文物考古研究院",
+      "object": "《望都汉墓壁画》，1955",
+      "design": "按门下史、门亭长、主簿、门下小吏等榜题建立身份与服装参考；重点追踪站姿与执简形象",
+      "limit": "此入口为图录书目及封面，不是完整图版；需从馆藏或合法图书取得各图。",
+      "rights": "link-only; image reuse not established",
+      "images": [],
+      "extra": [
+        "https://www.wzbwg.com/yanjiuinfo/11793",
+        "https://szzy.7lue.cn/read/1d756a0d8b8a542304faef75ac39812f/0f7d49cd42d9ffb37c0e4aaea5b1e324.md"
+      ]
+    },
+    {
+      "id": "EH-003",
+      "title": "和林格尔东汉墓壁画",
+      "period": "东汉晚期",
+      "region": "内蒙古和林格尔",
+      "grade": "A",
+      "category": "mural",
+      "source": "https://jswm.nmgnews.com.cn/system/2021/05/17/013126050.shtml",
+      "institution": "内蒙古博物院展陈报道",
+      "object": "宁城图、护乌桓校尉幕府图、牧马图、出行图",
+      "design": "边关城邑、幕府、行旅、牧马与官员身份场景",
+      "limit": "报道中的图为现代摹本，单独记录，不能误称原壁画。",
+      "rights": "link-only; image reuse not established",
+      "images": [],
+      "extra": [
+        "https://books.google.com/books/about/%E5%92%8C%E6%9E%97%E6%A0%BC%E7%88%BE%E6%BC%A2%E5%A2%93%E5%A3%81%E7%95%AB.html?id=YXBIAQAAIAAJ"
+      ]
+    },
+    {
+      "id": "EH-004",
+      "title": "东汉女性陶俑",
+      "period": "1—2世纪",
+      "region": "中国",
+      "grade": "A",
+      "category": "character",
+      "source": "https://www.metmuseum.org/art/collection/search/52552",
+      "institution": "The Met",
+      "object": "56.61.2",
+      "design": "长衣、领口、袖口与双手交叠的站姿；基础女性角色轮廓",
+      "limit": "陶俑比例与残存颜料不能直接当作真人比例或完整色谱。",
+      "rights": "public-domain (The Met)",
+      "images": [
+        {
+          "url": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/52552/82622/main-image",
+          "view": "正面",
+          "download": true
+        }
+      ],
+      "extra": []
+    },
+    {
+      "id": "EH-005",
+      "title": "东汉彩绘陶舞俑",
+      "period": "东汉25—220",
+      "region": "中国",
+      "grade": "A",
+      "category": "character",
+      "source": "https://www.metmuseum.org/art/collection/search/49535",
+      "institution": "The Met",
+      "object": "1994.605.86",
+      "design": "舞姿、头饰、动态重心、民间娱乐人物",
+      "limit": "俑为夸张造型；第二张图是群像而非严格侧视。",
+      "rights": "public-domain (The Met)",
+      "images": [
+        {
+          "url": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/49535/1434228/main-image",
+          "view": "单俑",
+          "download": true
+        },
+        {
+          "url": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/49535/1567677/main-image",
+          "view": "群像",
+          "download": true
+        }
+      ],
+      "extra": []
+    },
+    {
+      "id": "EH-006",
+      "title": "东汉四川彩绘陶乐舞俑",
+      "period": "2世纪",
+      "region": "四川",
+      "grade": "A",
+      "category": "character",
+      "source": "https://www.clevelandart.org/art/2023.98",
+      "institution": "Cleveland Museum of Art",
+      "object": "2023.98",
+      "design": "花饰冠、束腰、衣袖与跪姿动态；可进一步查头部和身体分件",
+      "limit": "演艺角色服装不能泛化为所有贵族或女性。",
+      "rights": "CC0 / Cleveland Museum of Art Open Access",
+      "images": [
+        {
+          "url": "https://www.clevelandart.org/_next/image?q=75&url=https%3A%2F%2Fpiction.clevelandart.org%2Fcma%2Fump.di%3Fe%3DA6E1D4646EB77E0EB60CCA5450647B9B3985540CA5E4FD34F47AEF8C92B226E8%26s%3D24247294%26se%3D399313166%26v%3D3%26f%3D%5Cd2162%5Cu336921622%5C2023.98_o5.jpg&w=640",
+          "view": "640px 馆站预览",
+          "download": false
+        }
+      ],
+      "extra": [
+        "https://www.clevelandart.org/art/2023.98.a",
+        "https://www.clevelandart.org/art/2023.98.b"
+      ]
+    },
+    {
+      "id": "EH-007",
+      "title": "击鼓说唱俑",
+      "period": "东汉",
+      "region": "四川成都天回山",
+      "grade": "A",
+      "category": "character",
+      "source": "https://www.chnmuseum.cn/yj/xscg/xslw/201812/t20181224_33081.shtml",
+      "institution": "中国国家博物馆",
+      "object": "1957年出土，高56cm",
+      "design": "短裤、头帻、赤足表演者、鼓与姿势；酒肆及市井 NPC",
+      "limit": "形体为表演性夸张，不作为写实人体比例。",
+      "rights": "link-only; image reuse not established",
+      "images": [],
+      "extra": []
+    },
+    {
+      "id": "EH-008",
+      "title": "绿釉陶骑马俑",
+      "period": "1—2世纪",
+      "region": "中国",
+      "grade": "A",
+      "category": "transport",
+      "source": "https://www.metmuseum.org/art/collection/search/62843",
+      "institution": "The Met",
+      "object": "16.149.2",
+      "design": "骑兵冠帽、坐姿、马具可见外形与正反面观察",
+      "limit": "小型明器省略细节；未见之部位不凭空补成制式。",
+      "rights": "public-domain (The Met)",
+      "images": [
+        {
+          "url": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/62843/2469890/main-image",
+          "view": "一侧",
+          "download": true
+        },
+        {
+          "url": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/62843/2469889/main-image",
+          "view": "另一侧",
+          "download": true
+        }
+      ],
+      "extra": []
+    },
+    {
+      "id": "EH-009",
+      "title": "车马出行画像石",
+      "period": "2世纪",
+      "region": "山东嘉祥武氏祠风格",
+      "grade": "A",
+      "category": "transport",
+      "source": "https://www.clevelandart.org/art/1985.73",
+      "institution": "Cleveland Museum of Art",
+      "object": "1985.73",
+      "design": "有盖车、乘员、随从与队列；横向场景构图",
+      "limit": "馆方称武氏祠风格，非确认出自武氏祠；不可从浮雕推绝对尺度。",
+      "rights": "CC0 / Cleveland Museum of Art Open Access",
+      "images": [
+        {
+          "url": "https://www.clevelandart.org/_next/image?q=75&url=https%3A%2F%2Fpiction.clevelandart.org%2Fcma%2Fump.di%3Fe%3D26EC065E15955F09C2593536C3A6C77C70B9A1F11179C8B3CAFA2CBDDE161607%26s%3D24247294%26se%3D399313166%26v%3D1%26f%3D%5Cd0078%5Cu236000782%5C1985.73_o5.jpg&w=640",
+          "view": "640px 馆站预览",
+          "download": false
+        }
+      ],
+      "extra": []
+    },
+    {
+      "id": "EH-010",
+      "title": "蜀地汉代画像砖",
+      "period": "东汉晚期为主（逐墓核验）",
+      "region": "四川成都",
+      "grade": "A",
+      "category": "mural",
+      "source": "https://m.thepaper.cn/newsDetail_forward_18243620?from=sohu",
+      "institution": "考古研究文章转载；图版有墓葬信息",
+      "object": "扬子山、昭觉寺等画像砖",
+      "design": "迎谒、车马、盐场、狩猎、宴饮、舞乐及生产场景",
+      "limit": "图版、排列复原与原件须区分；文章图片权利未确认。",
+      "rights": "link-only; image reuse not established",
+      "images": [],
+      "extra": []
+    },
+    {
+      "id": "EH-011",
+      "title": "陶屋模型",
+      "period": "东汉",
+      "region": "中国",
+      "grade": "A",
+      "category": "architecture",
+      "source": "https://www.metmuseum.org/art/collection/search/62567",
+      "institution": "The Met",
+      "object": "51.127.2a–f",
+      "design": "建筑立面、开窗、瓦顶、层叠关系与墙面装饰",
+      "limit": "馆藏名为 Model of a House，不能直接认定为某城门的实测复原。",
+      "rights": "public-domain (The Met)",
+      "images": [
+        {
+          "url": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/62567/82080/main-image",
+          "view": "建筑立面",
+          "download": true
+        }
+      ],
+      "extra": []
+    },
+    {
+      "id": "EH-012",
+      "title": "陶粮仓模型",
+      "period": "1世纪—3世纪初",
+      "region": "中国",
+      "grade": "A",
+      "category": "architecture",
+      "source": "https://www.metmuseum.org/art/collection/search/52010",
+      "institution": "The Met",
+      "object": "13.100.11",
+      "design": "圆仓、屋顶、架高轮廓；村庄与粮仓道具",
+      "limit": "明器提供形制线索，不能直接按模型比例建实物。",
+      "rights": "public-domain (The Met)",
+      "images": [
+        {
+          "url": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/52010/71827/main-image",
+          "view": "外形",
+          "download": true
+        }
+      ],
+      "extra": []
+    },
+    {
+      "id": "EH-013",
+      "title": "陶瞭望楼模型",
+      "period": "2世纪",
+      "region": "中国",
+      "grade": "A",
+      "category": "architecture",
+      "source": "https://asia.si.edu/explore-art-culture/collections/search/edanmdm%3Afsg_F1907.68a-d/",
+      "institution": "Smithsonian National Museum of Asian Art",
+      "object": "F1907.68a-d",
+      "design": "两层楼、屋顶、围水空间及守望人物；坞堡和哨塔视觉参考",
+      "limit": "馆藏页索引已检索到；图片直链未核验，权利以馆站逐项标记为准。",
+      "rights": "link-only; image reuse not established",
+      "images": [],
+      "extra": []
+    },
+    {
+      "id": "EH-014",
+      "title": "陶羊圈与骑者",
+      "period": "约1世纪—3世纪初",
+      "region": "中国",
+      "grade": "A",
+      "category": "daily-life",
+      "source": "https://www.metmuseum.org/art/collection/search/49522",
+      "institution": "The Met",
+      "object": "2000.662.5",
+      "design": "牲畜围栏、牧人及乡村生活资产",
+      "limit": "祭葬模型并非牲畜标准解剖图。",
+      "rights": "public-domain (The Met)",
+      "images": [
+        {
+          "url": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/49522/174421/main-image",
+          "view": "斜视",
+          "download": true
+        }
+      ],
+      "extra": []
+    },
+    {
+      "id": "EH-015",
+      "title": "墓门空心画像砖构件（柱、过梁）",
+      "period": "100—200",
+      "region": "中国",
+      "grade": "A",
+      "category": "architecture",
+      "source": "https://www.clevelandart.org/art/1915.66",
+      "institution": "Cleveland Museum of Art",
+      "object": "1915.66；1915.69",
+      "design": "柱梁组合、模印纹带、骑者和官员小图案",
+      "limit": "墓门结构不等于地上城门；原图可从馆藏下载。",
+      "rights": "CC0 / Cleveland Museum of Art Open Access",
+      "images": [],
+      "extra": [
+        "https://www.clevelandart.org/art/1915.69"
+      ]
+    },
+    {
+      "id": "TK-001",
+      "title": "朱村东汉—曹魏壁画墓",
+      "period": "东汉末至曹魏",
+      "region": "河南洛阳朱村",
+      "grade": "A",
+      "category": "mural",
+      "source": "https://www.gumumuseum.com/relic/196",
+      "institution": "洛阳古墓博物馆",
+      "object": "1991年发现",
+      "design": "宴饮图的夫妇、仆从、冠帽、长袍、食案；车马出行图的交通场景",
+      "limit": "馆方断代为过渡时期，不能强行指定某年；馆页图片入口与外部复原图需核对。",
+      "rights": "link-only; image reuse not established",
+      "images": [],
+      "extra": [
+        "https://m.thepaper.cn/newsDetail_forward_2940138"
+      ]
+    },
+    {
+      "id": "TK-002",
+      "title": "朱然墓宫闱宴乐图漆案",
+      "period": "三国孙吴222—280（朱然墓出土）",
+      "region": "安徽马鞍山",
+      "grade": "A",
+      "category": "mural",
+      "source": "https://www.shanghaimuseum.net/mu/frontend/pg/m/article/id/P00005535",
+      "institution": "上海博物馆展览；朱然家族墓地博物馆藏",
+      "object": "1984年出土",
+      "design": "宫廷帐幕、礼仪位次、贵族衣冠、侍者、羽林郎与百戏；优先检查图2的细部",
+      "limit": "漆画可能表现更早汉代宫宴或典故，不等于孙吴某场宴会现场照片；图像题意仍有研究争议。",
+      "rights": "link-only; image reuse not established",
+      "images": [],
+      "extra": [
+        "https://bpb-us-w2.wpmucdn.com/voices.uchicago.edu/dist/8/175/files/2013/11/presentation.pdf#page=2",
+        "https://bpb-us-w2.wpmucdn.com/voices.uchicago.edu/dist/8/175/files/2013/11/presentation.pdf#page=4",
+        "https://www.cnacs.net.cn/14/202404/5934.html"
+      ]
+    },
+    {
+      "id": "TK-003",
+      "title": "朱然墓漆盘及生活道具组",
+      "period": "三国孙吴",
+      "region": "安徽马鞍山（器物制作地须逐件核查）",
+      "grade": "A",
+      "category": "daily-life",
+      "source": "https://jg-static.eeo.com.cn/article/info?channelUuid=1ee6038e438f47d38ea457155b9d1ae9&id=8590582a6f2645ac9d6c40bdfe092313",
+      "institution": "经济观察网图文展览报道",
+      "object": "童子对棍图漆盘、人物故事扁壶、漆凭几、漆砚、青瓷碓房/马厩",
+      "design": "人物动作、漆器纹样、家具、马厩和手工业",
+      "limit": "报道照片仅作链接；不要把图像题材、出土地与生产地混同。",
+      "rights": "link-only; image reuse not established",
+      "images": [],
+      "extra": [
+        "https://www.cnacs.net.cn/14/202404/5934.html"
+      ]
+    },
+    {
+      "id": "TK-004",
+      "title": "孙吴陶院落",
+      "period": "三国吴",
+      "region": "湖北鄂州，1967年出土",
+      "grade": "A",
+      "category": "architecture",
+      "source": "https://www.chnmuseum.cn/portals/0/web/zt/gudai/detail5.html",
+      "institution": "中国国家博物馆；摄影 Gary Lee Todd",
+      "object": "长54cm、宽48cm",
+      "design": "庭院、围合布局、入口、角部构筑物、瓦顶；江东民居及庄园参考",
+      "limit": "比例不直接外推，照片色彩受照明影响。",
+      "rights": "CC BY-SA 3.0（Gary Lee Todd；原图未修改；衍生图需遵守同许可）",
+      "images": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/1/13/Pottery_courtyard%2C_3_kingdoms%2C_Wu%2C_Hubei%2C_1967._NationalMusemBeijing.JPG",
+          "view": "斜视原照片，1600×1067",
+          "download": true
+        }
+      ],
+      "extra": [
+        "https://commons.wikimedia.org/wiki/File:Pottery_courtyard,_3_kingdoms,_Wu,_Hubei,_1967._NationalMusemBeijing.JPG",
+        "https://creativecommons.org/licenses/by-sa/3.0/"
+      ]
+    },
+    {
+      "id": "TK-005",
+      "title": "三国龙首长柄青铜勺",
+      "period": "3世纪",
+      "region": "中国",
+      "grade": "A",
+      "category": "daily-life",
+      "source": "https://www.metmuseum.org/art/collection/search/44390",
+      "institution": "The Met",
+      "object": "1994.605.90",
+      "design": "宴饮器皿、金属造型、龙首纹饰",
+      "limit": "表面锈蚀与原始金属色有区别。",
+      "rights": "public-domain (The Met)",
+      "images": [
+        {
+          "url": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/44390/170025/main-image",
+          "view": "全形",
+          "download": true
+        }
+      ],
+      "extra": []
+    },
+    {
+      "id": "TK-006",
+      "title": "三国吴陶踏碓",
+      "period": "三国吴",
+      "region": "江苏南京清凉山，1958年出土",
+      "grade": "A",
+      "category": "daily-life",
+      "source": "https://www.chnmuseum.cn/portals/0/web/zt/gudai/detail5.html",
+      "institution": "中国国家博物馆",
+      "object": "长13cm、宽3.9cm",
+      "design": "农作与加工场景的生活道具形态",
+      "limit": "仅按馆藏条目定位；不自动下载。",
+      "rights": "link-only; image reuse not established",
+      "images": [],
+      "extra": []
+    },
+    {
+      "id": "TK-007",
+      "title": "三国魏陶耳杯",
+      "period": "三国魏",
+      "region": "山东东阿曹植墓",
+      "grade": "A",
+      "category": "daily-life",
+      "source": "https://www.chnmuseum.cn/portals/0/web/zt/gudai/detail5.html",
+      "institution": "中国国家博物馆",
+      "object": "长约11cm",
+      "design": "宴饮器皿、桌案摆设",
+      "limit": "仅作器物参考，不等同于整个魏地餐具制度。",
+      "rights": "link-only; image reuse not established",
+      "images": [],
+      "extra": []
+    },
+    {
+      "id": "TK-008",
+      "title": "蜀托盘献食俑",
+      "period": "三国蜀（报道标注）",
+      "region": "四川",
+      "grade": "A",
+      "category": "character",
+      "source": "https://www.eeo.com.cn/2025/0515/726717.shtml",
+      "institution": "四川博物院藏（报道标注）",
+      "object": "图11",
+      "design": "托盘、侍者服装与动作",
+      "limit": "以报道为线索，馆藏编号和出土地未独立确认；投入制作前补馆方条目。",
+      "rights": "link-only; image reuse not established",
+      "images": [],
+      "extra": []
+    },
+    {
+      "id": "WJ-001",
+      "title": "西晋武吏陶俑",
+      "period": "西晋265—316",
+      "region": "湖南长沙金盆岭，1958年出土",
+      "grade": "A",
+      "category": "character",
+      "source": "https://www.chnmuseum.cn/portals/0/web/zt/gudai/detail5.html",
+      "institution": "中国国家博物馆",
+      "object": "左俑高20cm、右俑高17cm",
+      "design": "武吏冠服与角色轮廓；晚期三国对照",
+      "limit": "西晋形制不可无条件倒推至184—220年。",
+      "rights": "link-only; image reuse not established",
+      "images": [],
+      "extra": []
+    },
+    {
+      "id": "WJ-002",
+      "title": "西晋人物楼阁鸟纹魂瓶",
+      "period": "265—316",
+      "region": "中国",
+      "grade": "A",
+      "category": "architecture",
+      "source": "https://www.clevelandart.org/art/2017.22",
+      "institution": "Cleveland Museum of Art",
+      "object": "2017.22",
+      "design": "楼阁小模型、骑者、叠层装饰与仪式图像",
+      "limit": "魂瓶为象征性明器，不能当实际建筑施工图。",
+      "rights": "CC0 / Cleveland Museum of Art Open Access",
+      "images": [
+        {
+          "url": "https://www.clevelandart.org/_next/image?q=75&url=https%3A%2F%2Fpiction.clevelandart.org%2Fcma%2Fump.di%3Fe%3DB3EE92BC05216745F40B0A2949800606826771AC3D87D1EA1684CF7BDA83DB4B%26s%3D24247294%26se%3D399313166%26v%3D0%26f%3D2017.22_o5.jpg&w=640",
+          "view": "640px 馆站预览",
+          "download": false
+        }
+      ],
+      "extra": []
+    },
+    {
+      "id": "WJ-003",
+      "title": "河西魏晋画像砖：驿使、出行、牧马",
+      "period": "魏晋至十六国，逐墓分期",
+      "region": "甘肃嘉峪关、酒泉等",
+      "grade": "A",
+      "category": "transport",
+      "source": "https://szb.gansudaily.com.cn/gsrb/pc/con/202410/17/c188121.html",
+      "institution": "甘肃日报；图由甘肃省博物馆提供",
+      "object": "2024-10-17图组；果园—新城墓群有257年纪年墓",
+      "design": "骑者、驿传、车马队列、道路、边塞背景",
+      "limit": "不可将同一墓群所有砖统一标为257年；地域特征不可泛化。",
+      "rights": "link-only; image reuse not established",
+      "images": [],
+      "extra": []
+    },
+    {
+      "id": "WJ-004",
+      "title": "河西魏晋画像砖：坞、燕居、乐舞、博戏",
+      "period": "魏晋至十六国，逐墓分期",
+      "region": "甘肃河西",
+      "grade": "A",
+      "category": "architecture",
+      "source": "https://szb.gansudaily.com.cn/gsrb/pc/con/202410/17/c188121.html",
+      "institution": "甘肃日报；甘肃省博物馆供图",
+      "object": "同文图组",
+      "design": "坞堡轮廓、房屋、宴居和娱乐场景",
+      "limit": "核验每块砖原墓编号；晚于西晋者只能对照。",
+      "rights": "link-only; image reuse not established",
+      "images": [],
+      "extra": []
+    },
+    {
+      "id": "WJ-005",
+      "title": "河西魏晋画像砖：扬场、采桑、牧马、庖厨",
+      "period": "魏晋至十六国，逐墓分期",
+      "region": "甘肃河西",
+      "grade": "A",
+      "category": "daily-life",
+      "source": "https://szb.gansudaily.com.cn/gsrb/pc/con/202410/17/c188121.html",
+      "institution": "甘肃日报；甘肃省博物馆供图",
+      "object": "同文图组",
+      "design": "农田、劳动者、牲畜、饮食加工、村庄环境",
+      "limit": "不把图中简化形状当精确尺寸；图版权未确认。",
+      "rights": "link-only; image reuse not established",
+      "images": [],
+      "extra": []
+    },
+    {
+      "id": "EJ-001",
+      "title": "东晋陶女俑",
+      "period": "东晋317—420",
+      "region": "江苏南京，1955年出土",
+      "grade": "A",
+      "category": "character",
+      "source": "https://www.chnmuseum.cn/portals/0/web/zt/gudai/detail5.html",
+      "institution": "中国国家博物馆",
+      "object": "高33.7cm",
+      "design": "东晋女性服饰与三国晚期的跨时代对比",
+      "limit": "仅作晋代参照，不能覆盖三国服制。",
+      "rights": "link-only; image reuse not established",
+      "images": [],
+      "extra": []
+    },
+    {
+      "id": "PA-001",
+      "title": "列女仁智图卷（南宋摹本）",
+      "period": "传东晋顾恺之／现存南宋摹本",
+      "region": "中国",
+      "grade": "B",
+      "category": "painting",
+      "source": "https://www.dpm.org.cn/collection/paint/228747.html",
+      "institution": "故宫博物院",
+      "object": "新00147328",
+      "design": "进贤冠、曲线大袖、腰绶、女子髻与深衣；结合汉画像石校验",
+      "limit": "故事年代、原本推断与现存摹本年代分开；故宫认为保存部分汉代元素，不是原始东汉照片。",
+      "rights": "link-only; image reuse not established",
+      "images": [],
+      "extra": [
+        "https://minghuaji.dpm.org.cn/paint/detail?id=lu1jr0lz36jyf9g53rftxm2mabhu0u85",
+        "https://www.dpm.org.cn/paints/talk/210581.html"
+      ]
+    },
+    {
+      "id": "PA-002",
+      "title": "洛神赋图卷（宋摹本）",
+      "period": "传东晋顾恺之／现存宋摹本",
+      "region": "中国",
+      "grade": "B",
+      "category": "painting",
+      "source": "https://www.dpm.org.cn/collection/paint/234597.html",
+      "institution": "故宫博物院",
+      "object": "新00147329",
+      "design": "曹植文学场景、衣带动态、河岸人物群像和叙事构图",
+      "limit": "文学神话与后代摹本；不能用来确定曹植本人样貌或军装。",
+      "rights": "link-only; image reuse not established",
+      "images": [],
+      "extra": [
+        "https://minghuaji.dpm.org.cn/paint/detail?id=69037b434240e1bbaa99067ca79e94f3&topicType=14"
+      ]
+    },
+    {
+      "id": "PA-003",
+      "title": "洛神图（Freer 本）",
+      "period": "南宋约1150—1250",
+      "region": "中国",
+      "grade": "B",
+      "category": "painting",
+      "source": "https://asia.si.edu/explore-art-culture/collections/search/edanmdm%3Afsg_F1914.53/",
+      "institution": "Smithsonian National Museum of Asian Art",
+      "object": "F1914.53",
+      "design": "人物姿势、服装衣纹与分段叙事；对照故宫本",
+      "limit": "后世摹本；高清分段可经档案入口查看，未独立核验每图授权。",
+      "rights": "link-only; image reuse not established",
+      "images": [],
+      "extra": [
+        "https://archive.asia.si.edu/SongYuan/F1914.53/F1914.53.asp"
+      ]
+    },
+    {
+      "id": "PA-004",
+      "title": "至治新刊全相平话三国志",
+      "period": "元至治1321—1323",
+      "region": "中国，现藏日本",
+      "grade": "C",
+      "category": "illustration",
+      "source": "https://www.digital.archives.go.jp/item/2324051",
+      "institution": "日本国立公文书馆",
+      "object": "重002-0002，第5册",
+      "design": "古籍逐页上图；三国故事叙事、人物出场、章节构图",
+      "limit": "距三国逾千年；元代插图不是东汉/三国服制证据；页面仅明确元数据CC0，图像权限需独立确认。",
+      "rights": "link-only; image reuse not established",
+      "images": [],
+      "extra": [
+        "https://www.archives.go.jp/exhibition/digital/rekishihouko/h26contents/26_1010.html",
+        "https://www.digital.archives.go.jp/pickup/127/129"
+      ]
+    },
+    {
+      "id": "PA-005",
+      "title": "新刻三国志前传",
+      "period": "清嘉庆1796—1820",
+      "region": "苏州",
+      "grade": "C",
+      "category": "illustration",
+      "source": "https://www.metmuseum.org/art/collection/search/911921",
+      "institution": "The Met",
+      "object": "2025.411",
+      "design": "木版叙事、人物区分与场景构图参考",
+      "limit": "后世叙事风格，不是三国形制依据；馆页可查看，图片直链本轮未打开。",
+      "rights": "public-domain (The Met)",
+      "images": [],
+      "extra": []
+    }
+  ]
+}
