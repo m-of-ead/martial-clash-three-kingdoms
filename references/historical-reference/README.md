@@ -25,4 +25,4 @@ P0六将先完成原文逐条对读、图版与姿态模板；P1当前章回和�
 全史年表现有77条历史／文学事件、71个地点、35个候选叙事节点；人物索引新增 `world_event_ids` 和 `campaign_candidate_ids`，六名核心武将档案追加反向索引。地图采用公共领域 Natural Earth 现代物理底图，仅用于地理参照。
 
 ## Historical Visual Atlas · 实物与绘画图片库
-[图册与原始图片](visual-atlas/README.md) · [机器可读索引](visual-atlas/index.json) · [第一章镜头参考](visual-atlas/chapter-01.md) · [待核图像](visual-atlas/pending.md) · [图权署名](visual-atlas/CREDITS.md)。20 张图片已通过离线解码与哈希校验。[本地图册](visual-atlas/LOCAL-GALLERY.md)。另有 17 条来源待核。
+[图册与原始图片](visual-atlas/README.md) · [机器可读索引](visual-atlas/index.json) · [第一章镜头参考](visual-atlas/chapter-01.md) · [待核图像](visual-atlas/pending.md) · [图权署名](visual-atlas/CREDITS.md)。20 条参考记录，共 32 张图片已通过离线解码与哈希校验。[汉代彩绘陶骑兵俑 13 图](visual-atlas/met-44410.md)。[本地图册](visual-atlas/LOCAL-GALLERY.md)。另有 17 条来源待核。

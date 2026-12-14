@@ -1,15 +1,15 @@
 {
   "schema": "historical-visual-atlas-v1",
-  "updated": "2026-12-07",
-  "status": "20 local reference images decoded and SHA-256 verified; see manifest.json",
+  "updated": "2026-12-14",
+  "status": "20 reference entries, 32 photographs decoded and SHA-256 verified. See manifest.json.",
   "records": [
     {
       "id": "VR-horse-cavalry-painted",
       "title": "汉代彩绘陶骑兵俑",
       "collection": "The Metropolitan Museum of Art, New York",
-      "accession": "1994.605.110a,b",
+      "accession": "1994.605.110a, b",
       "object_id": 44410,
-      "date": "汉，前206–220",
+      "date": "汉代（公元前 206 年至公元 220 年）",
       "category": "horses",
       "evidence": "A",
       "source_page": "https://www.metmuseum.org/art/collection/search/44410",
@@ -17,8 +17,8 @@
       "license": "CC0-1.0",
       "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "license_evidence": "https://www.metmuseum.org/hubs/open-access",
-      "credit": "The Metropolitan Museum of Art, New York; 1994.605.110a,b",
-      "purpose": "马身云气装饰、骑手衣装与座姿；木腿不存，不能量马腿长。",
+      "credit": "The Metropolitan Museum of Art, New York · Charlotte C. and John C. Weber Collection, Gift of Charlotte C. and John C. Weber, 1994 · 1994.605.110a, b",
+      "purpose": "比对骑者冠发轮廓、衣身分格、跨坐姿势和马体彩绘。原木腿已佚，不能据俑推算马腿长度，也无法指认三国特定人物或阵营。",
       "component_ids": [
         "H01",
         "H02",
@@ -42,8 +42,123 @@
       ],
       "local_path": "images/horses/horse-cavalry-painted.jpg",
       "rights_status": "approved-for-reference-download",
-      "image_checked": "source page Public Domain and direct image viewed 2026-12-07",
-      "local_status": "verified"
+      "image_checked": "2026-12-14 · The Met catalog, Public Domain and all 13 photographs reviewed",
+      "local_status": "verified",
+      "title_en": "Horse and cavalry rider",
+      "medium": "彩绘陶（Earthenware with pigment）",
+      "object_dimensions_cm": {
+        "horse": {
+          "height": 34.3,
+          "length": 47.5
+        },
+        "rider": {
+          "height": 33,
+          "width": 24.8
+        }
+      },
+      "view_gallery": "met-44410.md",
+      "image_id": 2021244,
+      "view_group": "人马合置",
+      "view_title": "马首朝右",
+      "view_note": "对照坐姿、骑者与马背的接触，以及颈侧到后躯的彩绘走向。",
+      "additional_views": [
+        {
+          "image_id": 2021243,
+          "group": "人马合置",
+          "title": "正面",
+          "note": "从正面看骑者双腿分跨的位置、两袖与马颈的遮挡。",
+          "image_url": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/44410/2021243/main-image",
+          "local_path": "images/horses/met-44410/2021243.jpg"
+        },
+        {
+          "image_id": 2021242,
+          "group": "人马合置",
+          "title": "马首朝左",
+          "note": "对读另一侧的卷曲纹与马颈轮廓，注意两边保存程度不同。",
+          "image_url": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/44410/2021242/main-image",
+          "local_path": "images/horses/met-44410/2021242.jpg"
+        },
+        {
+          "image_id": 2021241,
+          "group": "人马合置",
+          "title": "背面",
+          "note": "看头后红色区域、颈后深色带、肩背与马臀的关系。",
+          "image_url": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/44410/2021241/main-image",
+          "local_path": "images/horses/met-44410/2021241.jpg"
+        },
+        {
+          "image_id": 2021240,
+          "group": "马体",
+          "title": "马首朝右",
+          "note": "分离骑者后可见的背部轮廓和侧腹卷曲纹。",
+          "image_url": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/44410/2021240/main-image",
+          "local_path": "images/horses/met-44410/2021240.jpg"
+        },
+        {
+          "image_id": 2021126,
+          "group": "马体",
+          "title": "正面",
+          "note": "对照正胸圆形纹与马面正中的色带。",
+          "image_url": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/44410/2021126/main-image",
+          "local_path": "images/horses/met-44410/2021126.jpg"
+        },
+        {
+          "image_id": 2021125,
+          "group": "马体",
+          "title": "马首朝左",
+          "note": "对照颈侧和后躯的卷曲纹，保留两侧各自形状。",
+          "image_url": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/44410/2021125/main-image",
+          "local_path": "images/horses/met-44410/2021125.jpg"
+        },
+        {
+          "image_id": 2021124,
+          "group": "马体",
+          "title": "背面",
+          "note": "由上而下看臀部的环形纹和两侧卷曲纹。",
+          "image_url": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/44410/2021124/main-image",
+          "local_path": "images/horses/met-44410/2021124.jpg"
+        },
+        {
+          "image_id": 2021123,
+          "group": "马体",
+          "title": "底部",
+          "note": "观察中空部位和腿部接口。原木腿已佚，无法据此量出腿长。",
+          "image_url": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/44410/2021123/main-image",
+          "local_path": "images/horses/met-44410/2021123.jpg"
+        },
+        {
+          "image_id": 2021122,
+          "group": "马体",
+          "title": "俯视",
+          "note": "看背部横向色带与两侧彩绘的衔接，区分画上的线和实体轮廓。",
+          "image_url": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/44410/2021122/main-image",
+          "local_path": "images/horses/met-44410/2021122.jpg"
+        },
+        {
+          "image_id": 2021757,
+          "group": "骑者",
+          "title": "正面",
+          "note": "发际前缘可见深色带，衣身有纵横分格和红点。无法据此确定束发方式。",
+          "image_url": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/44410/2021757/main-image",
+          "local_path": "images/horses/met-44410/2021757.jpg"
+        },
+        {
+          "image_id": 2021121,
+          "group": "骑者",
+          "title": "背面",
+          "note": "后脑红色区域下方留有深色带。仅记录色块和边界，不推定冠名。",
+          "image_url": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/44410/2021121/main-image",
+          "local_path": "images/horses/met-44410/2021121.jpg"
+        },
+        {
+          "image_id": 2021101,
+          "group": "骑者",
+          "title": "底部",
+          "note": "由下方看跨坐的弧度和中空部位。陶俑塑形不宜套用作真人比例。",
+          "image_url": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/44410/2021101/main-image",
+          "local_path": "images/horses/met-44410/2021101.jpg"
+        }
+      ]
     },
     {
       "id": "VR-horse-rider-green",

@@ -6,9 +6,11 @@
 
 ![汉代彩绘陶骑兵俑](images/horses/horse-cavalry-painted.jpg)
 
-汉，前206–220 · A · 马身云气装饰、骑手衣装与座姿；木腿不存，不能量马腿长。
+汉代（公元前 206 年至公元 220 年） · A · 比对骑者冠发轮廓、衣身分格、跨坐姿势和马体彩绘。原木腿已佚，不能据俑推算马腿长度，也无法指认三国特定人物或阵营。
 
-The Metropolitan Museum of Art, New York; 1994.605.110a,b · [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) · [来源](https://www.metmuseum.org/art/collection/search/44410)
+The Metropolitan Museum of Art, New York · Charlotte C. and John C. Weber Collection, Gift of Charlotte C. and John C. Weber, 1994 · 1994.605.110a, b · [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) · [来源](https://www.metmuseum.org/art/collection/search/44410)
+
+[查看同一件藏品的 13 张馆藏照片](met-44410.md)
 
 ## VR-horse-rider-green · 东汉绿釉陶骑马俑
 

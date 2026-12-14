@@ -62,6 +62,29 @@ def write_json(path, data):
     tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     os.replace(tmp, path)
 
+def photographs(entries):
+    """Keep one atlas ID per object and one independently verifiable row per view."""
+    seen_ids, seen_paths, seen_urls = set(), set(), set()
+    for item in entries:
+        for view in [None, *item.get("additional_views", [])]:
+            photo = dict(item)
+            if view:
+                photo.update(id=f"{item['id']}@{view['image_id']}", parent=item["id"],
+                             image_id=view["image_id"], image_url=view["image_url"],
+                             local_path=view["local_path"])
+            if "image_id" in photo:
+                expected = f"/iiif/{item['object_id']}/{photo['image_id']}/"
+                if expected not in urlsplit(photo["image_url"]).path:
+                    raise ValueError("Object/image ID mismatch: " + photo["id"])
+            check_url(photo["image_url"])
+            path = local_path(photo)
+            if photo["id"] in seen_ids or path in seen_paths or photo["image_url"] in seen_urls:
+                raise ValueError("Duplicate reference photograph: " + photo["id"])
+            seen_ids.add(photo["id"])
+            seen_paths.add(path)
+            seen_urls.add(photo["image_url"])
+            yield photo
+
 def gallery(records, manifest):
     lines = ["# 本地历史参考图册", "", "仅包含已实际读取、解码并校验的本地文件。来源和许可见 [CREDITS](CREDITS.md)。", ""]
     by_id = {r["id"]: r for r in records}
@@ -69,20 +92,29 @@ def gallery(records, manifest):
         if row.get("status") != "verified":
             continue
         r = by_id[row["id"]]
+        if "parent" in r:
+            continue
         lines += [f"## {r['id']} · {r['title']}", "",
                   f"![{r['title']}]({r['local_path']})", "",
                   f"{r['date']} · {r['evidence']} · {r['purpose']}", "",
                   f"{r['credit']} · [{r['license']}]({r['license_url']}) · [来源]({r['source_page']})", ""]
+        if r.get("view_gallery"):
+            count = 1 + len(r["additional_views"])
+            lines += [f"[查看同一件藏品的 {count} 张馆藏照片]({r['view_gallery']})", ""]
     (ROOT / "LOCAL-GALLERY.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--verify", action="store_true", help="Read and validate local files against manifest; never downloads.")
     args = ap.parse_args()
-    records = json.loads(INDEX.read_text(encoding="utf-8"))["records"]
+    records = list(photographs(json.loads(INDEX.read_text(encoding="utf-8"))["records"]))
     old = {}
     if MANIFEST.exists():
-        old = {r["id"]: r for r in json.loads(MANIFEST.read_text(encoding="utf-8"))["records"]}
+        rows = json.loads(MANIFEST.read_text(encoding="utf-8"))["records"]
+        old = {r["id"]: r for r in rows}
+        if args.verify and (len(rows) != len(old) or set(old) != {r["id"] for r in records}):
+            print("Index and manifest have different or duplicate photograph IDs.", file=sys.stderr)
+            return 1
     if args.verify and not MANIFEST.exists():
         print("No manifest; local images have not been materialized.", file=sys.stderr)
         return 1
@@ -92,6 +124,8 @@ def main():
         row = {"id": r["id"], "path": r["local_path"], "source": r["source_page"],
                "image_url": r["image_url"], "license": r["license"],
                "license_url": r["license_url"], "credit": r["credit"]}
+        if "image_id" in r:
+            row.update(object_id=r["object_id"], image_id=r["image_id"], parent_id=r.get("parent", r["id"]))
         try:
             if r["rights_status"] != "approved-for-reference-download" or r["license"] not in LICENSES:
                 raise ValueError("Image rights not approved")
@@ -114,6 +148,8 @@ def main():
                 os.replace(tmp, p)
                 time.sleep(0.7)
             row.update(meta, status="verified")
+            if args.verify and any(prev.get(k) != value for k, value in row.items()):
+                raise ValueError("Manifest metadata does not match verified photograph")
             print("OK", r["id"], meta["width"], "x", meta["height"])
         except Exception as exc:
             failures += 1

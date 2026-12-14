@@ -1,6 +1,6 @@
 # Historical Visual Atlas · 历史图像参考图册
 
-20 张来源图像已下载并通过离线解码及 SHA-256 校验。[浏览本地图册](LOCAL-GALLERY.md) · [文件清单](manifest.json)。
+20 条参考记录，共 32 张来源图像已下载并通过离线解码及 SHA-256 校验。[浏览本地图册](LOCAL-GALLERY.md) · [文件清单](manifest.json)。
 
 [机器可读图像索引](index.json) · [授权和署名](CREDITS.md) · [首章分镜参考矩阵](chapter-01.md) · [待补图像](pending.md) · [历史资料库](../README.md)。
 
@@ -10,10 +10,11 @@
 
 [![汉代彩绘陶骑兵俑](images/horses/horse-cavalry-painted.jpg)](https://www.metmuseum.org/art/collection/search/44410)
 
-汉，前206–220 · A · The Metropolitan Museum of Art, New York · 1994.605.110a,b  
-马身云气装饰、骑手衣装与座姿；木腿不存，不能量马腿长。  
+[汉代彩绘陶骑兵俑 · 大都会 44410 号全 13 图](met-44410.md)　·　[馆方主图](https://collectionapi.metmuseum.org/api/collection/v1/iiif/44410/2021244/main-image)<br>
+汉代（公元前 206 年至公元 220 年） · A · The Metropolitan Museum of Art, New York · 1994.605.110a, b<br>
+比对骑者冠发轮廓、衣身分格、跨坐姿势和马体彩绘。原木腿已佚，不能据俑推算马腿长度，也无法指认三国特定人物或阵营。<br>
 设计组件：H01 / H02 / H03 / T01 / T02 / CA02；首章镜头：P03 / P04 / C02 / C04 / C05。  
-署名：The Metropolitan Museum of Art, New York; 1994.605.110a,b · [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) · [来源](https://www.metmuseum.org/art/collection/search/44410)。本地文件：`images/horses/horse-cavalry-painted.jpg`。
+署名：The Metropolitan Museum of Art, New York; 1994.605.110a, b · [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) · [来源](https://www.metmuseum.org/art/collection/search/44410)。本地文件：`images/horses/horse-cavalry-painted.jpg`。
 
 ### VR-horse-rider-green · 东汉绿釉陶骑马俑
 
