@@ -70,7 +70,7 @@ const testValues=(r,k)=>specs.rules.map(x=>check(r,k).reviewed?.includes(x.id)?'
 const key=(r,k)=>[specs.version,r.id,r.phase||'base',k,r.views[k]?.full||'missing',r.views[k]?.crop.join('-'),r.views[k]?.top,r.views[k]?.chin,r.views[k]?.bottom,r.anchor.cm,r.portrait?.full||'',...(hasPlumes(r)?[db.plume.version,r.views[k]?.socket?.join('-')]:[])].join('/')
 const check=(r,k)=>review[key(r,k)]||{}
 const art=(r,k)=>({...r.views[k],...check(r,k).marks})
-const available=(r,k)=>r.views[k]&&!check(r,k).reject&&!localGate(r,k).length
+const available=(r,k)=>r.views[k]&&!r.views[k].withdrawn&&!check(r,k).reject&&!localGate(r,k).length
 const nview=r=>order.filter(k=>available(r,k)).length
 const fault=(r,k)=>check(r,k).reject||localGate(r,k).join('、')||r.views[k]?.issue||''
 const measured=(r,k)=>{let a=art(r,k);return (a.chin>a.top&&a.bottom>a.chin)?r.anchor.cm*(a.chin-a.top)/(a.bottom-a.top):null}
@@ -119,11 +119,11 @@ function draw(){
  $('count').textContent='共 '+subset.length+(page==='gaps'?' 套':isP?' 人':' 项')
  if(!subset.length){$('list').innerHTML=empty('没有符合当前条件的条目');return}
  if(page==='gaps')return report()
- $('list').innerHTML=`<div class="grid ${isP?'':objectTab()?'catalog stills':'catalog'}">${subset.map(x=>{
+ $('list').innerHTML=`${page==='horses'?metEntry():''}<div class="grid ${isP?'':objectTab()?'catalog stills':'catalog'}">${subset.map(x=>{
  const pic=isP||objectTab()?x.cover:x.images[0]?.thumb
  const title=esc(x.name),n=isP?nview(x):0
  const missing=isP?6-n+(x.alternate?6-nview(withAlternate(x)[1]):0):0
- return `<button class="card" data-id="${x.id}" aria-label="查看${title}"><div class="cover">${pic?`<img loading="lazy" alt="${title}" src="${media(pic)}">`:isP&&x.views.front?`<canvas data-portrait="${x.id}" class="crop" width="360" height="350"></canvas><span class="badge">候选</span>`:`<div class="letter">${esc(x.name[0])}</div>`}</div><div class="footline"><strong>${title}</strong>${isP?`<small>${esc(x.alias)}</small><span class="flag ${missing?'':'ok'}">${missing?'缺 '+missing+' 向':x.alternate?'两期六向':x.edition?'六向校样':'六向草稿'}</span>`:`<span class="flag">${esc(x.images.length?x.group:'缺图')}</span>`}</div>${isP?`<div class="ticks">${order.map(k=>`<i class="${available(x,k)?'yes':'no'}" title="${label[k]}"></i>`).join('')}</div>`:objectTab()?'':`<small>${esc(x.subtitle)}</small>`}</button>`
+ return `<button class="card" data-id="${x.id}" aria-label="查看${title}"><div class="cover">${pic?`<img loading="lazy" alt="${title}" src="${media(pic)}">`:isP&&x.views.front?`<canvas data-portrait="${x.id}" class="crop" width="360" height="350"></canvas><span class="badge">候选</span>`:`<div class="letter">${esc(x.name[0])}</div>`}</div><div class="footline"><strong>${title}</strong>${isP?`<small>${esc(x.alias)}</small><span class="flag ${missing?'':'ok'}">${x.views.front?.withdrawn?'旧冠退回':missing?'缺 '+missing+' 向':x.alternate?'两期六向':x.edition?'六向校样':'六向草稿'}</span>`:`<span class="flag">${esc(x.images.length?x.group:'缺图')}</span>`}</div>${isP?`<div class="ticks">${order.map(k=>`<i class="${available(x,k)?'yes':'no'}" title="${label[k]}"></i>`).join('')}</div>`:objectTab()?'':`<small>${esc(x.subtitle)}</small>`}</button>`
  }).join('')}</div>`
  lazy.disconnect();document.querySelectorAll('[data-portrait]').forEach(el=>lazy.observe(el))
 }
@@ -141,7 +141,7 @@ function report(){
  const missing=entries.reduce((n,x)=>n+6-(old?Object.keys(x.originals).length:nview(x)),0)
  $('list').innerHTML=`<div class="note"><b>${old?'旧母版':'外部六视图'}　${missing} 个角度缺图</b>　${old?'只统计独立全身立姿。':'候选稿与定稿分开统计。'}点击任一格看对照。红字表示缺图或需复核。衣饰和面貌单独核查。</div><details class="fold"><summary>检查项与身高依据</summary>${heightSource()}${checklistHtml()}</details><div class="report"><table><thead><tr><th>人物</th><th>身高 cm</th><th>与关羽差值</th>${order.map(k=>`<th>${label[k]}</th>`).join('')}<th>头高极差</th><th>比例检查</th><th>人物三条铁律</th><th>逐项已核</th><th>衣饰</th><th>面貌</th></tr></thead><tbody>${entries.map(x=>`<tr><td><button data-id="${x.id+suffix(x)}">${esc(displayName(x))}</button></td><td>${x.anchor.cm}</td><td>${x.anchor.cm-db.people.find(y=>y.id===specs.pair.first).anchor.cm} cm</td>${order.map(k=>{
  const ok=old?x.originals[k]:available(x,k),bad=!old&&(fault(x,k)||deviation(x,k))
- return `<td><a href="#gaps/${x.id+suffix(x)}/${k}${old?'/old':''}" class="${!ok||bad?'warn':'ok'}">${!ok?'缺图':bad?'复核':old?'原画':'候选'}</a></td>`
+ return `<td><a href="#gaps/${x.id+suffix(x)}/${k}${old?'/old':''}" class="${!ok||bad?'warn':'ok'}">${!old&&x.views[k]?.withdrawn?'退回':!ok?'缺图':bad?'复核':old?'原画':'候选'}</a></td>`
  }).join('')}<td class="${highSpread(x)?'warn':''}">${spread(x)?.toFixed(2)??'—'} cm</td><td>${old?'旧稿':ratioStatus(x)}</td><td class="${gateFor(x)==='退回复核'?'warn':''}">${old?'旧稿':gateFor(x)}</td><td>${old?'—':order.reduce((s,k)=>s+(check(x,k).reviewed?.length||0),0)+' / '+(specs.rules.length*6)}</td><td class="${x.costume.level==='重画'?'warn':''}">${x.costume.level}</td><td>${x.face.priority?'易混':'对读'}</td></tr>`).join('')}</tbody></table></div>`
 }
 function ratioStatus(x){
@@ -195,7 +195,7 @@ async function drawPair(){
   }
   if(model){const width=model.width/6;ctx.globalAlpha=.5;ctx.drawImage(model,cols.indexOf(k)*width,0,width,model.height,cx-39,B-212,78,219)}
   ctx.restore()
-  if(!available(r,k))text('待补图',cx,B/2,6,'#913622')
+  if(!available(r,k))text(r.views[k]?.withdrawn?'旧冠退回':'待补图',cx,B/2,6,'#913622')
   if(peak!=null){
    ctx.setLineDash([1,1]);line(x+6,B-peak,x+slotW-6,B-peak,'#3d4c78',.52);ctx.setLineDash([])
   }
@@ -272,7 +272,8 @@ async function paint(cv,r,k,layout,m){
  c.fillStyle='#faf6eb';c.fillRect(0,B-h-3.6,16,7.4)
  word(h,14.5,B-h+1.9,'#922b22',5.7)
  if(pair){word('人体模型',x1,222,'#655748',4.6,'center');word(showArt?tabs[m]:'缺少立姿',x2,222,'#655748',4.6,'center')}
- cv.dataset.ready='1';if(!showArt&&m!==2&&!pair){c.fillStyle='#fcf9edbd';c.fillRect(18,0,W-18,215);word('缺图',64,119,'#9c3928',8,'center')}
+ cv.dataset.ready='1';if(entry?.withdrawn&&showArt)word("退回稿",W-4,10,"#9c3822",5)
+ if(!showArt&&m!==2&&!pair){c.fillStyle='#fcf9edbd';c.fillRect(18,0,W-18,215);word('缺图',64,119,'#9c3928',8,'center')}
 }
 function head(text,extra='',viewer=false,catalog=false){
  return `<div class="head spread"><div class="row"><h2>${esc(text)}</h2><small>${esc(extra)}</small></div><div class="row"><button class="outline" data-move="-1">‹ 上一${viewer?'张':catalog?'件':'位'}</button><button class="outline" data-move="1">下一${viewer?'张':catalog?'件':'位'} ›</button><button class="close" data-close aria-label="关闭">×</button></div></div>`
@@ -282,10 +283,10 @@ function sample(x,i){
 }
 
 function personCover(r){
- if(r.portrait)return `<button class="heroFace" data-face aria-label="查看${esc(r.name)}正面定妆"><img alt="${esc(r.name)}正面" src="${media(r.portrait.thumb)}"><span>正面定妆　＋</span></button>`
+ if(r.portrait)return `<button class="heroFace" data-face aria-label="查看${esc(r.name)}正面定妆"><img alt="${esc(r.name)}正面" src="${media(r.portrait.thumb)}"><span>${r.views?.front?.withdrawn?'退回稿':'正面定妆'}　＋</span></button>`
  return `<button class="heroFace" data-open-front aria-label="查看${esc(r.name)}正面全身"><canvas class="crop" width="360" height="350" data-portrait="${r.id}"></canvas><span>正面取景　＋</span></button>`
 }
-const stageText=r=>r.edition==='first'?'按初版校形':r.edition==='single'?'单人六向':r.edition?'六向新稿':'六向草稿'
+const stageText=r=>r.views?.front?.withdrawn?'旧冠退回 · 待重画':r.edition==='first'?'按初版校形':r.edition==='single'?'单人六向':r.edition?'六向新稿':'六向草稿'
 function openPerson(r){
  p=r
  const a=p.anchor,first=r.edition==='first'
@@ -295,7 +296,7 @@ function openPerson(r){
  ${main.alternate?`<div class="phase spread"><div class="row">${withAlternate(main).map(y=>`<a class="${y.phase===r.phase?'active':''}" href="${linkTo(y,page)}">${y.phaseName}</a>`).join('')}</div><span>${p.period}</span><a class="link" href="#scale">同尺对照 ↗</a></div>`:''}
  <section class="biohero">${personCover(r)}
  <article><div class="facts"><span class="edition">${stageText(r)}</span><span>${a.cm<100?'身长':'身高'} <b>${a.cm}</b> cm</span><span>头高目标 <b>${a.head.toFixed(1)}</b> cm</span><span>目标 <b>${(a.cm/a.head).toFixed(2)}</b> 头身</span></div>
- <p class="features">${esc(p.face.seen)} ${esc(p.costume.seen)}</p>${written(p,true)}${hypothesis(p)}
+ <p class="features">${esc(p.face.seen)} ${esc(p.costume.seen)}</p>${written(p,true)}${evidenceLink(p)}${hypothesis(p)}
  </article></section>
  <div class="spread sectionNav"><div class="switch">${buttons([['1','六向立姿'],['2','人体模型'],...(first?[['0','初版五向']]:[])],String(mode),'data-mode')}</div><small id="coverage"></small></div>
  <div class="angles" id="angles"></div>
@@ -315,6 +316,7 @@ function openPerson(r){
  </div>`
  const face=document.querySelector('.heroFace [data-portrait]');if(face)lazy.observe(face)
  fillAngles()
+ $('strip').hidden=!!p.views.front?.withdrawn&&mode===1
  const faceBox=$('portraits')
  faceBox.addEventListener('toggle',()=>{
   if(!faceBox.isConnected||!faceBox.open)return
@@ -327,14 +329,14 @@ function openPerson(r){
 }
 function fillAngles(){
  const first=p.edition==='first',old=mode===0
- $('coverage').textContent=mode===2?'六向正交投影':old?'原有 '+Object.keys(p.originals).length+' / 6':nview(p)+' / 6　·　'+(first?'五向修订 · 一向补绘':ratioStatus(p))
+ $('coverage').textContent=mode===2?'六向正交投影':old?'原有 '+Object.keys(p.originals).length+' / 6':p.views.front?.withdrawn?'0 / 6　·　六向退回':nview(p)+' / 6　·　'+(first?'五向修订 · 一向补绘':ratioStatus(p))
  $('angles').innerHTML=order.map(k=>{
  const v=old?p.originals[k]:p.views[k],missing=old?!v:mode===1&&!available(p,k)
  const bad=mode===1&&(deviation(p,k)||fault(p,k))
- return `<button data-angle="${k}" aria-label="${label[k]} · ${missing?'缺图':tabs[mode]}"><canvas width="330" height="675" id="cv-${k}"></canvas><div><b>${label[k]}</b><small class="${missing||bad?'warn':''}">${missing?'缺图':mode===2?'人体模型':old?'初版':fault(p,k)?'需复核':first?(k==='left45'?'补绘':'据初版'):(p.edition?'校样':'草稿')}${bad&&!fault(p,k)?' · 头高待核':''}</small></div></button>`
+ return `<button data-angle="${k}" aria-label="${label[k]} · ${mode===1&&v?.withdrawn?'已退回':missing?'缺图':tabs[mode]}"><canvas width="330" height="675" id="cv-${k}"></canvas><div><b>${label[k]}</b><small class="${missing||bad?'warn':''}">${mode===1&&v?.withdrawn?'退回 · 待重画':missing?'缺图':mode===2?'人体模型':old?'初版':fault(p,k)?'需复核':first?(k==='left45'?'补绘':'据初版'):(p.edition?'校样':'草稿')}${bad&&!fault(p,k)?' · 头高待核':''}</small></div></button>`
  }).join('')
  const missing=order.filter(k=>old?!p.originals[k]:mode===1&&!available(p,k))
- const reason=(mode===1&&highSpread(p)?'同人六向头高极差 '+spread(p).toFixed(2)+' cm，需复查。 ':'')+(missing.length?'缺'+missing.map(k=>label[k]).join('、')+'。 ':'')+(old?'初版按原画旧尺展示，叠印时换算到本次校样的同一高度。':mode===2?'同一人体按六个方向投影，头高扣除冠帽、发髻和胡须。':[...new Set(order.map(k=>fault(p,k)).filter(Boolean))].map(t=>order.filter(k=>fault(p,k)===t).map(k=>label[k]).join('、')+' · '+t).join('　'))
+ const reason=mode===1&&p.views.front?.withdrawn?'这六张是退回稿，仅供追查比例与冠饰问题，不计为可用视角。':(mode===1&&highSpread(p)?'同人六向头高极差 '+spread(p).toFixed(2)+' cm，需复查。 ':'')+(missing.length?'缺'+missing.map(k=>label[k]).join('、')+'。 ':'')+(old?'初版按原画旧尺展示，叠印时换算到本次校样的同一高度。':mode===2?'同一人体按六个方向投影，头高扣除冠帽、发髻和胡须。':[...new Set(order.map(k=>fault(p,k)).filter(Boolean))].map(t=>order.filter(k=>fault(p,k)===t).map(k=>label[k]).join('、')+' · '+t).join('　'))
  $('reason').hidden=!reason
  $('reason').textContent=reason
  order.forEach(k=>paint($('cv-'+k),p,k,'tile',mode))
@@ -367,7 +369,7 @@ function facePhoto(){
  picIndex=-2
  history.replaceState(null,'',linkTo(p,page)+'/face')
  const v=p.portrait
- $('image').innerHTML=head(displayName(p)+' · 正面定妆',v.width+' × '+v.height,true)+`<div class="pad stage portraitStage"><div class="image-scroll"><img class="fig" id="zoom" src="${media(v.full)}" alt="${esc(v.caption)}"></div><aside><h3>${esc(p.name)}　${esc(p.alias)}</h3><p>${esc(p.face.seen)}</p>${written(p,true)}<p>${esc(p.face.design)}</p><p class="caption">自然定妆 · 平视，眉间和嘴角放松。身高与头身比按全身稿校验。${hasPlumes(p)?'正面去翎，双翎见六向和尺寸图。':''}</p><a class="link" href="${media(v.full)}" target="_blank" rel="noopener">原图 · ${v.width} × ${v.height} ↗</a></aside></div>`
+ $('image').innerHTML=head(displayName(p)+(p.views?.front?.withdrawn?' · 旧定妆退回':' · 正面定妆'),v.width+' × '+v.height,true)+`<div class="pad stage portraitStage"><div class="image-scroll"><img class="fig" id="zoom" src="${media(v.full)}" alt="${esc(v.caption)}"></div><aside><h3>${esc(p.name)}　${esc(p.alias)}</h3><p>${esc(p.face.seen)}</p>${written(p,true)}${evidenceLink(p)}<p>${esc(p.face.design)}</p><p class="caption">自然定妆 · 平视，眉间和嘴角放松。身高与头身比按全身稿校验。${hasPlumes(p)?'正面去翎，双翎见六向和尺寸图。':''}</p><a class="link" href="${media(v.full)}" target="_blank" rel="noopener">原图 · ${v.width} × ${v.height} ↗</a></aside></div>`
  if(!V.open)V.showModal()
 }
 function objectPic(i){
@@ -394,7 +396,7 @@ async function cleanPlate(cv,r,k,layout,m,entry){
  const s=small?4:Math.max(5,Math.ceil(1/z))
  const B=215, total=225, guide=15,slotW=98,W=guide+(pair?2:1)*slotW
  cv.width=W*s;cv.height=total*s
- const c=cv.getContext('2d');c.scale(s,s)
+ const c=cv.getContext('2d',{willReadFrequently:!small});c.scale(s,s)
  c.imageSmoothingQuality='high'
  c.fillStyle='#f9f2e4';c.fillRect(0,0,W,total)
  const line=(x,y,x2,y2,color,width=.32)=>{c.beginPath();c.moveTo(x,y);c.lineTo(x2,y2);c.strokeStyle=color;c.lineWidth=width;c.stroke()}
@@ -430,6 +432,7 @@ async function cleanPlate(cv,r,k,layout,m,entry){
  }
  if(pair){text('初版 · 同高对照',mid,222,4.3,'center');text('高清校样',mid+slotW,222,4.3,'center')}
  if(overlay)text('初版与校样各半',mid,222,4.3,'center')
+ if(entry.withdrawn)text('退回稿',W-4,10,small?6:5,'right','#9c3822')
  cv.dataset.ready='1'
 }
 
@@ -437,7 +440,7 @@ function openCatalog(r){
  if(objectTab())return openObject(r)
  p=r
  const horse=page==='horses'
- $('inner').innerHTML=head(p.name,p.group)+`<div class="pad"><div class="split"><div class="sample">${p.images.length?`<button data-pic="0" style="width:100%"><img src="${media(p.images[0].thumb)}" alt="${esc(p.name)}"></button><small>${esc(p.images[0].caption)}</small>`:'<div class="empty">尚无独立图稿</div>'}</div><article class="prose"><h3>${esc(p.subtitle)}</h3><p>${esc(p.evidence)}</p><p>${esc(p.design)}</p><div class="note">${esc(p.limits)}</div>${horse?p.sources.map(z=>`<p>${outside(z.url,z.title)}</p>`).join(''):(p.owners||[]).map(name=>db.people.find(x=>x.name===name)).filter(Boolean).map(x=>`<a class="link" href="#people/${x.id}">${esc(x.name)}</a>　`).join('')}</article></div>
+ $('inner').innerHTML=head(p.name,p.group)+`<div class="pad"><div class="split"><div class="sample">${p.images.length?`<button data-pic="0" style="width:100%"><img src="${media(p.images[0].thumb)}" alt="${esc(p.name)}"></button><small>${esc(p.images[0].caption)}</small>`:'<div class="empty">尚无独立图稿</div>'}</div><article class="prose"><h3>${esc(p.subtitle)}</h3><p>${esc(p.evidence)}</p><p>${esc(p.design)}</p><div class="note">${esc(p.limits)}</div>${horse?metEntry(p):''}${horse?p.sources.map(z=>`<p>${outside(z.url,z.title)}</p>`).join(''):(p.owners||[]).map(name=>db.people.find(x=>x.name===name)).filter(Boolean).map(x=>`<a class="link" href="#people/${x.id}">${esc(x.name)}</a>　`).join('')}</article></div>
  ${p.images.length>1?`<h3>资料对照</h3><div class="samples">${p.images.slice(1).map((x,i)=>sample(x,i+1)).join('')}</div>`:''}
  ${p.images.filter(x=>x.credit).map(x=>`<p class="caption prose">${outside(x.source,x.credit)}　${outside(x.licenseURL,x.license)}</p>`).join('')}</div>`
 }
@@ -463,9 +466,14 @@ function openAngle(k){
  <p id="verdict"></p>${mode===1&&hasPlumes(p)?`<p class="caption">${modelMix==='bare'?'已隐去双翎，仅对照面貌与颅顶。':plumeCaption(k)} ${hypothesis(p)}</p>`:''}${k==='front'&&mode===1&&p.frame?`<details><summary>整身比例读数</summary>${statsText(p)}</details>`:''}${v?.full?`<p class="caption">取景 ${v.crop[2]} × ${v.crop[3]} px　·　点击图稿放大 ${mode===1&&p.edition==='first'?'<a class="link" target="_blank" rel="noopener" href="'+media(v.full)+'">查看原图 ↗</a>':''}</p>`:''}
  ${written(p,true)}<p>${esc(v?.full?v.remark:mode===2?'用于核对角度、头高、肩线与足底。':'尚缺该角度的独立立姿。')}</p><p class="warn">${esc(v?.issue)}</p>
  ${mode===1&&v?.full?`${reviewPanel(p,k)}<details id="edit"><summary>校正标点</summary><small>拖动滑块调整裁切框内的像素位置。标点仅保存于本机。</small>${[['top','颅顶'],['chin','下颏'],['bottom','脚底']].map(([field,t])=>`<p><label>${t} <input type="range" id="mark-${field}" min="0" max="${v.crop[3]}" value="${v[field]??Math.round(v.top+(v.bottom-v.top)*headHeight/p.anchor.cm)}"><output id="value-${field}"></output></label></p>`).join('')}<button class="outline" id="save">保存标点</button> <button class="outline" id="restore">恢复初值</button></details>
- <p><label>检查结果　<select id="local">${options([['','保留候选'],['角度有误','角度有误 · 计缺图'],['头部过大','头部过大 · 计缺图'],['头部过小','头部过小 · 计缺图'],['体态有误','体态有误 · 计缺图'],['衣装有误','衣装有误 · 计缺图']],record.reject)}</select></label></p><small>此处标记仅影响本机，可从缺图清单导出。</small>`:''}
+ <p><label>检查结果　<select id="local">${options([['',a.withdrawn?'已退回 · 待重画':'保留候选'],['角度有误','角度有误 · 计缺图'],['头部过大','头部过大 · 计缺图'],['头部过小','头部过小 · 计缺图'],['体态有误','体态有误 · 计缺图'],['衣装有误','衣装有误 · 计缺图']],record.reject)}</select></label></p><small>此处标记仅影响本机，可从缺图清单导出。</small>`:''}
  <div class="row" style="margin-top:16px"><button class="solid" id="download">保存对照图</button>${v?.full?'<button class="outline" id="single">单图带尺</button>':''}</div></aside></div></div>`
  if(!V.open)V.showModal()
+ if(mode===1&&a.withdrawn){
+   $('download').hidden=true
+   if($('single'))$('single').hidden=true
+   $('verdict').insertAdjacentHTML('beforebegin',evidenceLink(p))
+ }
  function refresh(){
  const val=measured(p,k)
  $('verdict').textContent=mode!==1?'按侧边厘米尺比较。':val?'估计头高 '+val.toFixed(1)+' cm，约 '+(p.anchor.cm/val).toFixed(2)+' 头身。'+(deviation(p,k)?'与目标相差超过 1.5 cm，待复核。':'仍需核对服装和角度。'):'未独立量取下颏。虚线为目标位置。'
@@ -496,6 +504,7 @@ function download(url,name){
  const a=document.createElement('a');a.href=url;a.download=name;a.click()
 }
 async function output(kind){
+ if(p.views?.front?.withdrawn&&mode===1&&kind!=='template')return
  if(kind==='download')return captioned($('inspection'),displayName(p)+'-'+label[slot]+'-对照.png')
  const single=kind==='single',model=kind==='template'
  const keys=single?[slot]:order,sheets=await Promise.all(keys.map(async k=>{
@@ -538,7 +547,7 @@ function csv(){
  const rows=[['人物','角色编号','视角','校样厘米','目标头高','候选图','旧原画','头高估计','比例检查','问题','颅顶px','下颏px','脚底px','衣饰意见','面貌核对','原书','情境或原典描述','校验要点','来源链接','辅助原典','辅助描述','辅助链接','时期','图上头身比','目标头身比','六向头高极差 cm','含头饰最高点 cm','冠饰版本','单根长 cm','冠饰说明','与关羽身高差 cm','判定说明','校样图版','关羽和赵云','人物三条铁律',...specs.laws.map(q=>q.title),...specs.laws.map(q=>q.title+'要求'),'耳廓外宽 cm','腰带离地 cm','指尖离地 cm','膝位离地 cm',...testColumns(),...specs.rules.map(q=>q.title+'要求')]]
  for(const x of subset)for(const k of order){
  const a=art(x,k)
- rows.push([x.name,x.id,label[k],x.anchor.cm,x.anchor.head,available(x,k)?'有':'缺',x.originals[k]?'有':'缺',measured(x,k)?.toFixed(2),measured(x,k)?(deviation(x,k)||highSpread(x))?'偏差待核':'已量':'待标点',fault(x,k),a.top,a.chin,a.bottom,x.costume.level+' · '+x.costume.change,x.face.design,x.writing.source,x.writing.text,x.writing.check,x.writing.url,x.writing.info?.source,x.writing.info?.text,x.writing.info?.url,x.phaseName,measured(x,k)?(x.anchor.cm/measured(x,k)).toFixed(2):'',(x.anchor.cm/x.anchor.head).toFixed(2),spread(x)?.toFixed(2),peakHeight(x,k)?.toFixed(2),...(hasPlumes(x)?[db.plume.version,db.plume.length,plumeCaption(k)]:['','','']),x.anchor.cm-db.people.find(v=>v.id==='guan').anchor.cm,a.remark,a.full,specs.pair.why,gateFor(x),...specs.laws.map(q=>({pass:'已对照',reject:'退回'})[check(x,k).laws?.[q.id]]||'待核'),...specs.laws.map(q=>q.detail),...['width','belt','fingers','knee'].map(v=>k==='front'?frameStats(x)[v]?.toFixed(2):''),...testValues(x,k),...specs.rules.map(q=>q.detail)])
+ rows.push([x.name,x.id,label[k],x.anchor.cm,x.anchor.head,x.views[k]?.withdrawn?'退回重画':available(x,k)?'有':'缺',x.originals[k]?'有':'缺',measured(x,k)?.toFixed(2),measured(x,k)?(deviation(x,k)||highSpread(x))?'偏差待核':'已量':'待标点',fault(x,k),a.top,a.chin,a.bottom,x.costume.level+' · '+x.costume.change,x.face.design,x.writing.source,x.writing.text,x.writing.check,x.writing.url,x.writing.info?.source,x.writing.info?.text,x.writing.info?.url,x.phaseName,measured(x,k)?(x.anchor.cm/measured(x,k)).toFixed(2):'',(x.anchor.cm/x.anchor.head).toFixed(2),spread(x)?.toFixed(2),peakHeight(x,k)?.toFixed(2),...(hasPlumes(x)?[db.plume.version,db.plume.length,plumeCaption(k)]:['','','']),x.anchor.cm-db.people.find(v=>v.id==='guan').anchor.cm,a.remark,a.full,specs.pair.why,gateFor(x),...specs.laws.map(q=>({pass:'已对照',reject:'退回'})[check(x,k).laws?.[q.id]]||'待核'),...specs.laws.map(q=>q.detail),...['width','belt','fingers','knee'].map(v=>k==='front'?frameStats(x)[v]?.toFixed(2):''),...testValues(x,k),...specs.rules.map(q=>q.detail)])
  }
  const url=URL.createObjectURL(new Blob(['\uFEFF'+rows.map(row=>row.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}))
  download(url,'斗武三国-六向检查.csv');setTimeout(()=>URL.revokeObjectURL(url),3000)
@@ -560,6 +569,9 @@ function route(){
  if(Object.hasOwn(label,k)&&row.anchor)openAngle(k)
  if(k==='face'&&row.portrait)facePhoto()
  if(k==='plume'&&hasPlumes(row))plumePage()
+ if(k==='crown'&&hasPlumes(row))showEvidence('crown',path[1])
+ if(k==='headwear'&&row.faction==='黄巾')showEvidence('headwear',path[1]||row.id)
+ if(k==='met-44410'&&tab==='horses')showEvidence('met-44410',path[1])
  if(objectTab()&&['front','side','back'].includes(k))objectPic(['front','side','back'].indexOf(k))
 }
 function closeDialog(){
@@ -569,6 +581,7 @@ function closeDialog(){
 }
 function move(by){
  if(V.open){
+ if(picIndex===-4)return stepEvidence(by)
  if(picIndex===-3){changePlume(order[(order.indexOf(plumeAngle)+by+6)%6]);return}
  if(picIndex===-2){
   const list=peopleByEdition().filter(x=>x.portrait)
@@ -622,6 +635,3 @@ document.addEventListener('click',e=>{
  if(['strip','template','single','download'].includes(b.id))return output(b.id)
 })
 route()
-
-
-

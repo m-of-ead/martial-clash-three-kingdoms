@@ -330,3 +330,130 @@ function plumePage(k='front'){
  if(!V.open)V.showModal()
  V.scrollTop=0
 }
+
+;
+// Evidence viewers. Originals stay intact. Detail crops and context use logged pixel rectangles.
+let studyKind='',studyPosition=0
+function evidenceLink(r){
+ if(r.views?.front?.withdrawn)return `<a class="sourceLink returned" href="${linkTo(r,page)}/crown">旧冠退回　·　看 5 张古图和 1 张剧照 ↗</a>`
+ if(r.faction==='黄巾')return `<a class="sourceLink" href="${linkTo(r,page)}/headwear">看黄巾首领与头巾依据 ↗</a>`
+ return ''
+}
+function metEntry(r){
+ const href=(r?linkTo(r,'horses'):'#horses/horse-han')+'/met-44410'
+ if(r)return `<a class="sourceLink" href="${href}">大都会 44410　·　查看陶骑俑 13 图 ↗</a>`
+ return `<a class="metEntry" href="${href}"><span>文物对照　/　汉代</span><b>${esc(db.met.title)}</b><span>大都会艺术博物馆　·　44410</span>
+ <div>${[0,9,10,11].map(i=>`<img alt="" src="${media(db.met.images[i].full)}">`).join('')}</div>
+ <strong>查看 13 张馆藏照片　↗</strong></a>`
+}
+const evidenceNav=()=>`<div class="evidenceNav">
+ <a href="#people/lu-bu/crown">束发冠图证</a>
+ <a href="#people/lu-bu/plume">双翎尺寸</a>
+ <a href="#people/deng-mao/headwear">黄巾史料</a>
+ <a href="#horses/horse-han/met-44410">汉代骑俑</a></div>`
+function evidenceSources(rows){
+ return `<section class="sourceRows">${rows.map(([kind,title,url,body])=>`<article><div><small>${esc(kind)}</small>${outside(url,title)}</div><p>${esc(body)}</p></article>`).join('')}</section>`
+}
+function crownArticle(){
+ const d=db.crown
+ return `<div class="atlasStudy">
+ <div class="studyKicker"><span>明清图像 × 5　/　京剧照片 × 1</span><b>${esc(d.status)}</b></div>
+ <div class="printRow" id="prints">${d.images.map((x,i)=>`<button data-study="${i}" aria-pressed="false"><img src="${media(x.thumb)}" alt="${esc(x.subject)}冠发局部"><small>0${i+1}　${esc(x.title)}</small></button>`).join('')}</div>
+ <div class="stageCredit">第六图为 ${outside(d.images[5].url,d.images[5].credit)}　·　${outside(d.images[5].licenseURL,d.images[5].license)}，缩略图和局部有裁切，原图未改。</div>
+ <div class="studyScene">
+ <figure class="evidenceCanvas"><canvas id="plateArea" aria-label="冠发局部"></canvas></figure>
+ <article><div id="plateDetail" aria-live="polite"></div>
+ <div id="plateSwitch" class="switch">${buttons([['detail','看冠部'],['context','看头顶全貌'],['full','全幅']],'context','data-plate')}</div>
+ <div id="plateCredit" class="caption"></div></article>
+ </div>
+ <section class="keyTake"><h3>设计取舍</h3><p>${esc(d.decision)}</p><ol>${d.guard.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></section>
+ <div class="studyKicker"><b>对照实物、文献和戏曲</b><span>按原始资料的适用范围分开看</span></div>
+ ${evidenceSources(d.links)}${evidenceNav()}</div>`
+}
+async function showPlate(mode){
+ const target=$('plateArea')
+ if(!target)return
+ const plate=db.crown.images[studyPosition],stamp=Symbol()
+ target.stamp=stamp
+ target.dataset.ready='0'
+ target.dataset.id=plate.id
+ target.dataset.mode=mode
+ target.setAttribute('aria-label',plate.title+' · '+({detail:'冠发局部',context:'冠与翎',full:'原图全幅'})[mode])
+ V.querySelectorAll('[data-plate]').forEach(el=>{
+   const on=el.dataset.plate===mode
+   el.setAttribute('aria-pressed',on);el.classList.toggle('active',on)
+ })
+ const box=mode==='full'?[0,0,...plate.dim]:plate[mode]
+ const original=await load(plate.full)
+ if(!target.isConnected||target.stamp!==stamp)return
+ target.width=box[2];target.height=box[3]
+ target.getContext('2d').drawImage(original,...box,0,0,box[2],box[3])
+ target.dataset.ready='1'
+}
+function crownPanel(){
+ const d=db.crown,x=d.images[studyPosition]
+ $('plateDetail').innerHTML=`<small>${x.id}　·　${esc(x.subject)}</small><h3>${esc(x.title)}</h3><p>${esc(x.look)}</p><p class="bound">${esc(x.limit)}</p>`
+ $('plateCredit').innerHTML=`<div>${outside(x.url,'图档与出处')}　${outside(media(x.full),'原图 '+x.dim.join(' × '))}</div>${esc(x.source)}　${x.licenseURL?outside(x.originalURL,x.credit)+' · '+outside(x.licenseURL,x.license)+' · 局部裁切':esc(x.credit)+' · 公版'}`
+ showPlate($('plateArea').dataset.mode||'detail')
+}
+function metArticle(){
+ const m=db.met
+ return `<section class="atlasStudy"><div class="studyKicker"><span>大都会艺术博物馆　/　${esc(m.date)}</span><b>${esc(m.accession)}</b></div>
+ <div class="studyScene metScene"><a id="photoLink" class="evidenceCanvas" target="_blank" rel="noopener"><img id="metPhoto" alt=""></a>
+ <article><div id="photoDetail" aria-live="polite"></div><p class="bound">${esc(m.purpose)}</p>
+ <p class="caption">马高 34.3、长 47.5 厘米。骑者高 33、宽 24.8 厘米。以上是馆方登记的陶俑尺寸。</p></article></div>
+ <div class="museumGrid">${['人马合置','马体','骑者'].map(group=>`<section><h3>${group}</h3><div>${m.images.map((x,i)=>x.group===group?`<button data-study="${i}" aria-pressed="false"><img src="${media(x.full)}" alt="${esc(x.group)} · ${esc(x.title)}"><small>${esc(x.title)}</small></button>`:'').join('')}</div></section>`).join('')}</div>
+ <p class="caption">${esc(m.credit)}。　${outside(m.source,'馆藏页')}　${outside(m.licenseURL,m.license)}　${outside('https://github.com/m-of-ead/martial-clash-three-kingdoms/blob/00ec939f1a122ad50d8b3874dd41bcfaaa276078/references/historical-reference/visual-atlas/met-44410.md','GitHub 图册')}</p>${evidenceNav()}</section>`
+}
+function metPanel(){
+ const m=db.met,x=m.images[studyPosition],image=$('metPhoto')
+ image.src=media(x.full)
+ image.alt=m.title+' · '+x.group+' · '+x.title
+ $('photoLink').href=image.src
+ $('photoDetail').innerHTML=`<small>${studyPosition+1} / ${m.images.length}　·　${m.medium}　·　${x.id}</small><h3>${esc(x.group)}　·　${esc(x.title)}</h3><p>${esc(x.note)}</p><div>${outside(x.url,'馆方照片')}　${outside(media(x.full),'大图 '+x.dim.join(' × '))}</div>`
+}
+function yellowArticle(){
+ const y=db.yellow
+ return `<div class="atlasStudy"><div class="studyKicker"><span>中平元年　/　184</span><b>${esc(y.projection)}</b></div>
+ <div class="yellowIntro"><img alt="邓茂覆发方案 · 待核" src="${media(db.people.find(x=>x.id==='deng-mao').portrait.thumb)}">
+ <article><h3>黄巾是识别标志</h3><p>${esc(y.summary)}</p><p class="bound">${esc(y.unknown)}</p>
+ <p>${esc(y.variant)}</p><a class="link" href="#people/deng-mao/front">查看邓茂覆发校样　↗</a></article></div>
+ <div class="rolesGrid">${y.roles.map(([id,name,title],i)=>`<button data-study="${i}" aria-pressed="false"><b>${esc(name)}</b><small>${esc(title)}</small></button>`).join('')}</div>
+ <div class="keyTake" id="yellowText" aria-live="polite"></div>
+ <div class="studyKicker"><b>逐条对照</b><span>史传、后人辑引、制度和小说分列</span></div>
+ ${evidenceSources(y.sources)}${evidenceNav()}</div>`
+}
+function yellowPanel(){
+ const [id,name,title,note]=db.yellow.roles[studyPosition]
+ $('yellowText').innerHTML=`<b>${esc(name)}　·　${esc(title)}</b><p>${esc(note)}</p><a class="link" href="#people/${id}">回到${esc(name)}名册　↗</a>`
+}
+function studyRows(){return studyKind==='headwear'?db.yellow.roles:studyKind==='crown'?db.crown.images:db.met.images}
+function setStudy(i,change=true){
+ const list=studyRows()
+ studyPosition=(i+list.length)%list.length
+ const item=list[studyPosition],id=studyKind==='headwear'?item[0]:item.id
+ if(change)history.replaceState(null,'',linkTo(p,page)+'/'+studyKind+'/'+id)
+ V.querySelectorAll('[data-study]').forEach(el=>el.setAttribute('aria-pressed',String(+el.dataset.study===studyPosition)))
+ if(studyKind==='crown')crownPanel()
+ else if(studyKind==='headwear')yellowPanel()
+ else metPanel()
+}
+function stepEvidence(by){setStudy(studyPosition+by)}
+function showEvidence(kind,id){
+ studyKind=kind;picIndex=-4
+ const [title,subtitle,make]=kind==='crown'?[db.crown.title,'版画、实物与文献',crownArticle]:kind==='headwear'?[db.yellow.title,'史料与推定',yellowArticle]:[db.met.title,'大都会 · 44410',metArticle]
+ $('image').innerHTML=head(title,subtitle,true)+make()
+ const start=studyRows().findIndex(x=>String(x.id??x[0])===id)
+ setStudy(Math.max(0,start),false)
+ if(!V.open)V.showModal()
+ V.scrollTop=0
+}
+document.addEventListener('click',event=>{
+ const b=event.target.closest('#image [data-study],#image [data-plate]')
+ if(!b||picIndex!==-4)return
+ if('study'in b.dataset){
+   setStudy(+b.dataset.study)
+   if(studyKind==='met-44410'&&$('photoLink').getBoundingClientRect().top<V.getBoundingClientRect().top)V.scrollTop=0
+   if(studyKind==='headwear')$('yellowText').scrollIntoView({block:'nearest'})
+ }else showPlate(b.dataset.plate)
+})
